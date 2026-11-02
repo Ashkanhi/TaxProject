@@ -80,6 +80,10 @@ builder.Services
         UseProxy = false
     });
 
+// اجرای استعلام امید مستقل از درخواست مرورگر و بدون ارسال مجدد صورتحساب.
+builder.Services.AddSingleton<OmidInquiryQueue>();
+builder.Services.AddHostedService<OmidInquiryWorker>();
+
 // ثبت کارهای زمان‌بندی‌شده برنامه.
 builder.Services.AddQuartz(q =>
 {

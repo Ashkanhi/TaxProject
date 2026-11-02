@@ -30,6 +30,14 @@ Check(OmidInquiryResponseParser.Parse(Envelope(Row(a, "ACCEPTED", true)), new[] 
     "foreign result is not assigned to selected invoice");
 Check(OmidInquiryResponseParser.Parse("{\"success\":true,\"data\":null}", new[] { a })[a].State == "Pending",
     "null data stays pending");
+var failedRow = Row(a, "FAILED", false);
+failedRow["inquiryResultModel"]!["data"]!["error"] = new JArray(new JObject
+{
+    ["code"] = "0303301", ["message"] = "شناسه کالا/خدمت با اطلاعات سامانه منطبق نیست."
+});
+var failedResult = OmidInquiryResponseParser.Parse(Envelope(failedRow), new[] { a })[a];
+Check(failedResult.State == "Failed" && failedResult.IsFinal && failedResult.Message!.Contains("0303301"),
+    "FAILED with tax authority errors is final and preserves error details");
 var mixed = OmidInquiryResponseParser.Parse(Envelope(Row(b, "REJECTED"), Row(a, "ACCEPTED", true)), new[] { a, b });
 Check(mixed[a].State == "Accepted" && mixed[b].State == "Failed", "out of order mixed results matched by requestId");
 var duplicateRejected = false;
@@ -50,35 +58,59 @@ Check(!OmidSendFailureClassifier.TryGetDefinitiveRejection(new OmidSendBusinessE
     "{\"success\":true,\"data\":{\"success\":false,\"statusCode\":409,\"message\":\"duplicate\"}}"), out _),
     "duplicate invoice number requires reconciliation");
 
+// صف پس‌زمینه مستقل از مرورگر است و دوبارکلیک نباید کار تکراری بسازد.
+var queue = new OmidInquiryQueue();
+Guid invoiceA = Guid.NewGuid(), invoiceB = Guid.NewGuid();
+Check(queue.Enqueue(new Dictionary<Guid, string> { [invoiceA] = a }) == 1,
+    "background queue accepts work immediately");
+Check(queue.Enqueue(new Dictionary<Guid, string> { [invoiceA] = a, [invoiceB] = b }) == 1,
+    "overlapping selections do not duplicate active invoices");
+await using (var reader = queue.ReadAllAsync(CancellationToken.None).GetAsyncEnumerator())
+{
+    Check(await reader.MoveNextAsync() && reader.Current.Count == 1 && reader.Current[invoiceA] == a,
+        "worker receives the original invoice and request ID");
+    queue.SetPhase(invoiceA, "Running");
+    Check(queue.GetPhase(invoiceA) == "Running" && queue.GetPhase(invoiceB) == "Queued",
+        "each invoice has its own background phase");
+    queue.Complete(new[] { invoiceA });
+    Check(queue.GetPhase(invoiceA) == null && queue.GetPhase(invoiceB) == "Queued",
+        "completion releases only completed job invoices");
+    Check(await reader.MoveNextAsync() && reader.Current.Count == 1 && reader.Current[invoiceB] == b,
+        "second job contains only newly selected invoice");
+}
+Check(queue.Enqueue(new Dictionary<Guid, string> { [invoiceA] = a }) == 1,
+    "completed invoice can be inquired again manually");
+
 // کل شبکه ساختگی است؛ رمزنگاری و بدنهٔ کلاینت واقعی را بررسی می‌کنیم.
 var config = CustomerConfigurationChecks.Run();
 await SettingsConnectionChecks.RunAsync(config);
-var handler = new FakeOmidHandler(config, new[] { Envelope(Row(a, "ACCEPTED", true)), Envelope(Row(b, "REJECTED")) });
+var handler = new FakeOmidHandler(config, new[] { Envelope(failedRow), "{\"success\":true,\"data\":null}", Envelope(Row(b, "ACCEPTED", true)) });
 var client = new OmidApiClient(new HttpClient(handler), Options.Create(config));
 var savedAttempts = new List<Dictionary<string, OmidInquiryItemResult>>();
 Console.WriteLine("Checking two-invoice retry using the real 30-second interval...");
+int traceBefore = OmidApiTraceLogger.Count;
 var result = await client.InquiryWithRetryAsync(new[] { a, b }, onAttemptCompleted: (items, attempt) =>
 {
     savedAttempts.Add(items.ToDictionary(pair => pair.Key, pair => pair.Value));
     return Task.CompletedTask;
 });
-Check(handler.LoginCount == 1 && handler.Requests.Count == 2, "one login, two inquiries, no send");
-Check(handler.Requests[0].SequenceEqual(new[] { a, b }) && handler.Requests[1].SequenceEqual(new[] { b }),
+Check(handler.LoginCount == 1 && handler.Requests.Count == 3, "one login, three single-invoice inquiries, no send");
+Check(handler.Requests[0].SequenceEqual(new[] { a }) && handler.Requests[1].SequenceEqual(new[] { b }) && handler.Requests[2].SequenceEqual(new[] { b }),
     "retry contains only unfinished invoice");
-Check(savedAttempts[0][a].IsFinal && !savedAttempts[0][b].IsFinal && savedAttempts[1].Count == 1,
+Check(savedAttempts.Count == 3 && savedAttempts.All(x => x.Count == 1) && savedAttempts[0][a].IsFinal && !savedAttempts[1][b].IsFinal && savedAttempts[2][b].IsFinal,
     "per-attempt persistence receives partial results immediately");
-Check(result.HasFinalResult && result.Attempts == 2 && result.Items[a].State == "Accepted" && result.Items[b].State == "Failed",
+Check(result.HasFinalResult && result.Attempts == 2 && result.Items[a].State == "Failed" && result.Items[b].State == "Accepted",
     "both results retained across attempts");
 Check(JObject.Parse(result.ResponseJson)["data"]!.Count() == 2 && result.FinalSuccess == null,
     "mixed final statuses are not presented as one shared status");
-Check(OmidApiTraceLogger.Count == 4, "every HTTP attempt invokes trace logging");
+Check(OmidApiTraceLogger.Count == traceBefore + 4, "every HTTP attempt invokes trace logging");
 
 using var cts = new CancellationTokenSource();
 var cancelHandler = new FakeOmidHandler(config, new[] { "{\"success\":true,\"data\":null}" });
 bool persistedBeforeCancel = false;
 try
 {
-    await new OmidApiClient(new HttpClient(cancelHandler), Options.Create(config)).InquiryWithRetryAsync(new[] { a }, cts.Token,
+    await new OmidApiClient(new HttpClient(cancelHandler), Options.Create(config)).InquiryWithRetryAsync(new[] { a, b }, cts.Token,
         (items, attempt) => { persistedBeforeCancel = true; cts.Cancel(); return Task.CompletedTask; });
 }
 catch (OperationCanceledException) { }

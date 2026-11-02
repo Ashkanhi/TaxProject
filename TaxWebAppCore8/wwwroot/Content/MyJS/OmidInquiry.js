@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     "use strict";
 
     const page = document.getElementById("omidInquiryPage");
@@ -15,13 +15,77 @@
     const selectAll = document.getElementById("omidInquirySelectAll");
     const rows = document.getElementById("omidInquiryRows");
     const status = document.getElementById("omidInquiryStatus");
-    const results = document.getElementById("omidInquiryResults");
 
     let invoices = [];
     let visibleInvoices = [];
     let busy = false;
     const selectedIds = new Set();
-    const inquiryNotes = new Map();
+    let enqueueing = false;
+    let polling = false;
+    let pollTimer;
+
+    function isInquiring(invoice) {
+        return invoice.InquiryPhase === "Queued" || invoice.InquiryPhase === "Running" ||
+            invoice.InquiryPhase === "Finished";
+    }
+
+    // پیام فارسی از پاسخ ذخیره‌شده استخراج می‌شود؛ JSON خام فقط در جزئیات همان ردیف است.
+    function inquiryResultText(invoice) {
+        if (invoice.InquiryPhase === "Queued") return "در صف استعلام";
+        let response;
+        try { response = JSON.parse(invoice.LastInquiryResponseJson || "null"); } catch (_) { }
+        let message = "";
+        if (response && response.success === false) message = response.message || "استعلام ناموفق بود.";
+        else if (invoice.LastInquiryUtc) {
+            if (invoice.State === "Accepted") message = "صورتحساب تأیید شد.";
+            else if (invoice.State === "Failed") {
+                let data = response?.data;
+                if (data && !Array.isArray(data) && data.success !== undefined) data = data.data;
+                const row = Array.isArray(data) ? data[0] : data;
+                const errors = row?.errors || row?.inquiryResultModel?.data?.error;
+                message = "صورتحساب رد شد. " + readableError(errors ? JSON.stringify(errors) : invoice.LastError);
+            }
+            else message = "هنوز نتیجهٔ نهایی دریافت نشده است.";
+        } else message = "هنوز استعلام نشده است.";
+        return invoice.InquiryPhase === "Running" ? "در حال استعلام — " + message : message;
+    }
+
+    function readableError(value) {
+        if (!value) return "جزئیات پاسخ را بررسی کنید.";
+        try {
+            const errors = JSON.parse(value);
+            if (Array.isArray(errors)) return errors.map(x => x.message || x.Message || String(x)).join("؛ ");
+        } catch (_) { }
+        return String(value);
+    }
+
+    function renderInquiryCell(cell, invoice) {
+        const signature = JSON.stringify([invoice.InquiryPhase, invoice.State, invoice.LastError,
+            invoice.LastInquiryUtc, invoice.LastInquiryResponseJson]);
+        if (cell.dataset.signature === signature) return;
+        cell.dataset.signature = signature;
+        cell.className = "inquiry-result";
+        cell.replaceChildren();
+        const note = document.createElement("div");
+        note.textContent = inquiryResultText(invoice);
+        cell.appendChild(note);
+        if (invoice.LastInquiryUtc) {
+            const time = document.createElement("small");
+            time.textContent = "آخرین پاسخ: " + new Date(invoice.LastInquiryUtc +
+                (/Z$|[+-]\d\d:\d\d$/.test(invoice.LastInquiryUtc) ? "" : "Z")).toLocaleString("fa-IR");
+            cell.appendChild(time);
+        }
+        if (invoice.LastInquiryResponseJson) {
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "جزئیات پاسخ";
+            const pre = document.createElement("pre");
+            pre.textContent = invoice.LastInquiryResponseJson;
+            details.append(summary, pre);
+            cell.appendChild(details);
+        }
+    }
+
 
     function setStatus(message, error) {
         status.className = error ? "alert alert-danger" : "alert alert-info";
@@ -51,31 +115,15 @@
         return cell;
     }
 
-    function showSavedResponse(invoice) {
-        results.replaceChildren();
-        const heading = document.createElement("div");
-        heading.textContent = "آخرین پاسخ ذخیره‌شدهٔ امید برای فاکتور " +
-            (invoice.InvoiceNumber || invoice.InvoiceId) +
-            (invoice.LastInquiryUtc
-                ? " — " + new Date(invoice.LastInquiryUtc).toLocaleString("fa-IR")
-                : "");
-        const pre = document.createElement("pre");
-        pre.style.whiteSpace = "pre-wrap";
-        pre.style.direction = "ltr";
-        pre.style.textAlign = "left";
-        pre.textContent = invoice.LastInquiryResponseJson || "پاسخی ذخیره نشده است.";
-        results.append(heading, pre);
-    }
-
     function selectedInvoices() {
         return visibleInvoices.filter(function (invoice) {
-            return selectedIds.has(invoice.InvoiceId);
+            return selectedIds.has(invoice.InvoiceId) && !isInquiring(invoice);
         });
     }
 
     function updateButtons() {
         const count = selectedInvoices().length;
-        submitButton.disabled = busy || count === 0;
+        submitButton.disabled = busy || enqueueing || count === 0;
         exportButton.disabled = busy || visibleInvoices.length === 0;
         searchButton.disabled = busy;
         submitButton.innerHTML = '<i class="fa fa-bolt" aria-hidden="true"></i> ' +
@@ -98,9 +146,11 @@
 
         visibleInvoices.forEach(function (invoice, index) {
             const tr = document.createElement("tr");
+            tr.dataset.invoiceId = invoice.InvoiceId;
             const selectionCell = document.createElement("td");
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
+            checkbox.disabled = isInquiring(invoice);
             checkbox.checked = selectedIds.has(invoice.InvoiceId);
             checkbox.setAttribute("aria-label", "انتخاب فاکتور " +
                 (invoice.InvoiceNumber || invoice.InvoiceId));
@@ -122,21 +172,8 @@
             addTextCell(tr, invoice.InvoiceDate);
             addTextCell(tr, invoice.CustomerName);
             addTextCell(tr, "رکورد محلی امید");
-            const inquiryCell = addTextCell(tr, inquiryNotes.get(invoice.InvoiceId) ||
-                (invoice.LastInquiryUtc
-                    ? "آخرین پاسخ در " + new Date(invoice.LastInquiryUtc).toLocaleString("fa-IR")
-                    : "هنوز استعلام نشده است."));
-            if (invoice.LastInquiryResponseJson) {
-                const responseButton = document.createElement("button");
-                responseButton.type = "button";
-                responseButton.className = "btn btn-xs btn-default";
-                responseButton.style.marginRight = "6px";
-                responseButton.textContent = "مشاهدهٔ پاسخ آخر";
-                responseButton.addEventListener("click", function () {
-                    showSavedResponse(invoice);
-                });
-                inquiryCell.appendChild(responseButton);
-            }
+            const inquiryCell = addTextCell(tr, "");
+            renderInquiryCell(inquiryCell, invoice);
             addTextCell(tr, money(invoice.NetPrice));
             addTextCell(tr, money(invoice.TotalTax));
 
@@ -221,8 +258,9 @@
             }
 
             invoices = data.data;
-            inquiryNotes.clear();
+
             applyLocalFilters();
+            await refreshInquiryStatuses();
         } catch (error) {
             invoices = [];
             visibleInvoices = [];
@@ -235,113 +273,74 @@
         }
     }
 
-    function showResponse(title, value, description) {
-        const box = document.createElement("div");
-        box.className = "well well-sm";
-        const heading = document.createElement("strong");
-        heading.textContent = title;
-        box.appendChild(heading);
+    // این درخواست کوتاه است و فقط آخرین وضعیت دیتابیس را می‌خواند؛ استعلام امید را تکرار نمی‌کند.
+    async function refreshInquiryStatuses() {
+        if (polling || !visibleInvoices.length) return;
+        polling = true;
+        try {
+            const ids = visibleInvoices.map(x => x.InvoiceId);
+            for (let start = 0; start < ids.length; start += 100) {
+                const response = await fetch(page.dataset.statusUrl, {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(ids.slice(start, start + 100))
+                });
+                if (!response.ok) throw new Error("خواندن آخرین نتیجه ناموفق بود؛ دوباره بررسی می‌شود.");
+                const data = await response.json();
+                for (const saved of data.data || []) {
+                    const invoice = invoices.find(x => x.InvoiceId.toLowerCase() === saved.InvoiceId.toLowerCase());
+                    if (!invoice) continue;
+                    Object.assign(invoice, saved);
+                    const tr = Array.from(rows.children).find(x => x.dataset.invoiceId === invoice.InvoiceId);
+                    if (tr) {
+                        tr.cells[5].textContent = stateCaption(invoice.State);
+                        tr.cells[6].textContent = invoice.LastError ? readableError(invoice.LastError) : "—";
+                        renderInquiryCell(tr.cells[10], invoice);
+                        tr.cells[0].querySelector("input").disabled = isInquiring(invoice);
+                    }
+                }
+            }
+            updateButtons();
+        } catch (error) {
+            setStatus("خواندن آخرین نتایج ناموفق بود؛ تلاش مجدد انجام می‌شود. کار پس‌زمینه با بستن صفحه متوقف نمی‌شود.", true);
+        } finally { polling = false; }
+    }
 
-        const note = document.createElement("p");
-        note.textContent = description;
-        box.appendChild(note);
-
-        const pre = document.createElement("pre");
-        pre.textContent = typeof value === "string"
-            ? value : JSON.stringify(value, null, 2);
-        box.appendChild(pre);
-        results.appendChild(box);
+    async function pollInquiryStatuses() {
+        await refreshInquiryStatuses();
+        pollTimer = setTimeout(pollInquiryStatuses,
+            invoices.some(isInquiring) ? 3000 : 15000);
     }
 
     async function inquireSelected(selected) {
-        if (busy) return;
+        if (busy || enqueueing) return;
         selected = selected || selectedInvoices();
         if (!selected.length) return;
-
-        busy = true;
+        enqueueing = true;
         updateButtons();
-        results.replaceChildren();
-
         try {
             for (let start = 0; start < selected.length; start += 100) {
                 const batch = selected.slice(start, start + 100);
-                const number = Math.floor(start / 100) + 1;
-                setStatus("در حال پیگیری دستهٔ " + number + " از امید؛ " +
-                    "در صورت خالی بودن نتیجه، استعلام هر ۳۰ ثانیه تکرار می‌شود " +
-                    "(حداکثر ۲۰ تلاش). لطفاً پنجره را نبندید.");
-
                 const response = await fetch(page.dataset.inquiryUrl, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Accept: "application/json"
-                    },
-                    body: JSON.stringify(batch.map(function (item) {
-                        return item.InvoiceId;
-                    }))
+                    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+                    body: JSON.stringify(batch.map(x => x.InvoiceId))
                 });
-                const text = await response.text();
-                let data;
-                try { data = JSON.parse(text); } catch { data = text; }
-                const attempts = Number(
-                    response.headers.get("X-Omid-Inquiry-Attempts") || 1);
-                const hasFinalResult =
-                    response.headers.get("X-Omid-Inquiry-Final") === "true";
-                const savedState =
-                    response.headers.get("X-Omid-Inquiry-State");
-                const savedMessageHeader =
-                    response.headers.get("X-Omid-Inquiry-Message");
-                let savedMessage = "";
-                try {
-                    savedMessage = savedMessageHeader
-                        ? decodeURIComponent(savedMessageHeader) : "";
-                } catch { savedMessage = ""; }
-
-                const failed = !response.ok ||
-                    (data && typeof data === "object" &&
-                     (data.success === false || data.data?.success === false));
-                const noFinalResult = !failed && !hasFinalResult;
-                const message = failed
-                    ? "استعلام ناموفق بود؛ پاسخ و لاگ امید را بررسی کنید."
-                    : noFinalResult
-                        ? "پس از " + attempts + " تلاش، نتیجهٔ نهایی هنوز آماده نیست."
-                        : "نتیجه پس از " + attempts +
-                          " تلاش دریافت شد؛ جزئیات را در JSON بررسی کنید.";
-
-                showResponse("دستهٔ " + number + " — فاکتورهای " +
-                    batch.map(function (item) {
-                        return item.InvoiceNumber || item.InvoiceId;
-                    }).join("، "), data, savedMessage || message);
-
-                // سرور برای هر فاکتور وضعیت واقعی ذخیره‌شده را برمی‌گرداند؛ تکی و گروهی یکسان‌اند.
-                const savedItems = Array.isArray(data?.savedResults) ? data.savedResults : [];
-                for (const invoice of batch) {
-                    const saved = savedItems.find(function (item) {
-                        return String(item.invoiceId).toLowerCase() === String(invoice.InvoiceId).toLowerCase();
-                    });
-                    const current = invoices.find(function (item) { return item.InvoiceId === invoice.InvoiceId; });
-                    if (current && saved && !saved.stale) {
-                        current.State = saved.state;
-                        current.LastError = saved.message || null;
-                        current.LastInquiryResponseJson = saved.responseJson;
-                        current.LastInquiryUtc = new Date().toISOString();
-                    }
-                    inquiryNotes.set(invoice.InvoiceId, saved?.message ||
-                        (saved?.state === "Accepted" ? "صورتحساب تأیید شد." : savedMessage || message));
+                const data = await response.json();
+                if (!response.ok || data.success !== true)
+                    throw new Error(data.message || "ثبت استعلام ناموفق بود.");
+                for (const item of batch) {
+                    item.InquiryPhase = "Queued";
+                    selectedIds.delete(item.InvoiceId);
                 }
-
-                if (failed)
-                    throw new Error(data?.message || message);
             }
-
-            setStatus("پاسخ استعلام " + selected.length +
-                " فاکتور دریافت شد؛ جزئیات پایین صفحه است.");
+            setStatus("استعلام در پس‌زمینه ادامه دارد. می‌توانید از صفحه استفاده کنید؛ نتیجهٔ هر صورتحساب در ستون نتیجه استعلام به‌روز می‌شود.");
         } catch (error) {
-            setStatus(error.message || "استعلام ناموفق بود.", true);
+            setStatus(error.message || "ثبت استعلام ناموفق بود؛ وضعیت جدول را بررسی کنید.", true);
         } finally {
-            busy = false;
+            enqueueing = false;
             renderRows();
-            updateButtons();
+            await refreshInquiryStatuses();
+            clearTimeout(pollTimer);
+            pollTimer = setTimeout(pollInquiryStatuses, 3000);
         }
     }
 
@@ -355,12 +354,12 @@
     function exportForExcel() {
         if (!visibleInvoices.length) return;
         const headers = ["شماره فاکتور", "تاریخ ثبت", "شعبه", "مشتری",
-            "وضعیت امید", "شناسه پیگیری", "مبلغ خالص", "مالیات"];
+            "وضعیت امید", "شناسه پیگیری", "نتیجه استعلام", "مبلغ خالص", "مالیات"];
         const lines = [headers.map(csvCell).join(",")];
         for (const item of visibleInvoices) {
             lines.push([item.InvoiceNumber, item.InvoiceDate, item.StoreName,
                 item.CustomerName, stateCaption(item.State), item.TrackingId,
-                item.NetPrice, item.TotalTax].map(csvCell).join(","));
+                inquiryResultText(item), item.NetPrice, item.TotalTax].map(csvCell).join(","));
         }
         const blob = new Blob(["\uFEFF" + lines.join("\r\n")],
             { type: "text/csv;charset=utf-8" });
@@ -393,7 +392,7 @@
 
     selectAll.addEventListener("change", function () {
         for (const invoice of visibleInvoices) {
-            if (selectAll.checked) selectedIds.add(invoice.InvoiceId);
+            if (selectAll.checked && !isInquiring(invoice)) selectedIds.add(invoice.InvoiceId);
             else selectedIds.delete(invoice.InvoiceId);
         }
         renderRows();
@@ -410,4 +409,5 @@
     $(storesFilter).on("change.omidInquiry", applyLocalFilters);
 
     loadStores();
+    pollTimer = setTimeout(pollInquiryStatuses, 3000);
 })();

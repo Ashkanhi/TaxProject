@@ -190,22 +190,28 @@ namespace TaxWebAppCore8.Controllers
                     });
                 }
 
-                // چند فاکتور در یک درخواست به امید ارسال می‌شوند.
+                // انتخاب‌های کاربر با درخواست‌های تکی و پشت‌سرهم به امید ارسال می‌شوند.
                 var result = await service.SubmitBatchInvoicesAsync(
                     invoices, client, cancellationToken);
 
-                int pendingCount = 0;
-                int unknownCount = 0;
-                var items = new List<object>();
+                int pendingCount = result.Items.Count(item => item.State == "Pending");
+                int errorCount = result.Items.Count(item => item.State == "Error");
+                int notSentCount = result.Items.Count(item => item.State == "NotSent");
+                var errorItem = result.Items.FirstOrDefault(item => item.State == "Error");
 
-                foreach (var item in result.Items)
+                return Json(new
                 {
-                    if (item.State == "Pending")
-                        pendingCount++;
-                    else
-                        unknownCount++;
-
-                    items.Add(new
+                    success = errorCount == 0 && notSentCount == 0,
+                    pendingCount,
+                    errorCount,
+                    notSentCount,
+                    message = errorCount == 0 && notSentCount == 0
+                        ? $"درخواست {pendingCount} فاکتور به‌صورت تکی پذیرفته شد؛ نتیجهٔ نهایی باید استعلام شود."
+                        : $"{pendingCount} فاکتور پذیرفته شد؛ {notSentCount} فاکتور هنوز ارسال نشده است. " +
+                          (errorItem != null
+                              ? $"خطای فاکتور {errorItem.Inno}: {errorItem.Message}"
+                              : "عملیات پیش از تکمیل همهٔ ارسال‌ها لغو شد."),
+                    items = result.Items.Select(item => new
                     {
                         invoiceId = item.InvoiceId,
                         inno = item.Inno,
@@ -213,18 +219,7 @@ namespace TaxWebAppCore8.Controllers
                         requestId = item.RequestId,
                         trackingId = item.TrackingId,
                         message = item.Message
-                    });
-                }
-
-                return Json(new
-                {
-                    success = unknownCount == 0,
-                    pendingCount,
-                    unknownCount,
-                    message = unknownCount == 0
-                        ? $"درخواست {pendingCount} فاکتور پذیرفته شد؛ نتیجهٔ نهایی باید استعلام شود."
-                        : $"{pendingCount} فاکتور Pending و {unknownCount} فاکتور Unknown است. فاکتور Unknown را دوباره ارسال نکنید.",
-                    items
+                    })
                 });
             }
             catch (Exception ex)

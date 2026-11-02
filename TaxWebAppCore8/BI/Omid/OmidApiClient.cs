@@ -137,6 +137,12 @@ namespace TaxWebAppCore8.BI.Omid
             // اعتبارسنجی قبل از درخواست شبکه‌ای ارسال فاکتور.
             OmidTaxService.ValidateForSend(payload);
 
+            // امید در هر فراخوانی ارسال فقط یک صورتحساب می‌پذیرد.
+            // انتخاب چندتایی باید در لایهٔ سرویس به درخواست‌های تکی تقسیم شود.
+            if (payload.Invoices.Count != 1)
+                throw new InvalidOperationException(
+                    "هر درخواست ارسال به امید باید دقیقاً یک صورتحساب داشته باشد.");
+
             if (string.IsNullOrWhiteSpace(token))
                 throw new InvalidOperationException(
                     "توکن امید برای ارسال صورتحساب خالی است.");
@@ -166,8 +172,8 @@ namespace TaxWebAppCore8.BI.Omid
         }
 
         /// <summary>
-        /// یک یا چند requestId را در یک درخواست به امید استعلام می‌زند.
-        /// پاسخ فعلاً خام برمی‌گردد تا ساختار واقعی آن را بررسی کنیم.
+        /// انتخاب چندتایی را با درخواست‌های تکی و پشت‌سرهم استعلام می‌زند.
+        /// پاسخ تکی خام و پاسخ چندتایی جمع‌بندی محلی نتایج است.
         /// </summary>
         public async Task<string> InquiryAsync(
             IReadOnlyCollection<string> requestIds,
@@ -205,14 +211,23 @@ namespace TaxWebAppCore8.BI.Omid
             // برای کل دسته یک‌بار وارد امید می‌شویم.
             string token = await LoginAsync(cancellationToken);
 
-            // برای یک فاکتور نیز requestIds آرایه‌ای با یک عضو خواهد بود.
-            var payload = new { requestIds = ids };
-
-            return await PostEncryptedAsync(
-                "/api/Invoice/Invoiceinquiry",
-                payload,
-                token,
-                cancellationToken);
+            var rows = new JArray();
+            foreach (string id in ids)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                string response = await PostEncryptedAsync(
+                    "/api/Invoice/Invoiceinquiry", new { requestIds = new[] { id } },
+                    token, cancellationToken);
+                if (ids.Count == 1) return response;
+                foreach (var item in OmidInquiryResponseParser.Parse(response, new[] { id }).Values)
+                    if (item.Row != null) rows.Add(item.Row.DeepClone());
+            }
+            return new JObject
+            {
+                ["success"] = true, ["aggregated"] = true,
+                ["message"] = "نتایج تجمیع‌شدهٔ استعلام‌های تکی",
+                ["data"] = rows, ["statusCode"] = 200
+            }.ToString(Formatting.None);
         }
 
         /// <summary>
@@ -265,14 +280,20 @@ namespace TaxWebAppCore8.BI.Omid
             {
                 // فاکتورهای تعیین‌تکلیف‌شده دوباره در حلقه استعلام نمی‌شوند.
                 var remaining = ids.Where(id => !collected.TryGetValue(id, out var item) || !item.IsFinal).ToArray();
-                string response = await PostEncryptedAsync(
-                    "/api/Invoice/Invoiceinquiry", new { requestIds = remaining }, token, cancellationToken);
-                var current = OmidInquiryResponseParser.Parse(response, remaining);
-                foreach (var pair in current) collected[pair.Key] = pair.Value;
-                attempts = attempt;
+                foreach (string id in remaining)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    // هر HTTP فقط یک requestId دارد؛ همهٔ انتخاب‌ها در همین نوبت بررسی می‌شوند.
+                    // منتظر پایان ۲۰ تلاش فاکتور اول نمی‌مانیم تا به فاکتور دوم برسیم.
+                    string response = await PostEncryptedAsync(
+                        "/api/Invoice/Invoiceinquiry", new { requestIds = new[] { id } }, token, cancellationToken);
+                    var current = OmidInquiryResponseParser.Parse(response, new[] { id });
+                    foreach (var pair in current) collected[pair.Key] = pair.Value;
+                    attempts = attempt;
 
-                // نتیجهٔ هر تلاش پیش از انتظار برای تلاش بعدی ذخیره می‌شود.
-                if (onAttemptCompleted != null) await onAttemptCompleted(current, attempt);
+                    // پیش از درخواست فاکتور بعدی ذخیره می‌کنیم تا خطای بعدی نتیجهٔ قبلی را از بین نبرد.
+                    if (onAttemptCompleted != null) await onAttemptCompleted(current, attempt);
+                }
                 if (ids.All(id => collected[id].IsFinal)) break;
                 if (attempt < maxAttempts) await Task.Delay(retryInterval, cancellationToken);
             }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -99,173 +99,62 @@ namespace TaxWebAppCore8.Controllers
         }
 
 
-        /// <summary>
-        /// یک تا صد فاکتور انتخاب‌شده را با شناسه‌های پیگیری ذخیره‌شده
-        /// در یک درخواست از امید استعلام می‌گیرد.
-        /// هیچ فاکتوری در این مسیر ارسال یا دوباره ارسال نمی‌شود.
-        /// </summary>
+        /// <summary>ثبت سریع کار در صف؛ استعلام در سرویس پس‌زمینه اجرا می‌شود.</summary>
         [HttpPost]
         public async Task<IActionResult> InquirySelected(
-            [FromBody] List<Guid> invoiceIds,
-            CancellationToken cancellationToken)
+            [FromBody] List<Guid> invoiceIds, CancellationToken cancellationToken)
         {
-            if (!string.Equals(
-                BMain.SrvInfo?.ServiceType?.Trim(),
-                "Omid",
-                StringComparison.OrdinalIgnoreCase))
-            {
+            if (!string.Equals(BMain.SrvInfo?.ServiceType?.Trim(), "Omid", StringComparison.OrdinalIgnoreCase))
                 return NotFound();
-            }
-
-            if (invoiceIds == null || invoiceIds.Count < 1 || invoiceIds.Count > 100)
-            {
-                return BadRequest(new
-                {
-                    success = false,
-                    message = "بین ۱ تا ۱۰۰ فاکتور برای استعلام انتخاب کنید."
-                });
-            }
-
-            var savedResults = new Dictionary<Guid, object>();
+            if (invoiceIds == null || invoiceIds.Count < 1 || invoiceIds.Count > 100 ||
+                invoiceIds.Any(id => id == Guid.Empty) || invoiceIds.Distinct().Count() != invoiceIds.Count)
+                return BadRequest(new { success = false, message = "بین ۱ تا ۱۰۰ فاکتور بدون شناسهٔ تکراری انتخاب کنید." });
             try
             {
                 var store = new OmidSubmissionStore(BMain.SrvInfo);
-                var seenInvoiceIds = new HashSet<Guid>();
-                var requestIds = new List<string>();
-
-                foreach (Guid invoiceId in invoiceIds)
+                var job = new Dictionary<Guid, string>();
+                foreach (Guid id in invoiceIds)
                 {
-                    if (invoiceId == Guid.Empty ||
-                        !seenInvoiceIds.Add(invoiceId))
-                    {
-                        return BadRequest(new
-                        {
-                            success = false,
-                            message = "شناسهٔ فاکتور خالی یا تکراری است."
-                        });
-                    }
-
-                    // فقط رکورد ارسالِ ثبت‌شده در دیتابیس محلی معتبر است.
-                    var submission = await store.GetAsync(
-                        invoiceId, cancellationToken);
-
-                    if (submission == null ||
-                        string.IsNullOrWhiteSpace(submission.RequestId) ||
-                        submission.State == "Prepared" ||
-                        submission.State == "Sending")
-                    {
-                        return BadRequest(new
-                        {
-                            success = false,
-                            message = $"فاکتور {invoiceId} هنوز requestId معتبر برای استعلام ندارد."
-                        });
-                    }
-
-                    requestIds.Add(submission.RequestId.Trim());
+                    var row = await store.GetAsync(id, cancellationToken);
+                    if (row == null || row.State == "Prepared" || row.State == "Sending" ||
+                        !Guid.TryParse(row.RequestId, out Guid requestId) || requestId == Guid.Empty)
+                        return BadRequest(new { success = false, message = $"فاکتور {id} رسید معتبر استعلام ندارد." });
+                    job.Add(id, requestId.ToString());
                 }
-
-                var client = HttpContext.RequestServices
-                    .GetRequiredService<OmidApiClient>();
-
-                var invoiceByRequestId = requestIds.Select((id, index) => new
-                {
-                    Id = Guid.Parse(id).ToString(), InvoiceId = invoiceIds[index]
-                }).ToDictionary(item => item.Id, item => item.InvoiceId, StringComparer.OrdinalIgnoreCase);
-                string? savedState = null;
-                string? savedMessage = null;
-
-                OmidInquiryRetryResult inquiry = await client.InquiryWithRetryAsync(
-                    requestIds, cancellationToken, async (items, attempt) =>
-                    {
-                        foreach (var item in items.Values)
-                        {
-                            Guid invoiceId = invoiceByRequestId[item.RequestId];
-                            // رسید قدیمی اجازه ندارد وضعیت ارسال جدید همان فاکتور را تغییر دهد.
-                            var saved = await store.SaveInquiryResultAsync(
-                                invoiceId, item.RequestId, item.State, item.Message,
-                                item.ResponseJson, CancellationToken.None);
-                            string? state = saved?.State;
-                            string? message = saved.HasValue ? saved.Value.Message
-                                : "شناسهٔ ارسال این فاکتور تغییر کرده؛ پاسخ قدیمی روی آن اعمال نشد.";
-                            savedResults[invoiceId] = new
-                            {
-                                invoiceId, state, message, attempts = attempt,
-                                stale = !saved.HasValue, responseJson = item.ResponseJson
-                            };
-                            if (invoiceIds.Count == 1)
-                            {
-                                savedState = state;
-                                savedMessage = message;
-                            }
-                            _logger.LogInformation(
-                                "استعلام امید: فاکتور {InvoiceId}، تلاش {Attempt}، وضعیت ذخیره‌شده {State}",
-                                invoiceId, attempt, state ?? "Stale");
-                        }
-                    });
-
-                if (invoiceIds.Count == 1)
-                {
-                    Response.Headers["X-Omid-Inquiry-State"] = savedState ?? string.Empty;
-                    Response.Headers["X-Omid-Inquiry-Message"] = Uri.EscapeDataString(savedMessage ?? string.Empty);
-                }
-
-                // تعداد تلاش‌ها را برای نمایش در پنل در هدر پاسخ می‌گذاریم.
-                Response.Headers["X-Omid-Inquiry-Attempts"] =
-                    inquiry.Attempts.ToString();
-                Response.Headers["X-Omid-Inquiry-Final"] =
-                    inquiry.HasFinalResult ? "true" : "false";
-
-                OmidApiTraceLogger.TryWriteInquirySummary(
-                    invoiceIds,
-                    inquiry.Attempts,
-                    savedState,
-                    savedMessage,
-                    inquiry.ResponseJson);
-
-                // نتیجهٔ تجمیعی و وضعیت واقعی ذخیره‌شدهٔ هر فاکتور برای نمایش در جدول.
-                JObject panelResponse = JObject.Parse(inquiry.ResponseJson);
-                panelResponse["savedResults"] = JArray.FromObject(savedResults.Values);
-                return Content(panelResponse.ToString(), "application/json; charset=utf-8");
+                if (job.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count() != job.Count)
+                    return BadRequest(new { success = false, message = "شناسهٔ پیگیری استعلام برای چند فاکتور تکراری است." });
+                int queued = HttpContext.RequestServices.GetRequiredService<OmidInquiryQueue>().Enqueue(job);
+                return StatusCode(202, new { success = true, queuedCount = queued,
+                    message = "استعلام در پس‌زمینه انجام می‌شود؛ نتیجه در جدول نمایش داده خواهد شد." });
             }
             catch (Exception ex)
             {
-                _logger.LogError(
-                    ex,
-                    "خطا در استعلام فاکتورهای انتخاب‌شده از امید");
-
-                // خطاهای زمان استعلام، مانند سایر خطاهای امید، سابقه‌دار می‌شوند.
-                try
-                {
-                    var errorStore = new OmidSubmissionStore(BMain.SrvInfo);
-                    foreach (Guid invoiceId in invoiceIds.Distinct())
-                    {
-                        await errorStore.LogAttemptErrorAsync(
-                            invoiceId,
-                            "Inquiry",
-                            "/api/Invoice/Invoiceinquiry",
-                            ex is System.Net.Http.HttpRequestException httpError &&
-                            httpError.StatusCode.HasValue
-                                ? (int)httpError.StatusCode.Value
-                                : null,
-                            "Error",
-                            ex.Message,
-                            CancellationToken.None);
-                    }
-                }
-                catch (Exception logError)
-                {
-                    _logger.LogWarning(
-                        logError,
-                        "ثبت سابقهٔ خطای استعلام امید در جدول انجام نشد");
-                }
-
-                return StatusCode(502, new
-                {
-                    success = false,
-                    message = "استعلام امید ناموفق بود؛ نتایج دریافت‌شده تا این لحظه ذخیره شده‌اند. جزئیات در لاگ سیستم است.",
-                    savedResults = savedResults.Values
-                });
+                _logger.LogError(ex, "ثبت کار استعلام در صف ناموفق بود");
+                return StatusCode(503, new { success = false,
+                    message = "ثبت استعلام در صف ناموفق بود؛ لاگ سیستم را بررسی کنید." });
             }
+        }
+
+        /// <summary>فقط وضعیت محلی را می‌خواند؛ هیچ درخواست تازه‌ای به امید نمی‌فرستد.</summary>
+        [HttpPost]
+        public async Task<IActionResult> InquiryStatuses([FromBody] List<Guid> invoiceIds,
+            CancellationToken cancellationToken)
+        {
+            if (!string.Equals(BMain.SrvInfo?.ServiceType?.Trim(), "Omid", StringComparison.OrdinalIgnoreCase))
+                return NotFound();
+            if (invoiceIds == null || invoiceIds.Count < 1 || invoiceIds.Count > 100)
+                return BadRequest(new { success = false });
+            var store = new OmidSubmissionStore(BMain.SrvInfo);
+            var queue = HttpContext.RequestServices.GetRequiredService<OmidInquiryQueue>();
+            var data = new List<object>();
+            foreach (var id in invoiceIds.Distinct().Where(id => id != Guid.Empty))
+            {
+                var row = await store.GetAsync(id, cancellationToken);
+                if (row == null) continue;
+                data.Add(new { row.InvoiceId, row.State, row.LastError, row.LastInquiryUtc,
+                    row.LastInquiryResponseJson, InquiryPhase = queue.GetPhase(id) });
+            }
+            return Json(new { success = true, data });
         }
 
         /// <summary>

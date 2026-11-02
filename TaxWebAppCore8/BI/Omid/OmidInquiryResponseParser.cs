@@ -66,7 +66,9 @@ namespace TaxWebAppCore8.BI.Omid
                 bool hasErrors = HasContent(errors);
                 string state = "Pending";
                 // success=false به تنهایی دلیل رد قطعی نیست؛ نمونهٔ امید پاسخ موقت هم دارد.
-                if (status == "REJECTED" || (status.Length == 0 && hasErrors && success != true))
+                // امید رد نهایی در مرحلهٔ سامانهٔ مالیاتی را با FAILED نیز برمی‌گرداند.
+                // این پاسخ نباید Pending بماند و دوباره استعلام شود.
+                if (status == "REJECTED" || status == "FAILED" || (status.Length == 0 && hasErrors && success != true))
                     state = "Failed";
                 else if ((status == "ACCEPTED" || (status.Length == 0 && success == true)) && success != false && !hasErrors)
                     state = "Accepted";

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Threading;
@@ -700,6 +700,22 @@ WHERE InvoiceId = @InvoiceId
         /// وقتی پس از شروع ارسال، نتیجهٔ آن نامشخص بماند، وضعیت را Unknown می‌کند.
         /// فاکتور Unknown نباید خودکار دوباره ارسال شود.
         /// </summary>
+        // خطای خودِ فراخوانی استعلام، وضعیت ارسال و خطای مالی قبلی را تغییر نمی‌دهد.
+        public async Task SaveInquiryFailureAsync(Guid invoiceId, string expectedRequestId,
+            string responseJson, CancellationToken cancellationToken = default)
+        {
+            const string sql = @"UPDATE dbo.OmidInvoiceSubmission
+SET LastInquiryResponseJson = @ResponseJson, LastInquiryUtc = SYSUTCDATETIME(), UpdatedUtc = SYSUTCDATETIME()
+WHERE InvoiceId = @InvoiceId AND RequestId = @RequestId AND State NOT IN (N'Prepared', N'Sending');";
+            using var connection = new SqlConnection(_connectionString);
+            using var command = new SqlCommand(sql, connection);
+            command.Parameters.Add("@InvoiceId", SqlDbType.UniqueIdentifier).Value = invoiceId;
+            command.Parameters.Add("@RequestId", SqlDbType.NVarChar, 100).Value = expectedRequestId;
+            command.Parameters.Add("@ResponseJson", SqlDbType.NVarChar, -1).Value = responseJson;
+            await connection.OpenAsync(cancellationToken);
+            await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+
         public async Task MarkUnknownAsync(
             Guid invoiceId,
             string error,

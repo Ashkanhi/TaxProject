@@ -1,4 +1,4 @@
-@{
+﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewData["Title"] = "استعلام وضعیت امید";
 }
@@ -19,9 +19,11 @@
     #omidInquiryPage #tblInquiry th,
     #omidInquiryPage #tblInquiry td { text-align: center; vertical-align: middle; }
     #omidInquiryPage #tblInquiry th { background: #dcdcdc; color: #1a1a1a; }
-    #omidInquiryPage #omidInquiryResults pre {
+    #omidInquiryPage .inquiry-result pre {
         direction: ltr; text-align: left; white-space: pre-wrap;
     }
+    #omidInquiryPage .inquiry-result { min-width: 220px; max-width: 420px; text-align: right !important; white-space: normal; overflow-wrap: anywhere; }
+    #omidInquiryPage .inquiry-result summary { cursor: pointer; color: #176b83; margin-top: 6px; }
 </style>
 <link rel="stylesheet" href="~/Content/OmidTheme.css" asp-append-version="true" />
 
@@ -29,6 +31,7 @@
      style="direction:rtl"
      data-list-url="@Url.Action("GetTrackable", "OmidInquiry")"
      data-inquiry-url="@Url.Action("InquirySelected", "OmidInquiry")"
+     data-status-url="@Url.Action("InquiryStatuses", "OmidInquiry")"
      data-stores-url="@Url.Action("GetStores", "OmidInquiry")"
      data-check-url="@Url.Action("CheckConnection", "OmidInquiry")">
     <div class="container myContainer">
@@ -126,7 +129,7 @@
                         <th>شماره فاکتور</th><th>وضعیت</th>
                         <th>توضیح وضعیت</th><th>تاریخ ثبت</th>
                         <th>مشتری</th><th>منبع وضعیت</th>
-                        <th>شرح استعلام</th><th>مبلغ خالص</th>
+                        <th>نتیجه استعلام</th><th>مبلغ خالص</th>
                         <th>مالیات</th>
                     </tr></thead>
                     <tbody id="omidInquiryRows">
@@ -136,12 +139,7 @@
             </div>
         </div></div></div>
 
-        <div class="x_panel">
-            <strong>پاسخ استعلام امید</strong>
-            <div id="omidInquiryResults" style="margin-top:12px">
-                هنوز استعلامی انجام نشده است.
-            </div>
-        </div>
+
     </div>
 </div>
 
