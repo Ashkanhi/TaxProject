@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../CustomerSettingsFixture.cs" Link="CustomerSettingsFixture.cs" />
     <ProjectReference Include="../../TaxWebAppCore8/TaxWebAppCore8.csproj" />
   </ItemGroup>
 </Project>

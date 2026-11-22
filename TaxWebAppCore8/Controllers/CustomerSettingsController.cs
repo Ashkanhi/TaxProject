@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using TaxServiceAndApp.BI;
+using System.Data.SqlClient;
 using TaxWebAppCore8.BI;
 using TaxWebAppCore8.BI.Omid;
 using Microsoft.Extensions.Options;
@@ -8,18 +8,16 @@ namespace TaxWebAppCore8.Controllers;
 
 [SystemToolsPassword("customer")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class CustomerSettingsController : Controller
+public sealed class CustomerSettingsController(CustomerSettingsStore store) : Controller
 {
-    private CustomerSettingsStore Store => new(BMain.ServerResourcesPath);
-
     [HttpGet]
     public IActionResult Index()
     {
-        try { return View(Store.Read(includeSecrets: true)); }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
+        try { return View(store.Read(includeSecrets: true)); }
+        catch (SqlException)
         {
             ViewData["Unavailable"] = true;
-            ModelState.AddModelError("", "خواندن فایل تنظیمات ممکن نیست؛ مسیر فایل و دسترسی سرور بررسی شود.");
+            ModelState.AddModelError("", "خواندن تنظیمات ممکن نیست؛ اتصال SQL Server و دسترسی به جدول TaxConfiguration را بررسی کنید.");
             return View(new CustomerSettingsForm());
         }
     }
@@ -30,15 +28,15 @@ public sealed class CustomerSettingsController : Controller
         List<string> errors;
         try
         {
-            errors = ModelState.IsValid ? Store.Save(form) : ["اطلاعات فرم معتبر نیست."];
+            errors = ModelState.IsValid ? store.Save(form) : ["اطلاعات فرم معتبر نیست."];
             if (errors.Count == 0)
             {
                 TempData["CustomerSettingsSaved"] = "تنظیمات ذخیره شد. برای اعمال تغییرات، برنامه را راه‌اندازی مجدد کنید.";
                 return RedirectToAction(nameof(Index));
             }
         }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
-        { errors = ["ذخیره تنظیمات ممکن نشد؛ فایل و دسترسی نوشتن روی پوشه تنظیمات بررسی شود."]; }
+        catch (SqlException)
+        { errors = ["ذخیره تنظیمات ممکن نشد؛ اتصال SQL Server و دسترسی نوشتن در جدول TaxConfiguration را بررسی کنید."]; }
         // Values are only displayed on this password-protected, non-cacheable page.
         ModelState.Clear();
         foreach (var error in errors) ModelState.AddModelError("", error);
@@ -53,7 +51,7 @@ public sealed class CustomerSettingsController : Controller
             return BadRequest(new { Success = false, Message = "برای تست ارتباط امید، سرویس امید را انتخاب کنید و اطلاعات آن را وارد کنید." });
         try
         {
-            var saved = Store.Read(includeSecrets: true);
+            var saved = store.Read(includeSecrets: true);
             if (saved.Version != form.Version)
                 return Conflict(new { Success = false, Message = "تنظیمات تغییر کرده است؛ صفحه را دوباره باز کنید." });
             var config = OmidSettingsConnectionTest.BuildConfig(form.Values, saved.Values);
@@ -83,7 +81,7 @@ public sealed class CustomerSettingsController : Controller
         { return Json(new { Success = false, Message = "مهلت تست ارتباط با امید پایان یافت؛ دوباره تلاش کنید." }); }
         catch (Exception ex) when (ex is Newtonsoft.Json.JsonException or InvalidOperationException or System.Security.Cryptography.CryptographicException or ArgumentException or FormatException)
         { return Json(new { Success = false, Message = "ورود به امید تأیید نشد؛ پاسخ معتبر یا توکن ورود دریافت نشد. تنظیمات و کلیدهای امید را بررسی کنید." }); }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
+        catch (SqlException)
         { return Json(new { Success = false, Message = "خواندن تنظیمات ذخیره‌شده ممکن نیست؛ صفحه را دوباره باز کنید." }); }
     }
 
@@ -93,7 +91,7 @@ public sealed class CustomerSettingsController : Controller
         if (!ModelState.IsValid) return BadRequest(new { Success = false, Message = "اطلاعات اتصال معتبر نیست." });
         try
         {
-            var saved = Store.Read(includeSecrets: true);
+            var saved = store.Read(includeSecrets: true);
             if (saved.Version != form.Version)
                 return Conflict(new { Success = false, Message = "تنظیمات تغییر کرده است؛ صفحه را دوباره باز کنید." });
             var connection = SettingsDatabaseConnection.Build(form.Values, saved.Values.GetValueOrDefault("UserPass", ""));
@@ -102,7 +100,7 @@ public sealed class CustomerSettingsController : Controller
         }
         catch (ArgumentException)
         { return BadRequest(new { Success = false, Message = "آدرس سرور، نام دیتابیس، نام کاربری و مهلت اتصال (۱ تا ۳۶۰۰ ثانیه) را بررسی کنید." }); }
-        catch (System.Data.SqlClient.SqlException ex)
+        catch (SqlException ex)
         {
             var message = ex.Number switch
             {
@@ -114,7 +112,5 @@ public sealed class CustomerSettingsController : Controller
         }
         catch (OperationCanceledException)
         { return Json(new { Success = false, Message = "مهلت تست اتصال پایان یافت؛ دسترسی سرور را بررسی کنید." }); }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
-        { return Json(new { Success = false, Message = "خواندن تنظیمات اتصال ممکن نیست." }); }
     }
 }

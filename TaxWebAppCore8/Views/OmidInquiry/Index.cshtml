@@ -1,6 +1,8 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = "استعلام وضعیت امید";
+    var isRimaCalculate = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "RimaCalculate", StringComparison.OrdinalIgnoreCase);
+    var inquiryController = isRimaCalculate ? "RimaCalculate" : "OmidInquiry";
+    ViewData["Title"] = isRimaCalculate ? "استعلام وضعیت ریما" : "استعلام وضعیت امید";
 }
 
 <style>
@@ -29,11 +31,12 @@
 
 <div id="omidInquiryPage" class="col-md-12 col-sm-12 col-xs-12"
      style="direction:rtl"
-     data-list-url="@Url.Action("GetTrackable", "OmidInquiry")"
-     data-inquiry-url="@Url.Action("InquirySelected", "OmidInquiry")"
-     data-status-url="@Url.Action("InquiryStatuses", "OmidInquiry")"
-     data-stores-url="@Url.Action("GetStores", "OmidInquiry")"
-     data-check-url="@Url.Action("CheckConnection", "OmidInquiry")">
+     data-provider="@(isRimaCalculate ? "RimaCalculate" : "Omid")"
+     data-list-url="@Url.Action("GetTrackable", inquiryController)"
+     data-inquiry-url="@Url.Action("InquirySelected", inquiryController)"
+     data-status-url="@(isRimaCalculate ? null : Url.Action("InquiryStatuses", inquiryController))"
+     data-stores-url="@Url.Action("GetStores", inquiryController)"
+     data-check-url="@Url.Action("CheckConnection", isRimaCalculate ? "SendInvoice" : inquiryController)">
     <div class="container myContainer">
         <div class="x_panel"><div class="card-body">
             <div class="omid-card-heading">
@@ -112,6 +115,10 @@
                 <div style="clear:both"></div>
                 <div id="omidInquiryStatus" role="status" class="alert alert-info">
                     بازهٔ تاریخ را انتخاب و جستجو کنید.
+                    @if (isRimaCalculate)
+                    {
+                        <span>استعلام برای فاکتورهای در انتظار تعیین وضعیت فعال است.</span>
+                    }
                 </div>
             </form>
         </div></div>

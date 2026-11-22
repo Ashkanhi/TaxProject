@@ -81,7 +81,7 @@
 	<ConnectionTimeOut>120</ConnectionTimeOut>
 	<!--Based On Second-->
 
-	<ServiceType>NewTax</ServiceType>
+	<ServiceType>RimaCalculate</ServiceType>
 	<!--Tis OR Tax Or Rima Or RimaCalculate Or Omid-->
 
 	<DataBaseType>Baran</DataBaseType>

@@ -14,8 +14,8 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<AssemblyVersion>2.0.0</AssemblyVersion>
-		<FileVersion>2.0.0</FileVersion>
+		<AssemblyVersion>4.0.0.1</AssemblyVersion>
+		<FileVersion>4.0.0.1</FileVersion>
 		<PlatformTarget>x64</PlatformTarget>
 		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
 		<UserSecretsId>ea0ff1dc-dbb7-4304-8abd-910dea068e12</UserSecretsId>

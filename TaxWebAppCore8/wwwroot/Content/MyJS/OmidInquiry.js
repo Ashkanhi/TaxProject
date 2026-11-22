@@ -3,6 +3,9 @@
 
     const page = document.getElementById("omidInquiryPage");
     if (!page) return;
+    const isRimaCalculate = page.dataset.provider === "RimaCalculate";
+    const providerName = isRimaCalculate ? "ریما" : "امید";
+    if (isRimaCalculate) document.getElementById("menu-inquiry")?.classList.add("active");
 
     const fromDate = document.getElementById("txtFromDate");
     const toDate = document.getElementById("txtToDate");
@@ -29,8 +32,13 @@
             invoice.InquiryPhase === "Finished";
     }
 
+    function canInquire(invoice) {
+        return !isInquiring(invoice) && (!isRimaCalculate || invoice.State === "Pending");
+    }
+
     // پیام فارسی از پاسخ ذخیره‌شده استخراج می‌شود؛ JSON خام فقط در جزئیات همان ردیف است.
     function inquiryResultText(invoice) {
+        if (isRimaCalculate) return invoice.InquiryMessage || "—";
         if (invoice.InquiryPhase === "Queued") return "در صف استعلام";
         let response;
         try { response = JSON.parse(invoice.LastInquiryResponseJson || "null"); } catch (_) { }
@@ -61,7 +69,7 @@
 
     function renderInquiryCell(cell, invoice) {
         const signature = JSON.stringify([invoice.InquiryPhase, invoice.State, invoice.LastError,
-            invoice.LastInquiryUtc, invoice.LastInquiryResponseJson]);
+            invoice.LastInquiryUtc, invoice.LastInquiryResponseJson, invoice.InquiryMessage]);
         if (cell.dataset.signature === signature) return;
         cell.dataset.signature = signature;
         cell.className = "inquiry-result";
@@ -117,7 +125,7 @@
 
     function selectedInvoices() {
         return visibleInvoices.filter(function (invoice) {
-            return selectedIds.has(invoice.InvoiceId) && !isInquiring(invoice);
+            return selectedIds.has(invoice.InvoiceId) && canInquire(invoice);
         });
     }
 
@@ -125,11 +133,12 @@
         const count = selectedInvoices().length;
         submitButton.disabled = busy || enqueueing || count === 0;
         exportButton.disabled = busy || visibleInvoices.length === 0;
-        searchButton.disabled = busy;
+        searchButton.disabled = busy || enqueueing;
         submitButton.innerHTML = '<i class="fa fa-bolt" aria-hidden="true"></i> ' +
             "استعلام صورتحساب" + (count ? " (" + count + ")" : "");
-        selectAll.checked = visibleInvoices.length > 0 &&
-            count === visibleInvoices.length;
+        const selectableCount = visibleInvoices.filter(canInquire).length;
+        selectAll.checked = selectableCount > 0 && count === selectableCount;
+        selectAll.disabled = selectableCount === 0;
     }
 
     function renderRows() {
@@ -150,7 +159,7 @@
             const selectionCell = document.createElement("td");
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
-            checkbox.disabled = isInquiring(invoice);
+            checkbox.disabled = !canInquire(invoice);
             checkbox.checked = selectedIds.has(invoice.InvoiceId);
             checkbox.setAttribute("aria-label", "انتخاب فاکتور " +
                 (invoice.InvoiceNumber || invoice.InvoiceId));
@@ -171,7 +180,7 @@
                 (invoice.State === "Pending" ? "نتیجهٔ نهایی هنوز مشخص نیست." : ""));
             addTextCell(tr, invoice.InvoiceDate);
             addTextCell(tr, invoice.CustomerName);
-            addTextCell(tr, "رکورد محلی امید");
+            addTextCell(tr, invoice.InquirySource || "رکورد محلی امید");
             const inquiryCell = addTextCell(tr, "");
             renderInquiryCell(inquiryCell, invoice);
             addTextCell(tr, money(invoice.NetPrice));
@@ -219,12 +228,12 @@
             }
             OmidStoreFilter.init(storesFilter);
         } catch (error) {
-            console.error("خواندن فروشگاه‌های امید ناموفق بود.", error);
+            console.error("خواندن فروشگاه‌های " + providerName + " ناموفق بود.", error);
         }
     }
 
     async function loadInvoices() {
-        if (busy) return;
+        if (busy || enqueueing) return;
 
         const start = fromDate.value.trim();
         const end = toDate.value.trim();
@@ -275,7 +284,7 @@
 
     // این درخواست کوتاه است و فقط آخرین وضعیت دیتابیس را می‌خواند؛ استعلام امید را تکرار نمی‌کند.
     async function refreshInquiryStatuses() {
-        if (polling || !visibleInvoices.length) return;
+        if (isRimaCalculate || polling || !visibleInvoices.length) return;
         polling = true;
         try {
             const ids = visibleInvoices.map(x => x.InvoiceId);
@@ -317,6 +326,9 @@
         if (!selected.length) return;
         enqueueing = true;
         updateButtons();
+        let processed = 0;
+        let failed = 0;
+        if (isRimaCalculate) setStatus("در حال استعلام فاکتورهای انتخاب‌شده از ریما…");
         try {
             for (let start = 0; start < selected.length; start += 100) {
                 const batch = selected.slice(start, start + 100);
@@ -327,20 +339,34 @@
                 const data = await response.json();
                 if (!response.ok || data.success !== true)
                     throw new Error(data.message || "ثبت استعلام ناموفق بود.");
-                for (const item of batch) {
-                    item.InquiryPhase = "Queued";
-                    selectedIds.delete(item.InvoiceId);
+                if (isRimaCalculate) {
+                    const results = new Map((data.data || []).map(item => [item.InvoiceId.toLowerCase(), item]));
+                    for (const item of batch) {
+                        const result = results.get(item.InvoiceId.toLowerCase());
+                        if (result) Object.assign(item, result);
+                        if (!result || result.InquiryFailed || result.State === "Failed") failed++;
+                    }
+                    processed += batch.length;
+                    renderRows();
+                } else {
+                    for (const item of batch) item.InquiryPhase = "Queued";
                 }
+                for (const item of batch) selectedIds.delete(item.InvoiceId);
             }
-            setStatus("استعلام در پس‌زمینه ادامه دارد. می‌توانید از صفحه استفاده کنید؛ نتیجهٔ هر صورتحساب در ستون نتیجه استعلام به‌روز می‌شود.");
+            if (isRimaCalculate)
+                setStatus(processed + " فاکتور بررسی شد. تعداد موارد دارای خطا: " + failed, failed > 0);
+            else
+                setStatus("استعلام در پس‌زمینه ادامه دارد. می‌توانید از صفحه استفاده کنید؛ نتیجهٔ هر صورتحساب در ستون نتیجه استعلام به‌روز می‌شود.");
         } catch (error) {
             setStatus(error.message || "ثبت استعلام ناموفق بود؛ وضعیت جدول را بررسی کنید.", true);
         } finally {
             enqueueing = false;
             renderRows();
             await refreshInquiryStatuses();
-            clearTimeout(pollTimer);
-            pollTimer = setTimeout(pollInquiryStatuses, 3000);
+            if (!isRimaCalculate) {
+                clearTimeout(pollTimer);
+                pollTimer = setTimeout(pollInquiryStatuses, 3000);
+            }
         }
     }
 
@@ -354,7 +380,7 @@
     function exportForExcel() {
         if (!visibleInvoices.length) return;
         const headers = ["شماره فاکتور", "تاریخ ثبت", "شعبه", "مشتری",
-            "وضعیت امید", "شناسه پیگیری", "نتیجه استعلام", "مبلغ خالص", "مالیات"];
+            "وضعیت " + providerName, "شناسه پیگیری", "نتیجه استعلام", "مبلغ خالص", "مالیات"];
         const lines = [headers.map(csvCell).join(",")];
         for (const item of visibleInvoices) {
             lines.push([item.InvoiceNumber, item.InvoiceDate, item.StoreName,
@@ -366,7 +392,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "OmidInquiry.csv";
+        link.download = page.dataset.provider + "Inquiry.csv";
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -375,14 +401,19 @@
 
     async function checkConnection() {
         checkButton.disabled = true;
-        setStatus("در حال بررسی ارتباط با امید...");
+        setStatus("در حال بررسی ارتباط با " + providerName + "…");
         try {
             const response = await fetch(page.dataset.checkUrl, {
                 headers: { Accept: "application/json" }
             });
             const data = await response.json();
-            setStatus(data.message || "پاسخ تست ارتباط دریافت شد.",
-                !response.ok || data.success !== true);
+            if (isRimaCalculate) {
+                const connected = response.ok && data.success === true && data.Data === true;
+                setStatus(connected ? "ارتباط با ریما برقرار است." : "تست ارتباط با ریما ناموفق بود.", !connected);
+            } else {
+                setStatus(data.message || "پاسخ تست ارتباط دریافت شد.",
+                    !response.ok || data.success !== true);
+            }
         } catch (error) {
             setStatus(error.message || "تست ارتباط ناموفق بود.", true);
         } finally {
@@ -392,7 +423,7 @@
 
     selectAll.addEventListener("change", function () {
         for (const invoice of visibleInvoices) {
-            if (selectAll.checked && !isInquiring(invoice)) selectedIds.add(invoice.InvoiceId);
+            if (selectAll.checked && canInquire(invoice)) selectedIds.add(invoice.InvoiceId);
             else selectedIds.delete(invoice.InvoiceId);
         }
         renderRows();
@@ -409,5 +440,5 @@
     $(storesFilter).on("change.omidInquiry", applyLocalFilters);
 
     loadStores();
-    pollTimer = setTimeout(pollInquiryStatuses, 3000);
+    if (!isRimaCalculate) pollTimer = setTimeout(pollInquiryStatuses, 3000);
 })();

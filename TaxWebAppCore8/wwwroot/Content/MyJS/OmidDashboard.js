@@ -12,7 +12,7 @@
         ['PieAwaitingInquiry', 'ارسال سالم، در انتظار استعلام', '#287ac0'],
         ['PieInquiryErrors', 'خطای استعلام', '#a86b12'],
         ['PieAccepted', 'استعلام موفق', '#17805f'],
-        ['PieOmidErrors', 'خطای امید', '#c34857'],
+        ['PieOmidErrors', root.dataset.sendErrorLabel, '#c34857'],
         ['PieOther', 'سایر وضعیت‌ها', '#8795a5']
     ];
     const number = new Intl.NumberFormat('fa-IR');

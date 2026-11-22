@@ -62,7 +62,7 @@ namespace TaxWebAppCore8.BI.Omid
 
             if (string.IsNullOrWhiteSpace(fiscalId))
                 throw new InvalidOperationException(
-                    "MEMORY_ID در CustomerInformation.xml خالی است.");
+                    "MEMORY_ID در تنظیمات مشتری خالی است.");
 
             return OmidInvoiceMapper.Map(
                 source,

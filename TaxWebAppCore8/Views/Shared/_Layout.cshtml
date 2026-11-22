@@ -1,9 +1,15 @@
+@{
+    var isOmidService = string.Equals(TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
+        "Omid", System.StringComparison.OrdinalIgnoreCase);
+    var isRimaCalculate = TaxWebAppCore8.Controllers.RimaCalculateController.IsActive;
+    var usePortalDesign = isOmidService || (isRimaCalculate && ViewData["LegacyRimaLayout"] is not true);
+}
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>@(string.Equals(TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(), "Omid", System.StringComparison.OrdinalIgnoreCase) ? "پرتال مودیان باران" : "جدول ها | کنترل پنل")</title>
+    <title>@(usePortalDesign ? "پرتال مودیان باران" : "جدول ها | کنترل پنل")</title>
     <!-- Tell the browser to be responsive to screen width -->
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <!-- Bootstrap 3.3.7 -->
@@ -212,10 +218,7 @@
         }
 
     </style>
-    @if (string.Equals(
-        TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-        "Omid",
-        System.StringComparison.OrdinalIgnoreCase))
+    @if (usePortalDesign)
     {
         <style>
             /* نوار بالایی امید را با نوار کناری هماهنگ و سرمه‌ای می‌کنیم. */
@@ -301,16 +304,13 @@
         <header class="main-header">
             <a href="~/Content/index2.html" class="logo">
                 <span class="logo-mini">پنل</span>
-                <span class="logo-lg"><b>@(string.Equals(TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(), "Omid", System.StringComparison.OrdinalIgnoreCase) ? "پرتال مودیان باران" : "کنترل پنل مدیریت")</b></span>
+                <span class="logo-lg"><b>@(usePortalDesign ? "پرتال مودیان باران" : "کنترل پنل مدیریت")</b></span>
             </a>
             <nav class="navbar navbar-static-top">
                 <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
                     <span class="sr-only">Toggle navigation</span>
                 </a>
-                @if (string.Equals(
-                    TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-                    "Omid",
-                    System.StringComparison.OrdinalIgnoreCase))
+                @if (usePortalDesign)
                 {
                     <span class="omid-navbar-title">پرتال مودیان باران</span>
                 }
@@ -387,12 +387,7 @@
                 <ul class="sidebar-menu" data-widget="tree">
                     <li class="header">منو</li>
 
-                    @{ var isOmidService = string.Equals(
-                        TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-                        "Omid",
-                        System.StringComparison.OrdinalIgnoreCase); }
-
-                    @if (isOmidService)
+                    @if (usePortalDesign)
                     {
                         <li id="menu-invoice">
                             <a asp-controller="SendInvoice" asp-action="Index">
@@ -401,29 +396,16 @@
                             </a>
                         </li>
                         <li id="menu-inquiry">
-                            <a asp-controller="OmidInquiry" asp-action="Index">
+                            <a asp-controller="@(isRimaCalculate ? "RimaCalculate" : "OmidInquiry")" asp-action="@(isRimaCalculate ? "Inquiry" : "Index")">
                                 <i class="fa fa-search"></i>
                                 <span>پنل استعلام صورتحساب</span>
                             </a>
                         </li>
                         <li class="header">گزارشات</li>
                         <li id="menu-omid-dashboard">
-                            <a asp-controller="OmidDashboard" asp-action="Index">
+                            <a asp-controller="@(isRimaCalculate ? "RimaCalculate" : "OmidDashboard")" asp-action="@(isRimaCalculate ? "Dashboard" : "Index")">
                                 <i class="fa fa-bar-chart" aria-hidden="true"></i>
                                 <span> وضعیت صورت حساب</span>
-                            </a>
-                        </li>
-                        <li class="header">ابزارهای سیستم</li>
-                        <li id="menu-omid-setup">
-                            <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="setup">
-                                <i class="fa fa-check-square-o"></i>
-                                <span>بررسی صحت ساختار</span>
-                            </a>
-                        </li>
-                        <li id="menu-system-logs">
-                            <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="logs">
-                                <i class="fa fa-file-text-o"></i>
-                                <span>لاگ‌های سیستم</span>
                             </a>
                         </li>
                     }
@@ -452,18 +434,33 @@
                             </ul>
                         </li>
 
-                        <li class="header">ابزارهای سیستم</li>
-                        @* برای سرویس‌های دیگر، لاگ فقط از خود سرور در منو دیده شود. *@
-                        @if (Context.Connection.RemoteIpAddress is { } remoteIp &&
+                    }
+
+                    <li class="header">ابزارهای سیستم</li>
+                    @if (isOmidService)
+                    {
+                        <li id="menu-omid-setup">
+                            <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="setup">
+                                <i class="fa fa-check-square-o"></i>
+                                <span>بررسی صحت ساختار</span>
+                            </a>
+                        </li>
+                        <li id="menu-system-logs">
+                            <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="logs">
+                                <i class="fa fa-file-text-o"></i>
+                                <span>لاگ‌های سیستم</span>
+                            </a>
+                        </li>
+                    }
+                    else if (Context.Connection.RemoteIpAddress is { } remoteIp &&
                         System.Net.IPAddress.IsLoopback(remoteIp))
-                        {
-                            <li id="menu-system-logs">
-                                <a asp-controller="SystemLogs" asp-action="Index">
-                                    <i class="fa fa-file-text-o"></i>
-                                    <span>لاگ‌های سیستم</span>
-                                </a>
-                            </li>
-                        }
+                    {
+                        <li id="menu-system-logs">
+                            <a asp-controller="SystemLogs" asp-action="Index">
+                                <i class="fa fa-file-text-o"></i>
+                                <span>لاگ‌های سیستم</span>
+                            </a>
+                        </li>
                     }
 
                     <li id="menu-customer-settings">
@@ -481,7 +478,7 @@
         </div>
         <footer class="main-footer text-left">
             <strong>&copy; 2019-2025 <a href="https://arghamnegargroup.com/">Argham Negar Group</a></strong>
-            <span class="footer-version" aria-label="نسخهٔ نرم‌افزار">Version 3.3.1.1</span>
+            <span class="footer-version" aria-label="نسخهٔ نرم‌افزار">Version 4.0.0.1</span>
         </footer>
 
         <aside class="control-sidebar control-sidebar-dark">

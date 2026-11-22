@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../CustomerSettingsFixture.cs" Link="CustomerSettingsFixture.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidInquiryQueue.cs" Link="Source/OmidInquiryQueue.cs" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Reference Include="Newtonsoft.Json">

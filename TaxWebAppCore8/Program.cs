@@ -35,7 +35,11 @@ BMain.ServerResourcesPath = Path.Combine(
     "Resources");
 
 // راه‌اندازی منطق فعلی برنامه و بررسی اشیای موردنیاز دیتابیس.
-BMain bmain = new BMain();
+var customerSettings = TaxConfigurationStore.Open(
+    builder.Configuration.GetConnectionString("TaxConfiguration"),
+    BMain.ServerResourcesPath);
+builder.Services.AddSingleton(customerSettings);
+_ = new BMain(customerSettings.LoadServerInfo());
 DatabaseStartupInitializer.EnsureRequiredObjects(BMain.SrvInfo.DBConn);
 
 // ثبت کنترلرها و Viewها و فعال‌سازی کامپایل Razor در زمان اجرا.

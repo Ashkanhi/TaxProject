@@ -32,8 +32,13 @@ namespace TaxWebAppCore8.Controllers
         public ActionResult InquryIndex()
         {
             if (NewTaxController.IsNewTax) return RedirectToAction("Inquiry", "NewTax");
+            if (RimaCalculateController.IsActive) return RedirectToAction("Inquiry", "RimaCalculate");
             return View("~/Views/Home/InquryMainPage.cshtml");
         }
+
+        [HttpGet]
+        public ActionResult InquryIndexOld() => RimaCalculateController.IsActive
+            ? View("~/Views/Home/InquryMainPage_old.cshtml") : NotFound();
 
         // GET: General
         [HttpPost]

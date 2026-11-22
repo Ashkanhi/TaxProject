@@ -14,6 +14,8 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 using System.Web;
 using TaxCollectData.Library.Dto;
@@ -66,6 +68,18 @@ namespace TaxServiceAndApp.Models
         {
             try
             {
+                if (GetRimaApiKey() != null)
+                {
+                    using var client = CreateRimaHttpClient();
+                    client.Timeout = TimeSpan.FromMinutes(5);
+                    SetRimaAuthentication(client, null);
+                    // An empty batch checks the existing send endpoint without creating an invoice.
+                    using var content = new StringContent("[]", Encoding.UTF8, "application/json");
+                    using var response = await client.PostAsync(BuildRimaApiUri("Invoice/Send"), content);
+                    return response.IsSuccessStatusCode ||
+                        response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity;
+                }
+
                 var result = await Login();
                 if (result != null &&
                     result.status == ApplicantAuthenticationStatus.Success)
@@ -188,6 +202,7 @@ namespace TaxServiceAndApp.Models
        .LogInfoMessage($"::TaxService::" +
            $"CreateUniqeTaxID::NewtaxId::" + taxId + "::indatim" + indatim + "::invoiceID::" + invoice.InvoiceID);
 
+            var useV0 = GetRimaApiKey() != null;
             var header = new InvoiceHeaderInputModel()
             {
                 taxid = taxId,
@@ -202,7 +217,9 @@ namespace TaxServiceAndApp.Models
                 tob = inv.Header.Tob,
                 bid = inv.Header.Bid,
                 tinb = inv.Header.Tinb,
-                sbc = inv.Header.Sbc,
+                 sbc = useV0 && !string.IsNullOrWhiteSpace(BMain.SrvInfo.SBC)
+                     ? BMain.SrvInfo.SBC.Trim()
+                     : inv.Header.Sbc,
                 bpc = inv.Header.Bbc,
                 bbc = inv.Header.Bbc,
                 ft = null,// inv.Header.Ft ?? 0,
@@ -229,13 +246,31 @@ namespace TaxServiceAndApp.Models
                 tocv = null,//  inv.Header.Tocv,
 
             };
+            if (useV0)
+            {
+                header.todam = (long?)inv.Header.Todam;
+                header.insp = (long?)inv.Header.Insp;
+                header.tvop = (long?)inv.Header.Tvop;
+                header.tax17 = (long?)inv.Header.Tax17;
+            }
+            var isV0CashSale = useV0 && header.inp == 1 && header.inty == 2 && header.setm == 1;
+            long? cashPayment = useV0 ? (long?)inv.Header.Cap : null;
+            if (isV0CashSale)
+            {
+                // Type-2 cash sales report cap before VAT and payments at their VAT-inclusive amount.
+                header.cap = header.tbill - header.tvam;
+                cashPayment = (long?)inv.Header.Tbill;
+            }
             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
          .LogInfoMessage($"::TaxService::" +
              $"header = new InvoiceHeaderInputModel()-Succes::NewtaxId::" + taxId + "::indatim" + indatim + "::invoiceID::" + invoice.InvoiceID);
 
                 InvoicePaymentInputModel paymentDto = new InvoicePaymentInputModel()
             {
-                pmt = 3,
+                 pmt = isV0CashSale ? 1 : 3,
+                 pv = cashPayment,
+                 // The source has no separate timestamp for the aggregate retail cash payment.
+                 pdt = isV0CashSale && inv.Header.InvoiceDate.HasValue ? indatim : null
             };
 
             var invoiceDtoWrapper = new InvoiceInputModel()
@@ -360,9 +395,37 @@ namespace TaxServiceAndApp.Models
             return new Uri(baseUri, relativePath.TrimStart('/'));
         }
 
+        private static string? GetRimaApiKey()
+        {
+            var configuredKey = BMain.SrvInfo?.RIMA_V0_API_KEY;
+            if (string.IsNullOrEmpty(configuredKey))
+                return null;
+
+            var apiKey = configuredKey.Trim();
+            if (apiKey.Length == 0 || apiKey.Any(character => char.IsWhiteSpace(character) || char.IsControl(character)))
+                throw new RimaConfigurationException("کلید API ریما در تنظیمات معتبر نیست.");
+
+            return apiKey;
+        }
+
+        private static void SetRimaAuthentication(HttpClient client, string? bearerToken)
+        {
+            var apiKey = GetRimaApiKey();
+            if (apiKey != null)
+                client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
+            else
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
+        }
+
+        private static HttpClient CreateRimaHttpClient() =>
+            new(new HttpClientHandler { AllowAutoRedirect = GetRimaApiKey() == null });
+
         private static string GetPersianRimaError(Exception exception, string operationTitle)
         {
-            if (exception is RimaConfigurationException || exception is UriFormatException ||
+            if (exception is RimaConfigurationException)
+                return exception.Message;
+
+            if (exception is UriFormatException ||
                 exception.Message.Contains("Invalid URI", StringComparison.OrdinalIgnoreCase) ||
                 exception.Message.Contains("hostname could not be parsed", StringComparison.OrdinalIgnoreCase))
             {
@@ -991,14 +1054,14 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 ServicePointManager.Expect100Continue = true;
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                 ServicePointManager.ServerCertificateValidationCallback += (sender, cert, chain, sslPolicyErrors) => true;
-                var login = await Login();
-                if (login != null)
+                if (GetRimaApiKey() != null || await Login() != null)
 
-                    using (var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })
+                    using (var client = CreateRimaHttpClient())
                     {
+                        client.Timeout = TimeSpan.FromMinutes(5);
                         client.BaseAddress = BuildRimaApiUri();
                         client.DefaultRequestHeaders.Add("X-OrgId", BMain.SrvInfo.MEMORY_ID); // New header
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", BMain.SrvInfo.FILE_KEY_PRIVATE.Trim());
+                        SetRimaAuthentication(client, BMain.SrvInfo.FILE_KEY_PRIVATE?.Trim());
 
                         var references = models
                             .Where(a => a.fSendState == 2)
@@ -1567,11 +1630,8 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 if (invoices != null)
                 {
 
-                    var options = new JsonSerializerOptions
-                    {
-                        WriteIndented = true,
-                        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                    };
+                    var options = CreateRimaInvoiceJsonOptions();
+                    options.WriteIndented = true;
                     var data = JsonSerializer.Serialize(invoices, options);
                     data = data.Replace("\r\n", "").Replace("\n", "").Replace("\\", "").Replace("  ", "").Replace("   ", "");
                     //SaveInvoiceJsonToLog(data);
@@ -1580,14 +1640,14 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     ServicePointManager.ServerCertificateValidationCallback += (sender, cert, chain, sslPolicyErrors) => true;
 
-                    using (var client = new HttpClient())
+                    using (var client = CreateRimaHttpClient())
                     {
                         client.Timeout = new TimeSpan(0, 5, 0);
                         // client.BaseAddress = new Uri(taxSetting.Url);
 
                         client.DefaultRequestHeaders.Add("X-OrgId", BMain.SrvInfo.MEMORY_ID);  //New 
                         var token = BMain.SrvInfo.FILE_KEY_PRIVATE;
-                        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+                        SetRimaAuthentication(client, token);
 
                         //var content = new StringContent(invoice.ToString(), Encoding.UTF8, "application/json");
                         //var res = client.PostAsync("api/invoices/async", content).Result;
@@ -1668,15 +1728,14 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                     | SecurityProtocolType.Tls12;
                 ServicePointManager.ServerCertificateValidationCallback += (sender, cert, chain, sslPolicyErrors) => true;
 
-                using (var client = new HttpClient())
+                using (var client = CreateRimaHttpClient())
                 {
                     client.Timeout = new TimeSpan(0, 5, 0);
                     client.BaseAddress = BuildRimaApiUri();
 
                     client.DefaultRequestHeaders.Add("X-OrgId", BMain.SrvInfo.MEMORY_ID);  //New 
 
-                    client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.
-                        AuthenticationHeaderValue("Bearer", BMain.SrvInfo.FILE_KEY_PRIVATE);
+                    SetRimaAuthentication(client, BMain.SrvInfo.FILE_KEY_PRIVATE);
                     List<string> refs = new List<string>();
                     refs.Add(InvoiceID);
                     var jrefs = JsonSerializer.Serialize(refs);
@@ -2102,6 +2161,39 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             }
         }
 
+        private static JsonSerializerOptions CreateRimaInvoiceJsonOptions()
+        {
+            var useV0 = GetRimaApiKey() != null;
+            var resolver = new DefaultJsonTypeInfoResolver();
+            resolver.Modifiers.Add(typeInfo =>
+            {
+                if (typeof(BodyItemDto).IsAssignableFrom(typeInfo.Type))
+                {
+                    var property = typeInfo.Properties.FirstOrDefault(property => property.Name == "pspd");
+                    if (property != null)
+                        typeInfo.Properties.Remove(property);
+                }
+
+                if (useV0 && typeInfo.Type == typeof(InvoiceHeaderInputModel))
+                {
+                    var sellerId = typeInfo.Properties.FirstOrDefault(property => property.Name == "tins");
+                    if (sellerId != null)
+                        typeInfo.Properties.Remove(sellerId);
+
+                    foreach (var property in typeInfo.Properties.Where(property => property.Name is "crn" or "scc"))
+                        property.ShouldSerialize = (header, _) => ((InvoiceHeaderInputModel)header).inp != 1;
+                }
+            });
+
+            return new JsonSerializerOptions
+            {
+                WriteIndented = false,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                DefaultIgnoreCondition = useV0 ? JsonIgnoreCondition.WhenWritingNull : JsonIgnoreCondition.Never,
+                TypeInfoResolver = resolver
+            };
+        }
+
         private async Task<string> GetSerializedInvoiceAsync(
             DTOInvoiceLimitParameter invoice,
             bool isCancel,
@@ -2158,11 +2250,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
     LogInfoMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
 + "!! CurrentInvoice.body.Any(a => string.IsNullOrEmpty(a.sstid)) NOT NULL ::GetSerializedInvoiceAsync");
 
-            var options = new JsonSerializerOptions
-            {
-                WriteIndented = false,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            };
+            var options = CreateRimaInvoiceJsonOptions();
 
             var data = JsonSerializer.Serialize(CurrentInvoice, options);
             try
@@ -2270,9 +2358,8 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             {
                 // Combine the serialized invoice data into a JSON array string
                 var combinedData = "[" + string.Join(",", invoiceBatchData.Values) + "]";
-                var login = await Login();
-                if (login != null)
-                    using (var client = new HttpClient())
+                if (GetRimaApiKey() != null || await Login() != null)
+                    using (var client = CreateRimaHttpClient())
                     {
                         client.Timeout = new TimeSpan(0, 5, 0);
                         client.DefaultRequestHeaders.Add("X-orgid", BMain.SrvInfo.MEMORY_ID);
@@ -2280,7 +2367,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
 
                         /// DefaultRequestHeaders.Authorization = Token Login from Login
                         /// /auth/login
-                        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+                        SetRimaAuthentication(client, token);
 
                         var content = new StringContent(combinedData, Encoding.UTF8, "application/json");
                         var res = await client.PostAsync(BuildRimaApiUri("Invoice/Send"),
@@ -2468,7 +2555,9 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                             };
 
                             var data = JsonSerializer.Serialize(content, options);
-                            var resultofRima = JsonSerializer.Serialize(res, options);
+                            var resultofRima = GetRimaApiKey() == null
+                                ? JsonSerializer.Serialize(res, options)
+                                : $"HTTP {(int)res.StatusCode}";
                             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.SaveResult).
                     LogWarningMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                 + " StatusCode BadReq---->::" + data); 

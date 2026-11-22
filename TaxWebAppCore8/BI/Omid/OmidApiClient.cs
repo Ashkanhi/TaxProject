@@ -54,7 +54,7 @@ namespace TaxWebAppCore8.BI.Omid
             _httpClient = httpClient;
             _config = options.Value;
 
-            // آدرس همه درخواست‌ها از CustomerInformation همان مشتری گرفته می‌شود.
+            // آدرس همه درخواست‌ها از تنظیمات همان مشتری گرفته می‌شود.
             if (!Uri.TryCreate(_config.BaseUrl, UriKind.Absolute, out var baseUri) ||
                 (baseUri.Scheme != Uri.UriSchemeHttps && baseUri.Scheme != Uri.UriSchemeHttp))
                 throw new InvalidOperationException("آدرس سرویس امید در تنظیمات ارسال معتبر نیست.");

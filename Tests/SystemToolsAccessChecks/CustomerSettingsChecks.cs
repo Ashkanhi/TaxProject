@@ -1,78 +1,124 @@
-using System.Xml.Linq;
-using System.Xml.Serialization;
-using TaxServiceAndApp.Models.SharedDTO;
 using TaxWebAppCore8.BI;
 
 internal static class CustomerSettingsChecks
 {
     public static void Run()
     {
-        var root = Path.Combine(Path.GetTempPath(), "customer-settings-check-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(Path.Combine(root, "CustomerID"));
-        try
+        foreach (var key in new[] { "SBC", "RIMA_V0_API_KEY" })
+            Assert(CustomerSettingsStore.GetSettingType(key) == "Rima", $"Rima setting classification: {key}");
+        foreach (var field in CustomerSettingsStore.Fields.Where(field => field.Key.StartsWith("OMID_")))
+            Assert(field.SettingType == "Omid", $"Omid setting classification: {field.Key}");
+        foreach (var key in new[] { "TokenType", "FILE_CERTIFICATE", "LIBRARY_PATH", "NEWTAX_API_URL", "NEWTAX_PRIVATE_KEY_PATH",
+            "StoreId", "License", "CertificateName", "PASSWORD", "FILE_KEY_PRIVATE" })
+            Assert(CustomerSettingsStore.GetSettingType(key) == "Direct", $"Direct setting classification: {key}");
+        foreach (var key in new[] { "DataBaseServer", "DbName", "UserId", "UserPass", "ServiceType", "API_URL", "CustomerName", "TINS", "UnknownSetting" })
+            Assert(CustomerSettingsStore.GetSettingType(key) == "Public", $"Shared setting classification: {key}");
+        Assert(new CustomerSettingField("test", "test", "test", Services: "Rima RimaCalculate").SettingType == "Rima",
+            "Both Rima modes belong to one setting type");
+        Assert(new CustomerSettingField("test", "test", "test", Services: "Tax NewTax").SettingType == "Direct",
+            "Both direct modes belong to one setting type");
+
+        foreach (var (service, type) in new[]
         {
-            var path = CustomerSettingsStore.EffectivePath(root);
-            var doc = new XDocument(new XElement("DTOServerInfo",
-                CustomerSettingsStore.Fields.Select(f => new XElement(f.Key, f.Secret ? "fixture-secret" : "fixture")),
-                new XComment("preserve this"), new XElement("License", "fixture-license")));
-            void Set(string key, string value) => doc.Root!.Element(key)!.Value = value;
-            Set("ServiceType", "Omid"); Set("ConnectionTimeOut", "30"); Set("StoreId", "-1");
-            Set("OMID_API_URL", "https://example.invalid"); Set("API_URL", "https://example.invalid");
-            doc.Save(path);
-            var original = File.ReadAllText(path);
-            var store = new CustomerSettingsStore(root);
-            var first = store.Read();
-            Assert(first.Values["UserPass"] == "", "No secret in read model");
-            Assert(store.Read(includeSecrets: true).Values["OMID_API_SECRET"] == "fixture-secret", "Authorized editor can display saved secrets");
-            first.Values["ServiceType"] = "Tax";
-            first.Values["CustomerName"] = "مشتری آزمایشی & نمونه";
-            Assert(store.Save(first).Count == 0, "Initial save");
-            var effective = CustomerSettingsStore.EffectivePath(root);
-            Assert(effective.EndsWith(".local.xml"), "Startup reads override");
-            Assert(File.ReadAllText(path) == original, "Distributed template unchanged");
-            var saved = XDocument.Load(effective);
-            Assert(saved.Root!.Element("UserPass")!.Value == "fixture-secret", "Blank secret preserved");
-            Assert(saved.Root.Element("License")!.Value == "fixture-license" && saved.DescendantNodes().OfType<XComment>().Any(), "Unknown elements and comments retained");
-            using (var reader = File.OpenRead(effective))
-            {
-                var dto = (DTOServerInfo)new XmlSerializer(typeof(DTOServerInfo)).Deserialize(reader)!;
-                Assert(dto.ServiceType == "Tax" && dto.ConnectionTimeOut == 30, "Startup serializer compatibility");
-            }
-            Assert(store.Save(first).Count > 0, "Stale form rejected");
-            var invalid = store.Read();
-            invalid.Values["ServiceType"] = "invalid";
-            invalid.Values["ConnectionTimeOut"] = "abc";
-            var before = File.ReadAllText(effective);
-            Assert(store.Save(invalid).Count >= 2 && File.ReadAllText(effective) == before, "Invalid values do not modify disk");
-            var next = store.Read();
-            next.Values["UserPass"] = "replacement-secret";
-            Assert(store.Save(next).Count == 0, "Replace existing override");
-            Assert(File.ReadAllText(effective + ".bak") == before, "Backup previous settings");
-            Assert(XDocument.Load(effective).Root!.Element("UserPass")!.Value == "replacement-secret", "Secret updated");
-            var switching = store.Read(includeSecrets: true);
-            switching.Values["ServiceType"] = "Omid";
-            foreach (var field in CustomerSettingsStore.Fields.Where(f => !f.AppliesTo("Omid")))
-                switching.Values.Remove(field.Key);
-            Assert(store.Save(switching).Count == 0, "Inactive fields may be omitted");
-            var omid = store.Read(includeSecrets: true);
-            omid.Values["API_URL"] = "malicious-inactive-change";
-            Assert(store.Save(omid).Count == 0 && XDocument.Load(effective).Root!.Element("API_URL")!.Value == "https://example.invalid", "Inactive service values are preserved server-side");
-            var missing = store.Read();
-            missing.Values.Remove("OMID_API_URL");
-            Assert(store.Save(missing).Count > 0, "Missing active fields rejected");
-            var connectionValues = new Dictionary<string, string>
-            {
-                ["DataBaseServer"] = "localhost", ["DbName"] = "fixture;Database=other",
-                ["UserId"] = "test", ["ConnectionTimeOut"] = "120", ["UserPass"] = ""
-            };
-            var connection = new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "saved;password"));
-            Assert(connection.InitialCatalog == "fixture;Database=other" && connection.Password == "saved;password", "Connection values escaped and saved password fallback used");
-            Assert(connection.ConnectTimeout == 10 && !connection.Pooling && !connection.PersistSecurityInfo, "Connection test is bounded and does not pool credentials");
-            connectionValues["UserPass"] = "new-password";
-            Assert(new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "old")).Password == "new-password", "Test uses unsaved password");
-            Console.WriteLine("Customer settings checks passed.");
+            ("Rima", "Rima"), (" RimaCalculate ", "Rima"), ("oMiD", "Omid"),
+            ("Tax", "Direct"), (" newtax ", "Direct"), ("Tis", "Public")
+        })
+            Assert(CustomerSettingsStore.GetSettingTypeForService(service) == type, $"Active service setting type: {service}");
+        foreach (var service in new string?[] { null, "", "invalid" })
+        {
+            var rejected = false;
+            try { CustomerSettingsStore.GetSettingTypeForService(service); }
+            catch (InvalidDataException) { rejected = true; }
+            Assert(rejected, "An invalid active service must not load all provider settings");
         }
-        finally { Directory.Delete(root, true); }
+        var runtimeStore = new CustomerSettingsStore(
+            () => throw new Exception("Runtime initialization must not read all settings."),
+            (_, _) => throw new Exception("Reading runtime settings must not save values."),
+            () => new() { ["ServiceType"] = "RimaCalculate", ["SBC"] = "0000", ["ConnectionTimeOut"] = "30" });
+        Assert(runtimeStore.LoadServerInfo() is { ServiceType: "RimaCalculate", SBC: "0000", ConnectionTimeOut: 30 },
+            "Runtime initialization uses the service-specific settings reader");
+
+        var fixture = new CustomerSettingsFixture();
+        var values = fixture.Values;
+        void Set(string key, string value) => values[key] = value;
+        Set("ServiceType", "Omid"); Set("ConnectionTimeOut", "30"); Set("StoreId", "-1");
+        Set("OMID_API_URL", "https://example.invalid"); Set("API_URL", "https://example.invalid");
+        Set("License", "fixture-license");
+        var store = fixture.CreateStore();
+        var first = store.Read();
+        Assert(first.Values["UserPass"] == "", "No secret in read model");
+        Assert(store.Read(includeSecrets: true).Values["OMID_API_SECRET"] == "fixture-secret", "Authorized editor can display saved secrets");
+        first.Values["ServiceType"] = "Tax";
+        first.Values["CustomerName"] = "مشتری آزمایشی & نمونه";
+        Assert(store.Save(first).Count == 0, "Initial save");
+        Assert(values["UserPass"] == "fixture-secret", "Blank secret preserved");
+        Assert(values["License"] == "fixture-license", "Additional configuration retained");
+        var dto = store.LoadServerInfo();
+        Assert(dto.ServiceType == "Tax" && dto.ConnectionTimeOut == 30, "Startup reads saved settings");
+        Assert(dto.FILE_CERTIFICATE == values["FILE_CERTIFICATE"] && dto.OMID_API_KEY == null && dto.RIMA_V0_API_KEY == null,
+            "Direct runtime settings exclude Omid and Rima credentials");
+        Assert(store.Save(first).Count > 0, "Stale form rejected");
+        var invalid = store.Read();
+        invalid.Values["ServiceType"] = "invalid";
+        invalid.Values["ConnectionTimeOut"] = "abc";
+        var before = CustomerSettingsStore.GetVersion(values);
+        Assert(store.Save(invalid).Count >= 2 && CustomerSettingsStore.GetVersion(values) == before, "Invalid values do not modify settings");
+        var next = store.Read();
+        next.Values["UserPass"] = "replacement-secret";
+        Assert(store.Save(next).Count == 0, "Save updated secret");
+        Assert(values["UserPass"] == "replacement-secret", "Secret updated");
+        var switching = store.Read(includeSecrets: true);
+        switching.Values["ServiceType"] = "Omid";
+        foreach (var field in CustomerSettingsStore.Fields.Where(f => !f.AppliesTo("Omid")))
+            switching.Values.Remove(field.Key);
+        Assert(store.Save(switching).Count == 0, "Inactive fields may be omitted");
+        var omidSettings = store.LoadServerInfo();
+        Assert(omidSettings.OMID_API_KEY == values["OMID_API_KEY"] && omidSettings.RIMA_V0_API_KEY == null && omidSettings.FILE_CERTIFICATE == null,
+            "Omid runtime settings exclude Rima and Direct credentials");
+        Assert(omidSettings.TINS == values["TINS"], "Omid loads the shared seller TINS");
+        var omid = store.Read(includeSecrets: true);
+        omid.Values["API_URL"] = "malicious-inactive-change";
+        Assert(store.Save(omid).Count == 0 && values["API_URL"] == "https://example.invalid", "Inactive service values are preserved server-side");
+        var missing = store.Read();
+        missing.Values.Remove("OMID_API_URL");
+        Assert(store.Save(missing).Count > 0, "Missing active fields rejected");
+        var connectionValues = new Dictionary<string, string>
+        {
+            ["DataBaseServer"] = "localhost", ["DbName"] = "fixture;Database=other",
+            ["UserId"] = "test", ["ConnectionTimeOut"] = "120", ["UserPass"] = ""
+        };
+        var connection = new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "saved;password"));
+        Assert(connection.InitialCatalog == "fixture;Database=other" && connection.Password == "saved;password", "Connection values escaped and saved password fallback used");
+        Assert(connection.ConnectTimeout == 10 && !connection.Pooling && !connection.PersistSecurityInfo, "Connection test is bounded and does not pool credentials");
+        connectionValues["UserPass"] = "new-password";
+        Assert(new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "old")).Password == "new-password", "Test uses unsaved password");
+
+        var rima = store.Read();
+        rima.Values["ServiceType"] = "RimaCalculate";
+        rima.Values["SBC"] = "0000";
+        Assert(store.Save(rima).Count == 0, "Rima branch setting saves");
+        Assert(store.LoadServerInfo().SBC == "0000", "Startup preserves branch leading zeros");
+        var rimaSettings = store.LoadServerInfo();
+        Assert(rimaSettings.RIMA_V0_API_KEY == values["RIMA_V0_API_KEY"] && rimaSettings.OMID_API_KEY == null && rimaSettings.FILE_CERTIFICATE == null,
+            "Rima runtime settings exclude Omid and Direct credentials");
+        Assert(rimaSettings.CustomerName == values["CustomerName"] && rimaSettings.TINS == values["TINS"] &&
+            rimaSettings.CertificateName == null && rimaSettings.PASSWORD == null && rimaSettings.FILE_KEY_PRIVATE == null && rimaSettings.StoreId == 0,
+            "Rima keeps public CustomerName and TINS and excludes the reclassified Direct settings");
+        Assert(values["StoreId"] == "-1" && values["License"] == "fixture-license",
+            "Reclassification preserves stored Direct values");
+        foreach (var branch in new[] { "000", "00000", "۰۰۰۰", "00a0" })
+        {
+            var invalidBranch = store.Read();
+            invalidBranch.Values["SBC"] = branch;
+            Assert(store.Save(invalidBranch).Count > 0, "Invalid Rima branch is rejected");
+            Assert(values["SBC"] == "0000", "Invalid branch does not overwrite the saved value");
+        }
+        var inactiveBranch = store.Read();
+        inactiveBranch.Values["ServiceType"] = "Omid";
+        inactiveBranch.Values["SBC"] = "9999";
+        Assert(store.Save(inactiveBranch).Count == 0 && values["SBC"] == "0000",
+            "Another service preserves the Rima branch setting");
+        Console.WriteLine("Customer settings checks passed.");
     }
 
     private static void Assert(bool result, string message)

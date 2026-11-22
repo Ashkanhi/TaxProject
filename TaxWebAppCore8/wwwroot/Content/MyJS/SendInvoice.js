@@ -88,7 +88,7 @@ $(document).ready(function () {
         $("#menu-inquiry").addClass("active");
         $("#menu-invoice").removeClass("active");
 
-    } else if (currentPath.includes("Index")) {
+    } else if (currentPath.includes("Index") || document.getElementById("omidInvoiceSearch")) {
         $("#menu-invoice").addClass("active");
         $("#menu-inquiry").removeClass("active");
 
@@ -465,6 +465,11 @@ function GetStores() {
                 $select.append($("<option />").val(this.StoreID).text(this.Name));
             });
 
+            if ($select.closest(".omid-store-field").length) {
+                OmidStoreFilter.init($select[0]);
+                return;
+            }
+
             // Destroy previous instance if exists
             if ($select.hasClass("select2-hidden-accessible")) {
                 $select.select2("destroy");
@@ -768,7 +773,16 @@ function InitialInqTables() {
 
 }
 function InitialTabels() {
+    const search = $("#omidInvoiceSearch");
     tblDoNotSend = $("#tblDoNotSend").DataTable({
+        dom: search.length ? 'lrtip' : 'lfrtip',
+        initComplete: function () {
+            const table = this.api();
+            search.on('input', function () {
+                $(table.rows('.row_selected').nodes()).removeClass('row_selected');
+                table.search(this.value).draw();
+            });
+        },
         'paging': true,
         'lengthChange': true,
         "language": tablePersianPacketlang,
@@ -951,6 +965,12 @@ function OnchangeStat() {
     }
 }
 function SelectAndUnSelectAll(typ) {
+    if (document.getElementById("omidInvoiceSearch")) {
+        const rows = $(tblDoNotSend.rows({ search: 'applied' }).nodes());
+        rows.toggleClass('row_selected', rows.not('.row_selected').length > 0);
+        return;
+    }
+
     tblDoNotSend.$('tr').toggleClass('row_selected');
 
     return;

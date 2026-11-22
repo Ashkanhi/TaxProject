@@ -57,6 +57,10 @@ namespace TaxWebAppCore8.Controllers
             return View("~/Views/Home/Index.cshtml");
         }
 
+        [HttpGet]
+        public ActionResult IndexOld() => RimaCalculateController.IsActive
+            ? View("~/Views/Home/Index_old.cshtml") : NotFound();
+
         [HttpPost]
         public async Task<ActionResult> GetInvoiceStatusByDateRange(string fromdate, string todate)
         {

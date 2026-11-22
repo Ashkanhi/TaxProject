@@ -5,6 +5,8 @@
         TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
         "Omid",
         System.StringComparison.OrdinalIgnoreCase);
+    bool isRimaCalculate = TaxWebAppCore8.Controllers.RimaCalculateController.IsActive;
+    bool usePortalDesign = isOmidService || isRimaCalculate;
 }
 <style>
 
@@ -268,11 +270,11 @@
         font-weight: bold; /* پررنگ کردن متن انتخاب شده */
     }
 </style>
-@if (isOmidService)
+@if (usePortalDesign)
 {
     <link rel="stylesheet" href="~/Content/OmidTheme.css" asp-append-version="true" />
 }
-@if (!isOmidService)
+@if (!usePortalDesign)
 {
     <section class="content-header text-right omid-page-heading">
         <h1 class="page-title">
@@ -286,7 +288,7 @@
 
     <div class="" style="direction:rtl;width:100% !important;">
         <div class="x_panel" style="width:100%">
-            @if (isOmidService)
+            @if (usePortalDesign)
             {
                 <div class="omid-card-heading">
                     <span class="omid-card-heading-icon" aria-hidden="true">
@@ -349,7 +351,7 @@
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-4 col-xs-12 form-group">
-                            @if (isOmidService)
+                            @if (usePortalDesign)
                             {
                                 <partial name="_OmidStoreFilter" />
                             }
@@ -379,10 +381,7 @@
                         <i class="fa fa-check-square-o"></i> انتخاب همه
                     </button>
 
-                    @if (string.Equals(
-                    TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-                    "Omid",
-                    System.StringComparison.OrdinalIgnoreCase))
+                    @if (isOmidService)
                     {
                         <button type="button" id="btnSendOmidInvoices" class="btn custom-send-group">
                             <i class="fa fa-paper-plane"></i> ارسال صورتحساب
@@ -391,7 +390,7 @@
                     else
                     {
                         <button type="button" id="btnSendGroupForTax" class="btn custom-send-group">
-                            <i class="fa fa-paper-plane"></i> ارسال گروهی
+                            <i class="fa fa-paper-plane"></i> @(isRimaCalculate ? "ارسال صورتحساب" : "ارسال گروهی")
                         </button>
                     }
 
@@ -422,7 +421,7 @@
                  style="">
                 <div class="col-md-12" style="">
                     <div class="x_content">
-                        @if (isOmidService)
+                        @if (usePortalDesign)
                         {
                             <div class="omid-table-toolbar">
                                 <h2><i class="fa fa-list-alt" aria-hidden="true"></i> صورتحساب‌ها</h2>
@@ -458,10 +457,7 @@
                                         <th>totalDiscount</th>
                                         <th>netPrice</th>
                                         <th>totalTax</th>
-                                        @if (!string.Equals(
-                                            TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-                                            "Omid",
-                                            System.StringComparison.OrdinalIgnoreCase))
+                                        @if (!isOmidService)
                                         {
                                             <th>Operations</th>
                                         }
@@ -481,12 +477,12 @@
 @section js_UAGManagment {
     <script src="~/Content/MyJS/TaxOperationStatus.js" asp-append-version="true"></script>
 
-    @if (string.Equals(
-       TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim(),
-       "Omid",
-       System.StringComparison.OrdinalIgnoreCase))
+    @if (usePortalDesign)
     {
         <script src="~/Content/MyJS/OmidStoreFilter.js" asp-append-version="true"></script>
+    }
+    @if (isOmidService)
+    {
         <script src="~/Content/MyJS/OmidSendInvoice.js" asp-append-version="true"></script>
     }
     else

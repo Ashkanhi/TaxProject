@@ -100,7 +100,8 @@ namespace TaxServiceAndApp.Models
                             // تبدیل جدید فقط برای امید فعال است؛ سایر سرویس‌ها همان مپ قبلی را دارند.
                             convertNumericStringsForOmid: string.Equals(
                                 BMain.SrvInfo?.ServiceType?.Trim(), "Omid",
-                                StringComparison.OrdinalIgnoreCase));
+                                StringComparison.OrdinalIgnoreCase),
+                            commandTimeout: 250);
 
 
                         var res = ObjectMapper.TargetObject<TaxInvoiceHeaderSysDTO>
@@ -296,7 +297,8 @@ namespace TaxServiceAndApp.Models
             return ExecCommandToObject<T>(command, convertNumericStringsForOmid: false);
         }
 
-        private List<T> ExecCommandToObject<T>(string command, bool convertNumericStringsForOmid) where T : new()
+        private List<T> ExecCommandToObject<T>(string command, bool convertNumericStringsForOmid,
+            int commandTimeout = 30) where T : new()
         {
             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
              .LogInfoMessage($" BaranDB : ExecCommandToObject : " + command);
@@ -317,6 +319,7 @@ namespace TaxServiceAndApp.Models
 
                     using (SqlDataAdapter da = new SqlDataAdapter(command, con))
                     {
+                        da.SelectCommand.CommandTimeout = commandTimeout;
                         da.Fill(dt);
                         da.SelectCommand.Dispose();
                     }

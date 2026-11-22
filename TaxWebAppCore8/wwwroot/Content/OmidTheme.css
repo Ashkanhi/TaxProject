@@ -223,12 +223,14 @@
 }
 
 #omidSendPage #btnSendOmidInvoices,
+#omidSendPage #btnSendGroupForTax,
 #omidInquiryPage #omidInquirySubmit {
     background: var(--omid-primary);
     color: #fff;
 }
 
 #omidSendPage #btnSendOmidInvoices:hover,
+#omidSendPage #btnSendGroupForTax:hover,
 #omidInquiryPage #omidInquirySubmit:hover {
     background: var(--omid-primary-hover);
 }

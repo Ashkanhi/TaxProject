@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using NewTaxSdk.Abstraction;
 using NewTaxSdk.Abstraction.Signatory;
@@ -155,20 +154,18 @@ try
     try { await sdkClient.SendAsync(mapped); throw new Exception("Rejected send did not fail"); }
     catch (TaxHttpException) { Check(sdkSender.SendRequests == 2, "Client does not replay an invoice after 401"); }
 
-    Directory.CreateDirectory(Path.Combine(folder, "CustomerID"));
-    var xml = new XDocument(new XElement("DTOServerInfo", CustomerSettingsStore.Fields.Select(f => new XElement(f.Key, "fixture"))));
-    void Set(string name, string value) => xml.Root!.Element(name)!.Value = value;
+    var fixture = new CustomerSettingsFixture();
+    void Set(string name, string value) => fixture.Values[name] = value;
     Set("ServiceType", "Tax"); Set("API_URL", "https://old.invalid"); Set("FILE_KEY_PRIVATE", "old-key.pem");
     Set("FILE_CERTIFICATE", "old-certificate.cer"); Set("ConnectionTimeOut", "30"); Set("StoreId", "-1");
     Set("MEMORY_ID", "A1119R"); Set("NEWTAX_API_URL", "https://example.invalid/req/api/"); Set("NEWTAX_PRIVATE_KEY_PATH", keyPath);
-    xml.Save(Path.Combine(folder, "CustomerID", "CustomerInformation.xml"));
-    var settingsStore = new CustomerSettingsStore(folder);
+    var settingsStore = fixture.CreateStore();
     var form = settingsStore.Read(); form.Values["ServiceType"] = "NewTax";
     form.Values["API_URL"] = "overwrite-attempt"; form.Values["FILE_CERTIFICATE"] = "overwrite-attempt";
     Check(settingsStore.Save(form).Count == 0, "NewTax settings save without a certificate");
-    var saved = XDocument.Load(CustomerSettingsStore.EffectivePath(folder));
-    Check(saved.Root!.Element("API_URL")!.Value == "https://old.invalid" && saved.Root.Element("FILE_CERTIFICATE")!.Value == "old-certificate.cer"
-        && saved.Root.Element("FILE_KEY_PRIVATE")!.Value == "old-key.pem", "Switching to NewTax preserves old Tax settings");
+    var saved = settingsStore.LoadServerInfo();
+    Check(saved.API_URL == "https://old.invalid" && saved.FILE_CERTIFICATE == "old-certificate.cer"
+        && saved.FILE_KEY_PRIVATE == "old-key.pem", "Switching to NewTax preserves old Tax settings");
     form = settingsStore.Read(); form.Values["NEWTAX_API_URL"] = "http://example.invalid";
     Check(settingsStore.Save(form).Count > 0, "Settings reject insecure NewTax URL");
 }

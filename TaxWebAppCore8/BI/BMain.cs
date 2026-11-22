@@ -44,7 +44,7 @@ namespace TaxServiceAndApp.BI
 
         public static IHubContext<RequestsHub> _hubContext;
 
-        // تنظیمات مشتری از CustomerInformation.xml خوانده می‌شوند.
+        // تنظیمات مشتری هنگام شروع برنامه از TaxConfiguration خوانده می‌شوند.
         public static DTOServerInfo SrvInfo;
 
         // مسیر Resources در Program.cs تنظیم می‌شود.
@@ -78,10 +78,9 @@ namespace TaxServiceAndApp.BI
         /// هنگام شروع برنامه، تنظیمات و دیتابیس را می‌خواند
         /// و سرویس مشخص‌شده در ServiceType را می‌سازد.
         /// </summary>
-        public BMain()
+        public BMain(DTOServerInfo settings)
         {
-            SrvInfo = ClsTools.ClsTools.DeSerializeObject<DTOServerInfo>(
-                TaxWebAppCore8.BI.CustomerSettingsStore.EffectivePath(ServerResourcesPath));
+            SrvInfo = settings;
 
             var databaseType = SrvInfo.DataBaseType ?? "baran";
 

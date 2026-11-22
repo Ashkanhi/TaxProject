@@ -1,12 +1,17 @@
 using System.Security.Cryptography;
+using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Serialization;
+using TaxServiceAndApp.Models.SharedDTO;
 
 namespace TaxWebAppCore8.BI;
 
 public sealed record CustomerSettingField(string Key, string Label, string Group, bool Secret = false, string Services = "")
 {
     public bool AppliesTo(string service) => Services.Length == 0 || Services.Split(' ').Contains(service);
+
+    public string SettingType => CustomerSettingsStore.GetSettingType(Key, Services);
 }
 
 public sealed class CustomerSettingsForm
@@ -16,15 +21,18 @@ public sealed class CustomerSettingsForm
     public HashSet<string> ConfiguredSecrets { get; set; } = new();
 }
 
-// Keep local edits separate from the distributed template, so a build does not overwrite them.
-public sealed class CustomerSettingsStore(string resourcesPath)
+public sealed class CustomerSettingsStore(
+    Func<Dictionary<string, string>> readValues,
+    Func<string, IReadOnlyDictionary<string, string>, bool> trySaveValues,
+    Func<Dictionary<string, string>> readServiceValues)
 {
-    private static readonly object Gate = new();
+    private const string StaleSettings = "تنظیمات در این فاصله تغییر کرده است؛ صفحه را دوباره باز کنید.";
+    private static readonly XmlSerializer ServerInfoSerializer = new(typeof(DTOServerInfo));
     public static readonly Dictionary<string, string> Services = new()
     {
         ["Omid"] = "امید", ["Tax"] = "مستقیم", ["Rima"] = "ریما",
         ["RimaCalculate"] = "ریما با محاسبه", ["Tis"] = "تیس",
-        ["NewTax"] = "مستقیم بدون گواهی (NewTax)"
+        ["NewTax"] = "مستقیم بدون گواهی (نسخه جدید)"
     };
     public static readonly CustomerSettingField[] Fields =
     [
@@ -34,6 +42,8 @@ public sealed class CustomerSettingsStore(string resourcesPath)
         new("StoreId", "شناسه فروشگاه", "اطلاعات مشتری"),
         new("ServiceType", "نوع ارسال", "سرویس ارسال"),
         new("API_URL", "آدرس سرویس", "سرویس ارسال", Services: "Tax Rima RimaCalculate Tis"),
+        new("SBC", "کد شعبهٔ ریما V0 (SBC)", "سرویس ارسال", Services: "RimaCalculate"),
+        new("RIMA_V0_API_KEY", "کلید API ریما V0", "احراز هویت و امضا", true, "RimaCalculate"),
         new("NEWTAX_API_URL", "آدرس سرویس NewTax", "تنظیمات NewTax", Services: "NewTax"),
         new("NEWTAX_PRIVATE_KEY_PATH", "مسیر فایل کلید خصوصی PEM روی سرور", "تنظیمات NewTax", Services: "NewTax"),
         new("OMID_API_URL", "آدرس سرویس امید", "تنظیمات امید", Services: "Omid"),
@@ -57,105 +67,122 @@ public sealed class CustomerSettingsStore(string resourcesPath)
         new("LIBRARY_PATH", "مسیر کتابخانه توکن روی سرور", "احراز هویت و امضا", Services: "Tax")
     ];
 
-    public static string EffectivePath(string root)
+    public static string GetSettingType(string key) =>
+        GetSettingType(key, Fields.FirstOrDefault(field => field.Key == key)?.Services ?? "");
+
+    internal static string GetSettingType(string key, string services)
     {
-        var local = Path.Combine(root, "CustomerID", "CustomerInformation.local.xml");
-        return File.Exists(local) ? local : Path.Combine(root, "CustomerID", "CustomerInformation.xml");
+        // Explicit classification also covers License, which is preserved outside the editable fields.
+        if (key is "StoreId" or "License" or "CertificateName" or "PASSWORD" or "FILE_KEY_PRIVATE")
+            return "Direct";
+
+        var types = services.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(GetSettingTypeForService)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        return types.Length == 1 ? types[0] : "Public";
     }
 
-    private static XDocument Parse(byte[] bytes)
+    public static string GetSettingTypeForService(string? service) => service?.Trim().ToUpperInvariant() switch
     {
-        using var stream = new MemoryStream(bytes);
-        using var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
-        var doc = XDocument.Load(reader, LoadOptions.PreserveWhitespace);
-        if (doc.Root?.Name != "DTOServerInfo") throw new InvalidDataException("Invalid settings root.");
-        return doc;
-    }
+        "RIMA" or "RIMACALCULATE" => "Rima",
+        "OMID" => "Omid",
+        "TAX" or "NEWTAX" => "Direct",
+        "TIS" => "Public",
+        _ => throw new InvalidDataException("ServiceType is missing or invalid in dbo.TaxConfiguration.")
+    };
 
-    private static string Version(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+    public static string GetVersion(IReadOnlyDictionary<string, string> values) =>
+        Convert.ToHexString(SHA256.HashData(
+            JsonSerializer.SerializeToUtf8Bytes(values.OrderBy(entry => entry.Key, StringComparer.Ordinal))));
+
+    public DTOServerInfo LoadServerInfo() => ToServerInfo(readServiceValues());
+
+    internal static DTOServerInfo ToServerInfo(IReadOnlyDictionary<string, string> values)
+    {
+        var root = new XElement(nameof(DTOServerInfo), Fields
+            .Where(field => values.ContainsKey(field.Key))
+            .Select(field => new XElement(field.Key, values[field.Key])));
+        using var reader = root.CreateReader();
+        return (DTOServerInfo)ServerInfoSerializer.Deserialize(reader)!;
+    }
 
     public CustomerSettingsForm Read(bool includeSecrets = false)
     {
-        lock (Gate)
+        var values = readValues();
+        var form = new CustomerSettingsForm { Version = GetVersion(values) };
+        foreach (var field in Fields)
         {
-            var bytes = File.ReadAllBytes(EffectivePath(resourcesPath));
-            var root = Parse(bytes).Root!;
-            var form = new CustomerSettingsForm { Version = Version(bytes) };
-            foreach (var field in Fields)
+            var value = values.GetValueOrDefault(field.Key, "");
+            if (field.Secret)
             {
-                var value = root.Element(field.Key)?.Value ?? "";
-                if (field.Secret)
-                {
-                    if (value.Length > 0) form.ConfiguredSecrets.Add(field.Key);
-                    form.Values[field.Key] = includeSecrets ? value : "";
-                }
-                else form.Values[field.Key] = value;
+                if (value.Length > 0) form.ConfiguredSecrets.Add(field.Key);
+                form.Values[field.Key] = includeSecrets ? value : "";
             }
-            var service = Services.Keys.FirstOrDefault(k => k.Equals(form.Values["ServiceType"].Trim(), StringComparison.OrdinalIgnoreCase));
-            if (service != null) form.Values["ServiceType"] = service;
-            return form;
+            else form.Values[field.Key] = value;
         }
+        var service = Services.Keys.FirstOrDefault(k => k.Equals(form.Values["ServiceType"].Trim(), StringComparison.OrdinalIgnoreCase));
+        if (service != null) form.Values["ServiceType"] = service;
+        return form;
     }
 
     public List<string> Save(CustomerSettingsForm form)
     {
-        lock (Gate)
-        {
-            var bytes = File.ReadAllBytes(EffectivePath(resourcesPath));
-            if (form.Version != Version(bytes)) return ["تنظیمات در این فاصله تغییر کرده است؛ صفحه را دوباره باز کنید."];
-            var doc = Parse(bytes);
-            var errors = new List<string>();
-            var selectedService = form.Values.GetValueOrDefault("ServiceType", "");
-            foreach (var field in Fields)
-            {
-                // Inactive service fields are preserved regardless of what the browser submits.
-                if (!field.AppliesTo(selectedService)) continue;
-                if (!form.Values.TryGetValue(field.Key, out var value))
-                {
-                    errors.Add($"فیلد «{field.Label}» در درخواست موجود نیست.");
-                    continue;
-                }
-                value ??= "";
-                if (field.Secret && value.Length == 0) continue;
-                if (!field.Secret) value = value.Trim();
-                if (value.Length > 4096) { errors.Add($"مقدار «{field.Label}» طولانی است."); continue; }
-                try { XmlConvert.VerifyXmlChars(value); }
-                catch (XmlException) { errors.Add($"مقدار «{field.Label}» معتبر نیست."); continue; }
-                var element = doc.Root!.Element(field.Key);
-                if (element == null) doc.Root.Add(new XElement(field.Key, value));
-                else element.Value = value;
-            }
-            string Get(string key) => doc.Root!.Element(key)?.Value ?? "";
-            if (!Services.ContainsKey(Get("ServiceType"))) errors.Add("نوع ارسال معتبر را انتخاب کنید.");
-            foreach (var key in new[] { "CustomerName", "DataBaseServer", "DbName", "UserId", "DataBaseType" })
-                if (string.IsNullOrWhiteSpace(Get(key))) errors.Add($"«{Fields.Single(f => f.Key == key).Label}» الزامی است.");
-            if (!int.TryParse(Get("ConnectionTimeOut"), out var timeout) || timeout < 1 || timeout > 3600)
-                errors.Add("مهلت اتصال باید عددی بین ۱ تا ۳۶۰۰ باشد.");
-            if (!int.TryParse(Get("StoreId"), out var store) || store < -1) errors.Add("شناسه فروشگاه باید عددی از منفی یک به بالا باشد.");
-            var urlKey = Get("ServiceType") switch { "Omid" => "OMID_API_URL", "NewTax" => "NEWTAX_API_URL", _ => "API_URL" };
-            if (!Uri.TryCreate(Get(urlKey), UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http"))
-                errors.Add("آدرس سرویس انتخاب‌شده باید یک آدرس معتبر HTTP یا HTTPS باشد.");
-            if (Get("ServiceType") == "NewTax")
-            {
-                if (uri?.Scheme != "https" || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment))
-                    errors.Add("آدرس NewTax باید HTTPS و بدون نام کاربری، پارامتر یا fragment باشد.");
-                if (string.IsNullOrWhiteSpace(Get("NEWTAX_PRIVATE_KEY_PATH"))) errors.Add("مسیر کلید خصوصی NewTax الزامی است.");
-                if (Get("MEMORY_ID").Length != 6 || Get("MEMORY_ID").Any(c => !(c is >= 'A' and <= 'Z' or >= '0' and <= '9')))
-                    errors.Add("شناسه حافظه NewTax باید ۶ حرف بزرگ لاتین یا رقم باشد.");
-                if (string.IsNullOrWhiteSpace(Get("TINS"))) errors.Add("شماره اقتصادی فروشنده الزامی است.");
-            }
-            if (errors.Count > 0) return errors;
+        var values = readValues();
+        if (form.Version != GetVersion(values)) return [StaleSettings];
 
-            var destination = Path.Combine(resourcesPath, "CustomerID", "CustomerInformation.local.xml");
-            var temporary = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            try
+        var changes = new Dictionary<string, string>();
+        var errors = new List<string>();
+        var selectedService = form.Values.GetValueOrDefault("ServiceType", "");
+        foreach (var field in Fields)
+        {
+            // Inactive service fields are preserved regardless of what the browser submits.
+            if (!field.AppliesTo(selectedService)) continue;
+            if (!form.Values.TryGetValue(field.Key, out var value))
             {
-                doc.Save(temporary, SaveOptions.DisableFormatting);
-                if (File.Exists(destination)) File.Replace(temporary, destination, destination + ".bak");
-                else File.Move(temporary, destination);
+                errors.Add($"فیلد «{field.Label}» در درخواست موجود نیست.");
+                continue;
             }
-            finally { if (File.Exists(temporary)) File.Delete(temporary); }
-            return [];
+            value ??= "";
+            if (field.Secret && value.Length == 0) continue;
+            if (!field.Secret) value = value.Trim();
+            if (value.Length > 4096) { errors.Add($"مقدار «{field.Label}» طولانی است."); continue; }
+            try { XmlConvert.VerifyXmlChars(value); }
+            catch (XmlException) { errors.Add($"مقدار «{field.Label}» معتبر نیست."); continue; }
+            if (value != values.GetValueOrDefault(field.Key)) changes[field.Key] = value;
         }
+        string Get(string key) => changes.GetValueOrDefault(key) ?? values.GetValueOrDefault(key, "");
+        if (!Services.ContainsKey(Get("ServiceType"))) errors.Add("نوع ارسال معتبر را انتخاب کنید.");
+        foreach (var key in new[] { "CustomerName", "DataBaseServer", "DbName", "UserId", "DataBaseType" })
+            if (string.IsNullOrWhiteSpace(Get(key))) errors.Add($"«{Fields.Single(f => f.Key == key).Label}» الزامی است.");
+        if (!int.TryParse(Get("ConnectionTimeOut"), out var timeout) || timeout < 1 || timeout > 3600)
+            errors.Add("مهلت اتصال باید عددی بین ۱ تا ۳۶۰۰ باشد.");
+        if (!int.TryParse(Get("StoreId"), out var store) || store < -1) errors.Add("شناسه فروشگاه باید عددی از منفی یک به بالا باشد.");
+        var urlKey = Get("ServiceType") switch { "Omid" => "OMID_API_URL", "NewTax" => "NEWTAX_API_URL", _ => "API_URL" };
+        if (!Uri.TryCreate(Get(urlKey), UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http"))
+            errors.Add("آدرس سرویس انتخاب‌شده باید یک آدرس معتبر HTTP یا HTTPS باشد.");
+        if (Get("ServiceType") == "RimaCalculate" && Get("SBC").Length > 0 &&
+            (Get("SBC").Length != 4 || Get("SBC").Any(character => !char.IsAsciiDigit(character))))
+            errors.Add("کد شعبهٔ ریما باید دقیقاً چهار رقم لاتین باشد.");
+        if (Get("ServiceType") == "RimaCalculate" && Get("RIMA_V0_API_KEY").Length > 0)
+        {
+            var apiKey = Get("RIMA_V0_API_KEY").Trim();
+            if (apiKey.Length == 0 || apiKey.Any(character => char.IsWhiteSpace(character) || char.IsControl(character)))
+                errors.Add("کلید API ریما معتبر نیست.");
+            if (uri?.Scheme != "https")
+                errors.Add("برای استفاده از کلید API ریما، آدرس سرویس باید HTTPS باشد.");
+        }
+        if (Get("ServiceType") == "NewTax")
+        {
+            if (uri?.Scheme != "https" || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment))
+                errors.Add("آدرس NewTax باید HTTPS و بدون نام کاربری، پارامتر یا fragment باشد.");
+            if (string.IsNullOrWhiteSpace(Get("NEWTAX_PRIVATE_KEY_PATH"))) errors.Add("مسیر کلید خصوصی NewTax الزامی است.");
+            if (Get("MEMORY_ID").Length != 6 || Get("MEMORY_ID").Any(c => !(c is >= 'A' and <= 'Z' or >= '0' and <= '9')))
+                errors.Add("شناسه حافظه NewTax باید ۶ حرف بزرگ لاتین یا رقم باشد.");
+            if (string.IsNullOrWhiteSpace(Get("TINS"))) errors.Add("شماره اقتصادی فروشنده الزامی است.");
+        }
+        if (errors.Count > 0) return errors;
+
+        return trySaveValues(form.Version, changes) ? [] : [StaleSettings];
     }
 }
