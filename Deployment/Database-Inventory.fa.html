@@ -1,0 +1,1157 @@
+﻿<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>فهرست موجودیت‌های دیتابیس</title><style>body{font-family:Tahoma,Arial;max-width:1100px;margin:32px auto;padding:0 20px;line-height:1.9;color:#15232f}table{border-collapse:collapse;width:100%;margin-bottom:20px}td,th{border:1px solid #d9d9d9;padding:7px;vertical-align:top;text-align:right}th{background:#edf1f4}h2{border-top:1px solid #ddd;padding-top:24px}code{direction:ltr;unicode-bidi:isolate}nav a{display:inline-block;margin:4px 10px}p{overflow-wrap:anywhere}</style><body><h1>فهرست موجودیت‌های دیتابیس</h1><p>۵۶ موجودیت شناسایی‌شده از سورس فعلی. نوع SQL فقط برای تعریف صریح ثبت شده است؛ نوع CLR مدل، نوع فیزیکی دیتابیس را تضمین نمی‌کند. دامنه هر مورد و وضعیت تأمین آن را بررسی کنید.</p><nav>
+<a href="#o0"><code>TaxConfiguration</code></a>
+<a href="#o1"><code>TaxHistory</code></a>
+<a href="#o2"><code>tTaxHistoryStateParallel</code></a>
+<a href="#o3"><code>tSendInvoiceTaxTissLog</code></a>
+<a href="#o4"><code>tErrorsOfLog</code></a>
+<a href="#o5"><code>tTisTaxErrorType</code></a>
+<a href="#o6"><code>tEntityComments</code></a>
+<a href="#o7"><code>TaxGovermentInvoiceInfo</code></a>
+<a href="#o8"><code>TaxGovermentInvoiceFinal</code></a>
+<a href="#o9"><code>TaxGovermentSendLog</code></a>
+<a href="#o10"><code>TaxGovermentInvoiceHeaderLog</code></a>
+<a href="#o11"><code>TaxGovermentSettingInfo</code></a>
+<a href="#o12"><code>OmidInvoiceSubmission</code></a>
+<a href="#o13"><code>OmidApiAttemptLog</code></a>
+<a href="#o14"><code>Store</code></a>
+<a href="#o15"><code>SaleInvoice</code></a>
+<a href="#o16"><code>SaleInvoiceCustomField</code></a>
+<a href="#o17"><code>SaleInvoiceLineItem</code></a>
+<a href="#o18"><code>StockDocument</code></a>
+<a href="#o19"><code>StockDocumentLineItem</code></a>
+<a href="#o20"><code>Item</code></a>
+<a href="#o21"><code>ItemCustomField</code></a>
+<a href="#o22"><code>Department</code></a>
+<a href="#o23"><code>SaleInvoiceTaxReference</code></a>
+<a href="#o24"><code>InvoiceType</code></a>
+<a href="#o25"><code>ItemDepartmentAssignmentView</code></a>
+<a href="#o26"><code>CustomerView</code></a>
+<a href="#o27"><code>ThirdPartyView</code></a>
+<a href="#o28"><code>SupplierView</code></a>
+<a href="#o29"><code>EmployeeView</code></a>
+<a href="#o30"><code>Uv_TissInvoice</code></a>
+<a href="#o31"><code>vw_TaxGovermentInvoiceHeaderForShow</code></a>
+<a href="#o32"><code>vwTaxHistory</code></a>
+<a href="#o33"><code>vwTaxSendHistory</code></a>
+<a href="#o34"><code>UV_TaxInfo_BulkSale</code></a>
+<a href="#o35"><code>UV_TissInfo</code></a>
+<a href="#o36"><code>Usp_TaxCartable_DetailInfo</code></a>
+<a href="#o37"><code>TaxGovermentSaveInvoiceInsert</code></a>
+<a href="#o38"><code>TaxGovermentInvoiceFinalInsertUpdate</code></a>
+<a href="#o39"><code>TaxGovermentSaveInvoiceLogInsert</code></a>
+<a href="#o40"><code>TaxGovermentGetListInvoiceHeaderForShow</code></a>
+<a href="#o41"><code>TaxGovermentGetInvoiceDetailForShow</code></a>
+<a href="#o42"><code>TaxGovermentGetInvoiceGroupHeaderForSend</code></a>
+<a href="#o43"><code>TaxGovermentGetInvoiceDetailForSend</code></a>
+<a href="#o44"><code>TaxGovermentLastRefrenceId</code></a>
+<a href="#o45"><code>TaxGovermentGetInvoiceHeaderForSend</code></a>
+<a href="#o46"><code>TaxGovermentGetInvoiceGroupingDetailForSend</code></a>
+<a href="#o47"><code>SaleInvoiceInfo</code></a>
+<a href="#o48"><code>SaleInvoiceView</code></a>
+<a href="#o49"><code>UV_TaxInfo</code></a>
+<a href="#o50"><code>Uv_TaxInvoice</code></a>
+<a href="#o51"><code>UV_TaxSaleInvocie</code></a>
+<a href="#o52"><code>TaxGovermentInoiceDetailLog</code></a>
+<a href="#o53"><code>TaxGovermentInoiceHeaderLog</code></a>
+<a href="#o54"><code>ItemForMobileView</code></a>
+<a href="#o55"><code>Calendar</code></a>
+</nav>
+<h2 id="o0"><code>TaxConfiguration</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>تنظیمات مشتری و اتصال، یک ردیف برای هر کلید؛ شامل مقادیر محرمانه.</p>
+<p><strong>دامنه: </strong>همه</p>
+<p><strong>تأمین و نصب: </strong>در شروع برنامه ایجاد و در صورت خالی بودن از XML پر می‌شود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/TaxConfigurationStore.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>SettingKey</code></td><td><code>nvarchar(128)</code></td><td>Nullable=False, Primary key=True, Collation=Latin1_General_100_BIN2</td></tr>
+<tr><td><code>SettingValue</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False</td></tr>
+<tr><td><code>SettingType</code></td><td><code>nvarchar(16)</code></td><td>Nullable=False, Default=N&#x27;Public&#x27;</td></tr>
+</table>
+<h2 id="o1"><code>TaxHistory</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>فهرست محلی فاکتورهای کارتابل و جمع مبالغ. ایجاد جدول به‌تنهایی فاکتور وارد نمی‌کند.</p>
+<p><strong>دامنه: </strong>همه</p>
+<p><strong>تأمین و نصب: </strong>تعریف فعلی در کاتالوگ امید؛ منبع تغذیه داده باید از نصب فروش مشخص شود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceId</code></td><td><code>uniqueidentifier</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>StoreName</code></td><td><code>nvarchar(50)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>nvarchar(152)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>InvoiceNumberSt</code></td><td><code>nvarchar(50)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>TotalPrice</code></td><td><code>decimal(38,0)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>TotalDiscount</code></td><td><code>decimal(38,0)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>TotalTax</code></td><td><code>decimal(38,0)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>NetPrice</code></td><td><code>decimal(38,0)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>date</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>StoreID</code></td><td><code>int</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fID</code></td><td><code>bigint</code></td><td>Nullable=False, Identity=True, Primary key=True</td></tr>
+</table>
+<h2 id="o2"><code>tTaxHistoryStateParallel</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>آخرین وضعیت مشترک ارسال، خطاها، پیگیری و شناسه مالیاتی هر فاکتور.</p>
+<p><strong>دامنه: </strong>همه</p>
+<p><strong>تأمین و نصب: </strong>کاتالوگ امید تعریف فعلی دارد؛ اسکریپت شماره ۵ قدیمی ناسازگار است.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>bigint</code></td><td>Nullable=False, Identity=True, Primary key=True</td></tr>
+<tr><td><code>fInvoiceID</code></td><td><code>uniqueidentifier</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fSendState</code></td><td><code>int</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fListOfErrorCode</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fListOfErrorCaption</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>ReferenceNumber</code></td><td><code>nvarchar(max)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fLastSendDate</code></td><td><code>datetime</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fTaxID</code></td><td><code>nvarchar(max)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+</table>
+<h2 id="o3"><code>tSendInvoiceTaxTissLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>تلاش‌های ارسال، ترتیب تلاش، وضعیت، تاریخ و شناسه لاگ.</p>
+<p><strong>دامنه: </strong>ارسال و تاریخچه</p>
+<p><strong>تأمین و نصب: </strong>DDL قدیمی موجود؛ نوع fInvoiceID و ستون fTaxID باید با مدل تطبیق داده شوند.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/tSendInvoiceTaxTissLog-2.sql</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fReferencedID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=True</td></tr>
+<tr><td><code>fInvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=True</td></tr>
+<tr><td><code>fLastSendDate</code></td><td><code>CLR: DateTime</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fDeleted</code></td><td><code>CLR: bool</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fOrder</code></td><td><code>CLR: short</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fStatus</code></td><td><code>CLR: short</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fLogUID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fTaxID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o4"><code>tErrorsOfLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>جزئیات خطاهای هر تلاش و ارتباط با fLogUID و fSendLogUID.</p>
+<p><strong>دامنه: </strong>تاریخچه خطا</p>
+<p><strong>تأمین و نصب: </strong>اسکریپت شماره ۳؛ روی جدول موجود دوباره اجرا نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/tErrorsOfLog-3.sql</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fLogUID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fErrorType</code></td><td><code>CLR: long</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fCaption</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fErrorCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fSendLogUID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fInvoiceId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+</table>
+<h2 id="o5"><code>tTisTaxErrorType</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>واژه‌نامه کد و شرح خطاهای مالیاتی.</p>
+<p><strong>دامنه: </strong>کارتابل و خطا</p>
+<p><strong>تأمین و نصب: </strong>کاتالوگ امید یا اسکریپت شماره ۴؛ بدون اطلاعات ثابت اجباری در این راهنما.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>bigint</code></td><td>Nullable=False, Identity=True, Primary key=True</td></tr>
+<tr><td><code>fType</code></td><td><code>smallint</code></td><td>Nullable=False, Identity=False, Primary key=False, Default=0</td></tr>
+<tr><td><code>fCaption</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fDescription</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>fCreatedDateTime</code></td><td><code>datetime</code></td><td>Nullable=False, Identity=False, Primary key=False, Default=SYSDATETIME()</td></tr>
+<tr><td><code>fCode</code></td><td><code>nvarchar(max)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+</table>
+<h2 id="o6"><code>tEntityComments</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>توضیحات کاربر برای یک موجودیت با شناسه، تاریخ و علامت حذف.</p>
+<p><strong>دامنه: </strong>ثبت توضیحات</p>
+<p><strong>تأمین و نصب: </strong>اسکریپت شماره ۱؛ در برنامه از مدل Comment.cs استفاده می‌شود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/EntityComments-1.sql</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fComment</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fPersonUniqueID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fEntityUniqueID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fDeleted</code></td><td><code>CLR: bool</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fCreatedDate</code></td><td><code>CLR: DateTime</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fCommentUniqueID</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fSubject</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fConvertID</code></td><td><code>CLR: long?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fEventDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fIsSelfComment</code></td><td><code>CLR: bool</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fIP</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o7"><code>TaxGovermentInvoiceInfo</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>نتیجه پذیرش ارسال: ReferenceNumber، InvoiceUniqueId، UId و Done.</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>DDL در GenerateModel.sql ریشه موجود است؛ طول InvoiceUniqueId در جدول ۵۰ و پارامتر SP برابر ۱۰۰ است.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceInfo.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>TaxGovermentInvoiceInfoId</code></td><td><code>CLR: long</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ReferenceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>Status</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>InvoiceUniqueId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>UId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>SendDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>IsReturn</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Done</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o8"><code>TaxGovermentInvoiceFinal</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>آخرین وضعیت، TaxId، LastRefrenceId و زمان آخرین بررسی.</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>DDL و SP در GenerateModel.sql؛ نوع InvoiceId عمداً متنی است و در ابطال پسوند #R می‌گیرد.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceFinal.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>Id</code></td><td><code>CLR: long</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=True, Model MaxLength=50</td></tr>
+<tr><td><code>LastStatus</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Done</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TaxId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>LastRefrenceId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>LastResponseCheckTime</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o9"><code>TaxGovermentSendLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>پاسخ‌های استعلام، Json و پیوند با نتیجه ارسال.</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>DDL در GenerateModel.sql؛ ستون ارتباط TaxGovermentInvoiceInfoId از نوع nchar(10) است، برخلاف کلید bigint جدول اصلی.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/TaxGovermentSendLog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>LogId</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>Date</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Status</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>RefrenceId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>UId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>Json</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TaxGovermentInvoiceInfoId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=10</td></tr>
+<tr><td><code>PacketType</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+</table>
+<h2 id="o10"><code>TaxGovermentInvoiceHeaderLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>مدل ذخیره سربرگ مالیاتی و مبالغ برای لاگ.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>وجود DbSet به معنی نیاز قطعی مسیر فعال نیست؛ DDL مستقل موجود نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceHeaderLog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>CreateDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>SaveDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Inty</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Taxid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Inno</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Inp</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Ins</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tins</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Tob</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Bid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Tinb</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Sbc</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Bpc</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Bbc</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Ft</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Scln</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Scc</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Crn</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Billid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Tprdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tadis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tvam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Todam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tbill</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Setm</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Cap</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Insp</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tvop</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tax17</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Cdcn</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>Cdcd</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tonw</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Torv</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tocv</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Date</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>irtaxid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+</table>
+<h2 id="o11"><code>TaxGovermentSettingInfo</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>تنظیمات قدیمی و زمان انتظار بررسی پاسخ.</p>
+<p><strong>دامنه: </strong>قدیمی؛ وابستگی TaxGovermentLastRefrenceId</p>
+<p><strong>تأمین و نصب: </strong>DDL در GenerateModel.sql فاقد Url و Tins مدل است؛ تنظیمات جدید در TaxConfiguration است، اما LastRefrenceId هنوز این جدول را می‌خواند.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/TaxGovermentSettingInfo.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>StoreId</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>PrivateKey</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>ClientId</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>PrivateKeyPath</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=500</td></tr>
+<tr><td><code>ResponseCheckerTimeInSec</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Url</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tins</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+</table>
+<h2 id="o12"><code>OmidInvoiceSubmission</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>رزرو فاکتور و وضعیت امید، RequestId، TrackingId، خطا و آخرین استعلام.</p>
+<p><strong>دامنه: </strong>Omid</p>
+<p><strong>تأمین و نصب: </strong>ساخت از Setup امید؛ ارتقای ستون‌ها با اسکریپت‌های امید و بررسی ساختار.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceId</code></td><td><code>uniqueidentifier</code></td><td>Nullable=False, Identity=False, Primary key=True</td></tr>
+<tr><td><code>State</code></td><td><code>nvarchar(20)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>RequestId</code></td><td><code>nvarchar(100)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>TrackingId</code></td><td><code>nvarchar(100)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>InvoiceNumber</code></td><td><code>nvarchar(100)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>Fingerprint</code></td><td><code>nvarchar(100)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>LastError</code></td><td><code>nvarchar(1000)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>LastErrorStage</code></td><td><code>nvarchar(40)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>LastInquiryResponseJson</code></td><td><code>nvarchar(max)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>LastInquiryUtc</code></td><td><code>datetime2(3)</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>CreatedUtc</code></td><td><code>datetime2(3)</code></td><td>Nullable=False, Identity=False, Primary key=False, Default=SYSUTCDATETIME()</td></tr>
+<tr><td><code>UpdatedUtc</code></td><td><code>datetime2(3)</code></td><td>Nullable=False, Identity=False, Primary key=False, Default=SYSUTCDATETIME()</td></tr>
+</table>
+<h2 id="o13"><code>OmidApiAttemptLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>ثبت Operation، Endpoint، HTTP status، Outcome و خطای تلاش ارتباط.</p>
+<p><strong>دامنه: </strong>Omid</p>
+<p><strong>تأمین و نصب: </strong>ساخت در Setup امید یا راه‌اندازی؛ ایندکس InvoiceId و CreatedUtc DESC دارد.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>Id</code></td><td><code>bigint</code></td><td>Nullable=False, Identity=True, Primary key=True</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>uniqueidentifier</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>Operation</code></td><td><code>nvarchar(40)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>Endpoint</code></td><td><code>nvarchar(200)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>HttpStatusCode</code></td><td><code>int</code></td><td>Nullable=True, Identity=False, Primary key=False</td></tr>
+<tr><td><code>Outcome</code></td><td><code>nvarchar(30)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>ErrorMessage</code></td><td><code>nvarchar(2000)</code></td><td>Nullable=False, Identity=False, Primary key=False</td></tr>
+<tr><td><code>CreatedUtc</code></td><td><code>datetime2(3)</code></td><td>Nullable=False, Identity=False, Primary key=False, Default=SYSUTCDATETIME()</td></tr>
+</table>
+<h2 id="o14"><code>Store</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>فروشگاه، وضعیت فعال و ساختار شعب</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>StoreID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>Name</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>StatusID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ParentID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o15"><code>SaleInvoice</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>سربرگ فروش و تاریخ دقیق فاکتور</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>CustomerID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ExpectedAmount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>InvoiceTypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>InvoiceNumber</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o16"><code>SaleInvoiceCustomField</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>سریال مالیاتی و ارجاع فاکتور قبلی</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TaxInnoNumber</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>IrtaxID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o17"><code>SaleInvoiceLineItem</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>ردیف فروش، مقدار، قیمت و تخفیف</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>LineItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ManualDiscount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>PriceAmount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>Quantity</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BonusQuantity</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DiscountAmount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>InvoiceDiscount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>IsPriceWithTax</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o18"><code>StockDocument</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>سربرگ سند انبار برای فروش عمده</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>DocumentID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DocumentDate</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o19"><code>StockDocumentLineItem</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>ردیف سند انبار؛ وابستگی ویوی عمده</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<h2 id="o20"><code>Item</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>شناسه و نام کالا</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>ItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>Name</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o21"><code>ItemCustomField</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>شناسه کالا یا خدمت مالیاتی CommodityID</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>ItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>CommodityID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o22"><code>Department</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>نرخ مالیات و عوارض گروه کالا</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>DepartmentID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TaxAmount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TollAmount</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o23"><code>SaleInvoiceTaxReference</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>ارجاع مالیاتی سند عمده در اسکریپت ویو</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<h2 id="o24"><code>InvoiceType</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>نوع فاکتور در مسیر قدیمی تیس</p>
+<p><strong>دامنه: </strong>فروش؛ بسته به مسیر فعال</p>
+<p><strong>تأمین و نصب: </strong>از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.</p>
+<p><strong>منبع: </strong>Script/UV_TissInfo_HaveBulk.sql</p>
+<h2 id="o25"><code>ItemDepartmentAssignmentView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>ارتباط کالا با گروه و TypeID=3 برای محاسبه مالیات</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>ItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DepartmentID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o26"><code>CustomerView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مشخصات مشتری و نوع حقیقی یا حقوقی</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>CustomerID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>LanguageID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>CustomerName</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>IsIndividual</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o27"><code>ThirdPartyView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>طرف حساب اسناد انبار در فروش عمده</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<h2 id="o28"><code>SupplierView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>تأمین‌کننده سند عمده</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<h2 id="o29"><code>EmployeeView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>کارمند مرتبط با سند عمده</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<h2 id="o30"><code>Uv_TissInvoice</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>محاسبات میانی مسیر قدیمی تیس</p>
+<p><strong>دامنه: </strong>فروش؛ وابستگی مستقیم یا انتقالی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.</p>
+<p><strong>منبع: </strong>Script/UV_TissInfo_HaveBulk.sql</p>
+<h2 id="o31"><code>vw_TaxGovermentInvoiceHeaderForShow</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>کارتابل ارسال و فیلتر تاریخ دقیق InvoiceDate</p>
+<p><strong>دامنه: </strong>همه</p>
+<p><strong>تأمین و نصب: </strong>تعریف فعلی در OmidSetupCatalog؛ فایل شماره ۹ فاقد InvoiceDate و fTaxID است.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs</p>
+<p>وابستگی‌ها: <code>TaxHistory, tTaxHistoryStateParallel, SaleInvoiceCustomField, SaleInvoice</code></p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>StoreName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>InvoiceNumberSt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>TotalPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalTax</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>NetPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CreateDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceDescription</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>StoreID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fSendState</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fListOfErrorCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fListOfErrorCaption</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fTaxHistoryReferenceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fLastSendDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fTaxID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+</table>
+<h2 id="o32"><code>vwTaxHistory</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>تاریخچه و شماره پیگیری برای استعلام</p>
+<p><strong>دامنه: </strong>مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>فایل شماره ۸ فاقد fTaxID مورد انتظار مدل است؛ نوع fInvoiceID خروجی نیز بررسی شود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/vwTaxHistory-8.sql</p>
+<p>وابستگی‌ها: <code>TaxHistory, tTaxHistoryStateParallel</code></p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: Guid</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StoreName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>InvoiceNumberSt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>TotalPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalTax</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>NetPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StoreID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fSendState</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fListOfErrorCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fListOfErrorCaption</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ReferenceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fLastSendDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fInvoiceID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fTaxID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o33"><code>vwTaxSendHistory</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>تاریخچه ارسال همراه با خطا و اطلاعات کارتابل</p>
+<p><strong>دامنه: </strong>تاریخچه خطا</p>
+<p><strong>تأمین و نصب: </strong>فایل شماره ۷ فاقد fTaxID مدل است؛ نوع fInvoiceID خروجی با مدل string تطبیق داده شود.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/vwTaxSendHistory-7.sql</p>
+<p>وابستگی‌ها: <code>tSendInvoiceTaxTissLog, TaxHistory, tErrorsOfLog, tTisTaxErrorType</code></p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>fID</code></td><td><code>CLR: long</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fLogUID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fErrorType</code></td><td><code>CLR: long</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fCaption</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fErrorCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fReferencedID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fInvoiceID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fLastSendDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fDeleted</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fOrder</code></td><td><code>CLR: short?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fStatus</code></td><td><code>CLR: short?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StoreName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>InvoiceNumberSt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>TotalPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalTax</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>NetPrice</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StoreID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fSendLogUID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fTaxID</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o34"><code>UV_TaxInfo_BulkSale</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>خروجی مالیاتی اسناد عمده؛ حتی شاخه عمده SP به آن وابسته است</p>
+<p><strong>دامنه: </strong>جزئیات فاکتور</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود است؛ ساختار واقعی فروش و خروجی کامل با شاخه UNION ALL تطبیق داده شود.</p>
+<p><strong>منبع: </strong>Script/UV_TaxInfo_BulkSale.sql</p>
+<p>وابستگی‌ها: <code>StockDocument, StockDocumentLineItem, ThirdPartyView, CustomerView, SupplierView, EmployeeView, ItemDepartmentAssignmentView, Item, ItemCustomField, SaleInvoiceTaxReference</code></p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DocumentID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>TypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ItemID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bpc</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bbc</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bpn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ft</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>scln</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>scc</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>crn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cdcn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cdcd</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>billid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>todam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tonw</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>torv</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tocv</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>setm</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>insp</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tvop</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>taxid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>indatim</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>inty</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>inno</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>irtaxid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>inp</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ins</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tins</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tinb</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tob</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>Tax17</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>Indati2m</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>sstid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>sstt</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>mu</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>am</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>nw</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>fee</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cfee</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cut</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>exr</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>ssrv</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>sscv</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>prdis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>dis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>adis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>vra</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>vam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>odt</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>odr</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>odam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>olt</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>olr</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>sbc</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>olam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>consfee</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>spro</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bros</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tcpbs</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cop</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>vop</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>bsrn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tsstam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>iinn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>acn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>trmn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>pmt</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>trn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>pcn</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>pid</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>pdt</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>pv</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DocumentTypeID</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DocumentDate</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>CustomerName</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>DocumentCode</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tprdis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tdis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tadis</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tvam</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>tbill</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+<tr><td><code>cap</code></td><td><code>حداقل قرارداد؛ نوع مشخص نشده</code></td><td></td></tr>
+</table>
+<h2 id="o35"><code>UV_TissInfo</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>خروجی مالیاتی مسیر تیس و شاخه عمده</p>
+<p><strong>دامنه: </strong>Tis / مسیر قدیمی</p>
+<p><strong>تأمین و نصب: </strong>تعریف در Script موجود؛ وابستگی‌های فروش باید قبل از آن آماده باشند.</p>
+<p><strong>منبع: </strong>Script/UV_TissInfo_HaveBulk.sql</p>
+<p>وابستگی‌ها: <code>SaleInvoice, SaleInvoiceLineItem, SaleInvoiceCustomField, Uv_TissInvoice, Item, ItemCustomField, CustomerView, InvoiceType, UV_TaxInfo_BulkSale</code></p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BaranTypeId</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ItemID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bpc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bbc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bpn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ft</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>scln</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>scc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>crn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cdcn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cdcd</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>billid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>todam</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tonw</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>torv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tocv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>setm</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>insp</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tvop</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>taxid</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=1</td></tr>
+<tr><td><code>indatim</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=4000</td></tr>
+<tr><td><code>inty</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>inno</code></td><td><code>CLR: long?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>irtaxid</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=1</td></tr>
+<tr><td><code>inp</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>ins</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tins</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=11</td></tr>
+<tr><td><code>tinb</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tob</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Tax17</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Indati2m</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>sstid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>sstt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=255</td></tr>
+<tr><td><code>mu</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>am</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>nw</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fee</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cfee</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cut</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>exr</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ssrv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>sscv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>prdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>dis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>adis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vra</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odr</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odam</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>olt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=1</td></tr>
+<tr><td><code>olr</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>sbc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>olam</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>consfee</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>spro</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bros</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tcpbs</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cop</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vop</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bsrn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tsstam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>iinn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>acn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>trmn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pmt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>trn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pcn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pdt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceTypeID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>tprdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tadis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tvam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tbill</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cap</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Ver</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=7</td></tr>
+</table>
+<h2 id="o36"><code>Usp_TaxCartable_DetailInfo</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>خواندن سربرگ و اقلام برای نگاشت و ارسال</p>
+<p><strong>دامنه: </strong>همه مسیرهای فعلی</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود و EmbeddedResource است؛ نسخه Fixed نیز وجود دارد و خودکار جایگزین مرجع نشده است.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBScript/Usp_TaxCartable_DetailInfo-10.sql</p>
+<p>وابستگی‌ها: <code>SaleInvoice, StockDocument, SaleInvoiceLineItem, Item, ItemCustomField, SaleInvoiceCustomField, Department, ItemDepartmentAssignmentView, CustomerView, UV_TaxInfo_BulkSale</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 3؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<h2 id="o37"><code>TaxGovermentSaveInvoiceInsert</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>ثبت پاسخ پذیرش ارسال: invoiceId, refId, status, uniqueId, uId</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود؛ شرط OR 1=1 باعث درج در هر بار اجرا می‌شود.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<p>وابستگی‌ها: <code>TaxGovermentInvoiceInfo</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 5؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code>@InvoiceId UNIQUEIDENTIFIER,@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@InvoiceUniqueId NVARCHAR(100),@UId NVARCHAR(100)</code></p>
+<h2 id="o38"><code>TaxGovermentInvoiceFinalInsertUpdate</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>ثبت آخرین نتیجه و ابطال: invoiceId, lastStatus, Done, TaxId, lastRefId, IsCancel</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود؛ پارامتر آخر @Cancel است و رکورد ابطال با پسوند #R ذخیره می‌شود.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<p>وابستگی‌ها: <code>TaxGovermentInvoiceFinal</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 6؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code>@InvoiceId NVARCHAR(50),
+    @LastStatus NVARCHAR(100),
+    @Done BIT,
+    @TaxId NVARCHAR(100),
+    @LastRefrenceId NVARCHAR(50),
+	@Cancel bit = 0</code></p>
+<h2 id="o39"><code>TaxGovermentSaveInvoiceLogInsert</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>ثبت نتیجه استعلام: ReferenceNumber, Status, UId, Data, PacketType</p>
+<p><strong>دامنه: </strong>Tax / NewTax و مسیرهای مشترک</p>
+<p><strong>تأمین و نصب: </strong>فقط در صورت نبودن در شروع برنامه ساخته می‌شود؛ وجود نسخه قدیمی به معنی اصلاح آن نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBContextMedels/DatabaseStartupInitializer.cs</p>
+<p>وابستگی‌ها: <code>TaxGovermentInvoiceInfo, TaxGovermentSendLog</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 5؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code>@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@UId NVARCHAR(100),@Data NVARCHAR(MAX),@PacketType NVARCHAR(50)</code></p>
+<h2 id="o40"><code>TaxGovermentGetListInvoiceHeaderForShow</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>سربرگ نمایش جزئیات؛ قرارداد Consts دارای ۹ آرگومان است</p>
+<p><strong>دامنه: </strong>نمایش جزئیات قدیمی</p>
+<p><strong>تأمین و نصب: </strong>DDL پیدا نشد؛ GetInvoice فعلی فقط یک ورودی به string.Format می‌دهد و نیاز به بررسی کد دارد.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs</p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 9؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<h2 id="o41"><code>TaxGovermentGetInvoiceDetailForShow</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>اقلام نمایشی یک فاکتور</p>
+<p><strong>دامنه: </strong>نمایش جزئیات قدیمی</p>
+<p><strong>تأمین و نصب: </strong>DDL پیدا نشد؛ یک ورودی InvoiceID در فراخوانی.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Query/Consts.cs</p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 1؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<h2 id="o42"><code>TaxGovermentGetInvoiceGroupHeaderForSend</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>سربرگ فاکتورهای گروهی بر اساس نوع و شناسه</p>
+<p><strong>دامنه: </strong>ارسال گروهی قدیمی</p>
+<p><strong>تأمین و نصب: </strong>DDL پیدا نشد؛ فراخوانی فعال در GetGroupOfInvoiceForSend.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Query/Consts.cs</p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 3؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<h2 id="o43"><code>TaxGovermentGetInvoiceDetailForSend</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>اقلام ارسال در مسیر گروهی قدیمی</p>
+<p><strong>دامنه: </strong>ارسال گروهی قدیمی</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود دو پارامتر دارد، اما فراخوانی گروهی فعلی سه آرگومان می‌دهد.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<p>وابستگی‌ها: <code>SaleInvoice, SaleInvoiceLineItem, ItemForMobileView, ItemCustomField, Calendar, CustomerView, TaxGovermentInoiceDetailLog</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 3؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code>(
+    @InvoiceID NVARCHAR(50) = &#x27;&#x27;,
+    @IsReturn BIT = 0
+)</code></p>
+<h2 id="o44"><code>TaxGovermentLastRefrenceId</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>آخرین پیگیری ناتمام؛ خروجی مورد انتظار LastRefrenceId</p>
+<p><strong>دامنه: </strong>ادامه عملیات قدیمی</p>
+<p><strong>تأمین و نصب: </strong>تعریف موجود؛ زمان انتظار از TaxGovermentSettingInfo خوانده می‌شود و نبود ردیف آن باید بررسی شود.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<p>وابستگی‌ها: <code>TaxGovermentSettingInfo, TaxGovermentInvoiceFinal</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 0؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code></code></p>
+<h2 id="o45"><code>TaxGovermentGetInvoiceHeaderForSend</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>سربرگ ارسال در قرارداد قبلی</p>
+<p><strong>دامنه: </strong>فقط ثابت و کد کامنت‌شده</p>
+<p><strong>تأمین و نصب: </strong>تعریف دوپارامتری است؛ ثابت قبلی سه آرگومان دارد. نیاز مسیر فعال جدا بررسی شود.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<p>وابستگی‌ها: <code>SaleInvoice, SaleInvoiceLineItem, ItemForMobileView, ItemCustomField, Calendar, CustomerView, TaxGovermentInvoiceInfo, TaxGovermentInvoiceFinal</code></p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 3؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<p>پارامترهای تعریف GenerateModel: <code>@InvoiceType SMALLINT = 1,
+    @InvoiceId NVARCHAR(50) = &#x27;&#x27;</code></p>
+<h2 id="o46"><code>TaxGovermentGetInvoiceGroupingDetailForSend</code></h2>
+<p><strong>نوع: </strong>P</p>
+<p><strong>کاربرد: </strong>قرارداد قدیمی اقلام گروهی</p>
+<p><strong>دامنه: </strong>فقط ثابت؛ فراخوانی فعال پیدا نشد</p>
+<p><strong>تأمین و نصب: </strong>مرجع قدیمی؛ پیش‌نیاز قطعی همه نصب‌ها نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/BI/Query/Consts.cs</p>
+<p>تعداد آرگومان در قرارداد فراخوانی: 3؛ نوع و نام واقعی پارامتر SQL باید از DDL دریافت شود.</p>
+<h2 id="o47"><code>SaleInvoiceInfo</code></h2>
+<p><strong>نوع: </strong>?</p>
+<p><strong>کاربرد: </strong>مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/BaranDB/SaleInvoiceInfo.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>DailyInvoiceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=20</td></tr>
+<tr><td><code>TableID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ReasonID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Description</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=255</td></tr>
+<tr><td><code>OrderCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=20</td></tr>
+<tr><td><code>OrderState</code></td><td><code>CLR: short?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>DoctorCode</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=20</td></tr>
+<tr><td><code>DoctorName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>DoctorExpertise</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>IsDoctorExpertise</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>VisitDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o48"><code>SaleInvoiceView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/BaranDB/SaleInvoiceView.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>InvoiceTypeID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CustomerID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ExpectedAmount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CreationUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CreationDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ModifyUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ModifyDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>AuthorizeUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>IsOnlineSale</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ScanCount</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceTime</code></td><td><code>CLR: TimeSpan?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>SaleChannelID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StockID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>SitNumber</code></td><td><code>CLR: byte?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>DailyInvoiceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=20</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>LanguageID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BookerStoreName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>InvoiceType</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+</table>
+<h2 id="o49"><code>UV_TaxInfo</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/UV_TaxInfo.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>TypeID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>ItemID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cap</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bpc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bbc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>bpn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ft</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>scln</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>scc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>crn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cdcn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cdcd</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>billid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tprdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tadis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tvam</code></td><td><code>CLR: decimal</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>todam</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tbill</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tonw</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>torv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tocv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>setm</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>insp</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tvop</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>taxid</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=1</td></tr>
+<tr><td><code>indatim</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=4000</td></tr>
+<tr><td><code>inty</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>inno</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>irtaxid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=12</td></tr>
+<tr><td><code>inp</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>ins</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tins</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=10</td></tr>
+<tr><td><code>tinb</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tob</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>Tax17</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Indati2m</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>sstid</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=100</td></tr>
+<tr><td><code>sstt</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=255</td></tr>
+<tr><td><code>mu</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>am</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>nw</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>fee</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cfee</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>cut</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>exr</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ssrv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>sscv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>prdis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>dis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>adis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vra</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odr</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>odam</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>olt</code></td><td><code>CLR: string</code></td><td>Model Key=True, Model Required=False, Model MaxLength=1</td></tr>
+<tr><td><code>olr</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>sbc</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>olam</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>consfee</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>spro</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>bros</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>tcpbs</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>cop</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>vop</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>bsrn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>tsstam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>iinn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>acn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>trmn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pmt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>trn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pcn</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pid</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pdt</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>pv</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceTypeID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CustomerName</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=152</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o50"><code>Uv_TaxInvoice</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/Uv_TaxInvoice.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>ExpectedAmount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>LineItemID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>ItemID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vra</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ManualDiscount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>PriceAmount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>Quantity</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscountPerLine</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>TotalDiscountPercent</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vop</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>fee</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>dis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>adis</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>vam</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>NewPayAmount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o51"><code>UV_TaxSaleInvocie</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.</p>
+<p><strong>دامنه: </strong>مدل قدیمی؛ استفاده فعال احراز نشده</p>
+<p><strong>تأمین و نصب: </strong>صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.</p>
+<p><strong>منبع: </strong>TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/UV_TaxSaleInvocie.cs</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>UniqueID</code></td><td><code>CLR: long?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ID</code></td><td><code>CLR: long?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BookerStoreID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>BookerWorkstationID</code></td><td><code>CLR: int</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceID</code></td><td><code>CLR: Guid</code></td><td>Model Key=True, Model Required=False</td></tr>
+<tr><td><code>InvoiceDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>BusinessDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceNumber</code></td><td><code>CLR: string</code></td><td>Model Key=False, Model Required=False, Model MaxLength=50</td></tr>
+<tr><td><code>InvoiceTypeID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CustomerID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ExpectedAmount</code></td><td><code>CLR: decimal?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CreationUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>CreationDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ModifyUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ModifyDate</code></td><td><code>CLR: DateTime?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>AuthorizeUser</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>IsOnlineSale</code></td><td><code>CLR: bool?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>ScanCount</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>InvoiceTime</code></td><td><code>CLR: TimeSpan?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>SaleChannelID</code></td><td><code>CLR: int?</code></td><td>Model Key=False, Model Required=False</td></tr>
+<tr><td><code>StockID</code></td><td><code>CLR: Guid?</code></td><td>Model Key=False, Model Required=False</td></tr>
+</table>
+<h2 id="o52"><code>TaxGovermentInoiceDetailLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>لاگ اقلام با املای Inoice؛ SP قدیمی جزئیات در آن INSERT می‌کند.</p>
+<p><strong>دامنه: </strong>مسیر قدیمی GenerateModel</p>
+<p><strong>تأمین و نصب: </strong>DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>Sstid</code></td><td><code>nvarchar(255)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Sstt</code></td><td><code>nvarchar(255)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Mu</code></td><td><code>varchar(50)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Am</code></td><td><code>decimal(19, 3)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Fee</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Prdis</code></td><td><code>decimal(38, 6)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Dis</code></td><td><code>decimal(20, 3)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Adis</code></td><td><code>decimal(38, 6)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Vra</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Vam</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Odt</code></td><td><code>varchar(50)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Odr</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Odam</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Olt</code></td><td><code>varchar(50)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Olr</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Olam</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Consfee</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Spro</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Bros</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tcpbs</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Cop</code></td><td><code>decimal(38, 6)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Vop</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Bsrn</code></td><td><code>varchar(1)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Tsstam</code></td><td><code>decimal(38, 6)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Nw</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Ssrv</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Sscv</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>InvoiceId</code></td><td><code>uniqueidentifier</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Date</code></td><td><code>datetime</code></td><td>Nullable=True, Identity=False</td></tr>
+</table>
+<h2 id="o53"><code>TaxGovermentInoiceHeaderLog</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>لاگ سربرگ با املای Inoice؛ با مدل InvoiceHeaderLog یک نام نیست.</p>
+<p><strong>دامنه: </strong>مسیر قدیمی GenerateModel</p>
+<p><strong>تأمین و نصب: </strong>DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<table><tr><th>ستون</th><th>نوع SQL یا CLR</th><th>مشخصات ثبت‌شده</th></tr>
+<tr><td><code>InvoiceId</code></td><td><code>uniqueidentifier</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>CreateDate</code></td><td><code>datetime</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>SaveDate</code></td><td><code>datetime</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Inty</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Taxid</code></td><td><code>nvarchar(50)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Inno</code></td><td><code>nvarchar(50)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Inp</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Ins</code></td><td><code>int</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tins</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Tob</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Bid</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Tinb</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Sbc</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Bpc</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Bbc</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Ft</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Scln</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Scc</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Crn</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Billid</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Tprdis</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tdis</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tadis</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tvam</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Todam</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tbill</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Setm</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Cap</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Insp</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tvop</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tax17</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Cdcn</code></td><td><code>varchar(50)</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Cdcd</code></td><td><code>int</code></td><td>Nullable=False, Identity=False</td></tr>
+<tr><td><code>Tonw</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Torv</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Tocv</code></td><td><code>decimal(18, 0)</code></td><td>Nullable=True, Identity=False</td></tr>
+<tr><td><code>Date</code></td><td><code>datetime</code></td><td>Nullable=True, Identity=False</td></tr>
+</table>
+<h2 id="o54"><code>ItemForMobileView</code></h2>
+<p><strong>نوع: </strong>V</p>
+<p><strong>کاربرد: </strong>مشخصات کالا در SPهای قدیمی GenerateModel.</p>
+<p><strong>دامنه: </strong>مسیر قدیمی GenerateModel</p>
+<p><strong>تأمین و نصب: </strong>DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+<h2 id="o55"><code>Calendar</code></h2>
+<p><strong>نوع: </strong>U</p>
+<p><strong>کاربرد: </strong>تقویم و تاریخ تجاری در SPهای قدیمی GenerateModel.</p>
+<p><strong>دامنه: </strong>مسیر قدیمی GenerateModel</p>
+<p><strong>تأمین و نصب: </strong>DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.</p>
+<p><strong>منبع: </strong>GenerateModel.sql</p>
+</body></html>

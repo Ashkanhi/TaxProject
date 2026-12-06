@@ -39,7 +39,7 @@ public sealed class OmidInquiryWorker : BackgroundService
                             Guid id = byRequest[item.RequestId];
                             // فقط نتیجهٔ رسید فعلی ذخیره می‌شود؛ پاسخ قدیمی نمی‌تواند ارسال جدید را تغییر دهد.
                             await store.SaveInquiryResultAsync(id, item.RequestId, item.State,
-                                item.Message, item.ResponseJson, CancellationToken.None);
+                                item.Message, item.InvoiceResponseJson, CancellationToken.None);
                             if (item.IsFinal) _queue.SetPhase(id, "Finished");
                             _logger.LogInformation("استعلام پس‌زمینه امید: {InvoiceId}، تلاش {Attempt}، وضعیت {State}",
                                 id, attempt, item.State);

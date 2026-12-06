@@ -1,0 +1,5773 @@
+﻿{
+  "title_fa": "فهرست موجودیت‌های نصب سامانه مالیاتی",
+  "prepared_date": "2026-12-06",
+  "source_commit": "25ae108",
+  "source_note_fa": "بر اساس فایل‌های فعلی محیط کار، شامل تغییرات ثبت‌نشده؛ دیتابیس زنده بررسی نشده است.",
+  "column_note_fa": "sql_type فقط در موارد دارای تعریف صریح ثبت شده؛ clr_type نوع مدل است و DDL را تعیین نمی‌کند. ستون‌های منابع فروش در بعضی موارد حداقل قرارداد Setup هستند.",
+  "objects": [
+    {
+      "name": "TaxConfiguration",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "تنظیمات مشتری و اتصال، یک ردیف برای هر کلید؛ شامل مقادیر محرمانه.",
+      "scope": "همه",
+      "source": "TaxWebAppCore8/BI/TaxConfigurationStore.cs",
+      "provisioning_fa": "در شروع برنامه ایجاد و در صورت خالی بودن از XML پر می‌شود.",
+      "columns": [
+        {
+          "name": "SettingKey",
+          "sql_type": "nvarchar(128)",
+          "nullable": false,
+          "primary_key": true,
+          "collation": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "SettingValue",
+          "sql_type": "nvarchar(max)",
+          "nullable": false
+        },
+        {
+          "name": "SettingType",
+          "sql_type": "nvarchar(16)",
+          "nullable": false,
+          "default": "N'Public'"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "TaxHistory",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "فهرست محلی فاکتورهای کارتابل و جمع مبالغ. ایجاد جدول به‌تنهایی فاکتور وارد نمی‌کند.",
+      "scope": "همه",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "تعریف فعلی در کاتالوگ امید؛ منبع تغذیه داده باید از نصب فروش مشخص شود.",
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "StoreName",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "CustomerName",
+          "sql_type": "nvarchar(152)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "InvoiceNumberSt",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "TotalPrice",
+          "sql_type": "decimal(38,0)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "TotalDiscount",
+          "sql_type": "decimal(38,0)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "TotalTax",
+          "sql_type": "decimal(38,0)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "NetPrice",
+          "sql_type": "decimal(38,0)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "BusinessDate",
+          "sql_type": "date",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "StoreID",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fID",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true,
+          "primary_key": true,
+          "default": null
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tTaxHistoryStateParallel",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "آخرین وضعیت مشترک ارسال، خطاها، پیگیری و شناسه مالیاتی هر فاکتور.",
+      "scope": "همه",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "کاتالوگ امید تعریف فعلی دارد؛ اسکریپت شماره ۵ قدیمی ناسازگار است.",
+      "columns": [
+        {
+          "name": "fID",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true,
+          "primary_key": true,
+          "default": null
+        },
+        {
+          "name": "fInvoiceID",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fSendState",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fListOfErrorCode",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fListOfErrorCaption",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "ReferenceNumber",
+          "sql_type": "nvarchar(max)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fLastSendDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fTaxID",
+          "sql_type": "nvarchar(max)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tSendInvoiceTaxTissLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "تلاش‌های ارسال، ترتیب تلاش، وضعیت، تاریخ و شناسه لاگ.",
+      "scope": "ارسال و تاریخچه",
+      "source": "TaxWebAppCore8/Models/DBScript/tSendInvoiceTaxTissLog-2.sql",
+      "provisioning_fa": "DDL قدیمی موجود؛ نوع fInvoiceID و ستون fTaxID باید با مدل تطبیق داده شوند.",
+      "columns": [
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fReferencedID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": true,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fInvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": true,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLastSendDate",
+          "clr_type": "DateTime",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fDeleted",
+          "clr_type": "bool",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fOrder",
+          "clr_type": "short",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fStatus",
+          "clr_type": "short",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLogUID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fTaxID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tErrorsOfLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "جزئیات خطاهای هر تلاش و ارتباط با fLogUID و fSendLogUID.",
+      "scope": "تاریخچه خطا",
+      "source": "TaxWebAppCore8/Models/DBScript/tErrorsOfLog-3.sql",
+      "provisioning_fa": "اسکریپت شماره ۳؛ روی جدول موجود دوباره اجرا نشود.",
+      "columns": [
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLogUID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fErrorType",
+          "clr_type": "long",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fCaption",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fErrorCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fSendLogUID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fInvoiceId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tTisTaxErrorType",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "واژه‌نامه کد و شرح خطاهای مالیاتی.",
+      "scope": "کارتابل و خطا",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "کاتالوگ امید یا اسکریپت شماره ۴؛ بدون اطلاعات ثابت اجباری در این راهنما.",
+      "columns": [
+        {
+          "name": "fID",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true,
+          "primary_key": true,
+          "default": null
+        },
+        {
+          "name": "fType",
+          "sql_type": "smallint",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "0"
+        },
+        {
+          "name": "fCaption",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fDescription",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "fCreatedDateTime",
+          "sql_type": "datetime",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "SYSDATETIME()"
+        },
+        {
+          "name": "fCode",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tEntityComments",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "توضیحات کاربر برای یک موجودیت با شناسه، تاریخ و علامت حذف.",
+      "scope": "ثبت توضیحات",
+      "source": "TaxWebAppCore8/Models/DBScript/EntityComments-1.sql",
+      "provisioning_fa": "اسکریپت شماره ۱؛ در برنامه از مدل Comment.cs استفاده می‌شود.",
+      "columns": [
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fComment",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fPersonUniqueID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fEntityUniqueID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fDeleted",
+          "clr_type": "bool",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fCreatedDate",
+          "clr_type": "DateTime",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fCommentUniqueID",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fSubject",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fConvertID",
+          "clr_type": "long?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fEventDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fIsSelfComment",
+          "clr_type": "bool",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fIP",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "TaxGovermentInvoiceInfo",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "نتیجه پذیرش ارسال: ReferenceNumber، InvoiceUniqueId، UId و Done.",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceInfo.cs",
+      "provisioning_fa": "DDL در GenerateModel.sql ریشه موجود است؛ طول InvoiceUniqueId در جدول ۵۰ و پارامتر SP برابر ۱۰۰ است.",
+      "columns": [
+        {
+          "name": "TaxGovermentInvoiceInfoId",
+          "clr_type": "long",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceId",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ReferenceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Status",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceUniqueId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "UId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "SendDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "IsReturn",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Done",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "TaxGovermentInvoiceInfoId",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "ReferenceNumber",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "InvoiceUniqueId",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "UId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "SendDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "IsReturn",
+          "sql_type": "bit",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Done",
+          "sql_type": "bit",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "TaxGovermentInvoiceFinal",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "آخرین وضعیت، TaxId، LastRefrenceId و زمان آخرین بررسی.",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceFinal.cs",
+      "provisioning_fa": "DDL و SP در GenerateModel.sql؛ نوع InvoiceId عمداً متنی است و در ابطال پسوند #R می‌گیرد.",
+      "columns": [
+        {
+          "name": "Id",
+          "clr_type": "long",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": true,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "LastStatus",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Done",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TaxId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "LastRefrenceId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "LastResponseCheckTime",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "Id",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "nvarchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "LastStatus",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Done",
+          "sql_type": "bit",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "TaxId",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "LastRefrenceId",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "LastResponseCheckTime",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "TaxGovermentSendLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "پاسخ‌های استعلام، Json و پیوند با نتیجه ارسال.",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "TaxWebAppCore8/Models/SharedDTO/TaxGovermentSendLog.cs",
+      "provisioning_fa": "DDL در GenerateModel.sql؛ ستون ارتباط TaxGovermentInvoiceInfoId از نوع nchar(10) است، برخلاف کلید bigint جدول اصلی.",
+      "columns": [
+        {
+          "name": "LogId",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Date",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Status",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "RefrenceId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "UId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Json",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TaxGovermentInvoiceInfoId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 10,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "PacketType",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "LogId",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "Date",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "RefrenceId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "UId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Json",
+          "sql_type": "nvarchar(max)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "TaxGovermentInvoiceInfoId",
+          "sql_type": "nchar(10)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "PacketType",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "TaxGovermentInvoiceHeaderLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "مدل ذخیره سربرگ مالیاتی و مبالغ برای لاگ.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceHeaderLog.cs",
+      "provisioning_fa": "وجود DbSet به معنی نیاز قطعی مسیر فعال نیست؛ DDL مستقل موجود نیست.",
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreateDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "SaveDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Inty",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Taxid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Inno",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Inp",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Ins",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tins",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tob",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Bid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tinb",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Sbc",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Bpc",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Bbc",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Ft",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Scln",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Scc",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Crn",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Billid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tprdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tadis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tvam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Todam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tbill",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Setm",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Cap",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Insp",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tvop",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tax17",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Cdcn",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Cdcd",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tonw",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Torv",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tocv",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Date",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "irtaxid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "TaxGovermentSettingInfo",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "تنظیمات قدیمی و زمان انتظار بررسی پاسخ.",
+      "scope": "قدیمی؛ وابستگی TaxGovermentLastRefrenceId",
+      "source": "TaxWebAppCore8/Models/SharedDTO/TaxGovermentSettingInfo.cs",
+      "provisioning_fa": "DDL در GenerateModel.sql فاقد Url و Tins مدل است؛ تنظیمات جدید در TaxConfiguration است، اما LastRefrenceId هنوز این جدول را می‌خواند.",
+      "columns": [
+        {
+          "name": "StoreId",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "PrivateKey",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ClientId",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "PrivateKeyPath",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 500,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ResponseCheckerTimeInSec",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Url",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tins",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "StoreId",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "PrivateKey",
+          "sql_type": "nvarchar(max)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "ClientId",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "PrivateKeyPath",
+          "sql_type": "nvarchar(500)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "ResponseCheckerTimeInSec",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "OmidInvoiceSubmission",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "رزرو فاکتور و وضعیت امید، RequestId، TrackingId، خطا و آخرین استعلام.",
+      "scope": "Omid",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "ساخت از Setup امید؛ ارتقای ستون‌ها با اسکریپت‌های امید و بررسی ساختار.",
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false,
+          "primary_key": true,
+          "default": null
+        },
+        {
+          "name": "State",
+          "sql_type": "nvarchar(20)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "RequestId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "TrackingId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "InvoiceNumber",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "Fingerprint",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "LastError",
+          "sql_type": "nvarchar(1000)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "LastErrorStage",
+          "sql_type": "nvarchar(40)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "LastInquiryResponseJson",
+          "sql_type": "nvarchar(max)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "LastInquiryUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "CreatedUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "SYSUTCDATETIME()"
+        },
+        {
+          "name": "UpdatedUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "SYSUTCDATETIME()"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "OmidApiAttemptLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "ثبت Operation، Endpoint، HTTP status، Outcome و خطای تلاش ارتباط.",
+      "scope": "Omid",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "ساخت در Setup امید یا راه‌اندازی؛ ایندکس InvoiceId و CreatedUtc DESC دارد.",
+      "columns": [
+        {
+          "name": "Id",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true,
+          "primary_key": true,
+          "default": null
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "Operation",
+          "sql_type": "nvarchar(40)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "Endpoint",
+          "sql_type": "nvarchar(200)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "HttpStatusCode",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "Outcome",
+          "sql_type": "nvarchar(30)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "ErrorMessage",
+          "sql_type": "nvarchar(2000)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null
+        },
+        {
+          "name": "CreatedUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "SYSUTCDATETIME()"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Store",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "فروشگاه، وضعیت فعال و ساختار شعب",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "StoreID"
+        },
+        {
+          "name": "Name"
+        },
+        {
+          "name": "StatusID"
+        },
+        {
+          "name": "TypeID"
+        },
+        {
+          "name": "ParentID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "SaleInvoice",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "سربرگ فروش و تاریخ دقیق فاکتور",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "InvoiceID"
+        },
+        {
+          "name": "InvoiceDate"
+        },
+        {
+          "name": "CustomerID"
+        },
+        {
+          "name": "ExpectedAmount"
+        },
+        {
+          "name": "InvoiceTypeID"
+        },
+        {
+          "name": "BusinessDate"
+        },
+        {
+          "name": "InvoiceNumber"
+        },
+        {
+          "name": "BookerStoreID"
+        },
+        {
+          "name": "BookerWorkstationID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "SaleInvoiceCustomField",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "سریال مالیاتی و ارجاع فاکتور قبلی",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "InvoiceID"
+        },
+        {
+          "name": "TaxInnoNumber"
+        },
+        {
+          "name": "IrtaxID"
+        },
+        {
+          "name": "BookerWorkstationID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "SaleInvoiceLineItem",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "ردیف فروش، مقدار، قیمت و تخفیف",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "InvoiceID"
+        },
+        {
+          "name": "LineItemID"
+        },
+        {
+          "name": "ItemID"
+        },
+        {
+          "name": "ManualDiscount"
+        },
+        {
+          "name": "PriceAmount"
+        },
+        {
+          "name": "Quantity"
+        },
+        {
+          "name": "BonusQuantity"
+        },
+        {
+          "name": "DiscountAmount"
+        },
+        {
+          "name": "InvoiceDiscount"
+        },
+        {
+          "name": "IsPriceWithTax"
+        },
+        {
+          "name": "TypeID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "StockDocument",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "سربرگ سند انبار برای فروش عمده",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "DocumentID"
+        },
+        {
+          "name": "DocumentDate"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "StockDocumentLineItem",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "ردیف سند انبار؛ وابستگی ویوی عمده",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "Item",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "شناسه و نام کالا",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "ItemID"
+        },
+        {
+          "name": "Name"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "ItemCustomField",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "شناسه کالا یا خدمت مالیاتی CommodityID",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "ItemID"
+        },
+        {
+          "name": "CommodityID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Department",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "نرخ مالیات و عوارض گروه کالا",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [
+        {
+          "name": "DepartmentID"
+        },
+        {
+          "name": "TaxAmount"
+        },
+        {
+          "name": "TollAmount"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "SaleInvoiceTaxReference",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "ارجاع مالیاتی سند عمده در اسکریپت ویو",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "InvoiceType",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "نوع فاکتور در مسیر قدیمی تیس",
+      "scope": "فروش؛ بسته به مسیر فعال",
+      "source": "Script/UV_TissInfo_HaveBulk.sql",
+      "provisioning_fa": "از دیتابیس و بسته معتبر سامانه فروش تأمین شود؛ جدول خالی مشابه ساخته نشود.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "ItemDepartmentAssignmentView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "ارتباط کالا با گروه و TypeID=3 برای محاسبه مالیات",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [
+        {
+          "name": "ItemID"
+        },
+        {
+          "name": "DepartmentID"
+        },
+        {
+          "name": "TypeID"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "CustomerView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مشخصات مشتری و نوع حقیقی یا حقوقی",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [
+        {
+          "name": "CustomerID"
+        },
+        {
+          "name": "LanguageID"
+        },
+        {
+          "name": "CustomerName"
+        },
+        {
+          "name": "IsIndividual"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "ThirdPartyView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "طرف حساب اسناد انبار در فروش عمده",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "SupplierView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "تأمین‌کننده سند عمده",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "EmployeeView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "کارمند مرتبط با سند عمده",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "Uv_TissInvoice",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "محاسبات میانی مسیر قدیمی تیس",
+      "scope": "فروش؛ وابستگی مستقیم یا انتقالی",
+      "source": "Script/UV_TissInfo_HaveBulk.sql",
+      "provisioning_fa": "تعریف در بسته فروش لازم است؛ در مخزن DDL مستقل پیدا نشد.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "vw_TaxGovermentInvoiceHeaderForShow",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "کارتابل ارسال و فیلتر تاریخ دقیق InvoiceDate",
+      "scope": "همه",
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs",
+      "provisioning_fa": "تعریف فعلی در OmidSetupCatalog؛ فایل شماره ۹ فاقد InvoiceDate و fTaxID است.",
+      "columns": [
+        {
+          "name": "StoreName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumberSt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalTax",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "NetPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreateDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDescription",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StoreID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fSendState",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fListOfErrorCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fListOfErrorCaption",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fTaxHistoryReferenceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLastSendDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fTaxID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceId",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [
+        "TaxHistory",
+        "tTaxHistoryStateParallel",
+        "SaleInvoiceCustomField",
+        "SaleInvoice"
+      ]
+    },
+    {
+      "name": "vwTaxHistory",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "تاریخچه و شماره پیگیری برای استعلام",
+      "scope": "مسیرهای مشترک",
+      "source": "TaxWebAppCore8/Models/DBScript/vwTaxHistory-8.sql",
+      "provisioning_fa": "فایل شماره ۸ فاقد fTaxID مورد انتظار مدل است؛ نوع fInvoiceID خروجی نیز بررسی شود.",
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "clr_type": "Guid",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StoreName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumberSt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalTax",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "NetPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StoreID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fSendState",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fListOfErrorCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fListOfErrorCaption",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ReferenceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLastSendDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fInvoiceID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fTaxID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [
+        "TaxHistory",
+        "tTaxHistoryStateParallel"
+      ]
+    },
+    {
+      "name": "vwTaxSendHistory",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "تاریخچه ارسال همراه با خطا و اطلاعات کارتابل",
+      "scope": "تاریخچه خطا",
+      "source": "TaxWebAppCore8/Models/DBScript/vwTaxSendHistory-7.sql",
+      "provisioning_fa": "فایل شماره ۷ فاقد fTaxID مدل است؛ نوع fInvoiceID خروجی با مدل string تطبیق داده شود.",
+      "columns": [
+        {
+          "name": "fID",
+          "clr_type": "long",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLogUID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fErrorType",
+          "clr_type": "long",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fCaption",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fErrorCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fReferencedID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fInvoiceID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fLastSendDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fDeleted",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fOrder",
+          "clr_type": "short?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fStatus",
+          "clr_type": "short?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StoreName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumberSt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalTax",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "NetPrice",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StoreID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceId",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fSendLogUID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fTaxID",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [
+        "tSendInvoiceTaxTissLog",
+        "TaxHistory",
+        "tErrorsOfLog",
+        "tTisTaxErrorType"
+      ]
+    },
+    {
+      "name": "UV_TaxInfo_BulkSale",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "خروجی مالیاتی اسناد عمده؛ حتی شاخه عمده SP به آن وابسته است",
+      "scope": "جزئیات فاکتور",
+      "source": "Script/UV_TaxInfo_BulkSale.sql",
+      "provisioning_fa": "تعریف موجود است؛ ساختار واقعی فروش و خروجی کامل با شاخه UNION ALL تطبیق داده شود.",
+      "columns": [
+        {
+          "name": "BookerStoreID"
+        },
+        {
+          "name": "BookerWorkstationID"
+        },
+        {
+          "name": "DocumentID"
+        },
+        {
+          "name": "TypeID"
+        },
+        {
+          "name": "ItemID"
+        },
+        {
+          "name": "bid"
+        },
+        {
+          "name": "bpc"
+        },
+        {
+          "name": "bbc"
+        },
+        {
+          "name": "bpn"
+        },
+        {
+          "name": "ft"
+        },
+        {
+          "name": "scln"
+        },
+        {
+          "name": "scc"
+        },
+        {
+          "name": "crn"
+        },
+        {
+          "name": "cdcn"
+        },
+        {
+          "name": "cdcd"
+        },
+        {
+          "name": "billid"
+        },
+        {
+          "name": "todam"
+        },
+        {
+          "name": "tonw"
+        },
+        {
+          "name": "torv"
+        },
+        {
+          "name": "tocv"
+        },
+        {
+          "name": "setm"
+        },
+        {
+          "name": "insp"
+        },
+        {
+          "name": "tvop"
+        },
+        {
+          "name": "taxid"
+        },
+        {
+          "name": "indatim"
+        },
+        {
+          "name": "inty"
+        },
+        {
+          "name": "inno"
+        },
+        {
+          "name": "irtaxid"
+        },
+        {
+          "name": "inp"
+        },
+        {
+          "name": "ins"
+        },
+        {
+          "name": "tins"
+        },
+        {
+          "name": "tinb"
+        },
+        {
+          "name": "tob"
+        },
+        {
+          "name": "Tax17"
+        },
+        {
+          "name": "Indati2m"
+        },
+        {
+          "name": "sstid"
+        },
+        {
+          "name": "sstt"
+        },
+        {
+          "name": "mu"
+        },
+        {
+          "name": "am"
+        },
+        {
+          "name": "nw"
+        },
+        {
+          "name": "fee"
+        },
+        {
+          "name": "cfee"
+        },
+        {
+          "name": "cut"
+        },
+        {
+          "name": "exr"
+        },
+        {
+          "name": "ssrv"
+        },
+        {
+          "name": "sscv"
+        },
+        {
+          "name": "prdis"
+        },
+        {
+          "name": "dis"
+        },
+        {
+          "name": "adis"
+        },
+        {
+          "name": "vra"
+        },
+        {
+          "name": "vam"
+        },
+        {
+          "name": "odt"
+        },
+        {
+          "name": "odr"
+        },
+        {
+          "name": "odam"
+        },
+        {
+          "name": "olt"
+        },
+        {
+          "name": "olr"
+        },
+        {
+          "name": "sbc"
+        },
+        {
+          "name": "olam"
+        },
+        {
+          "name": "consfee"
+        },
+        {
+          "name": "spro"
+        },
+        {
+          "name": "bros"
+        },
+        {
+          "name": "tcpbs"
+        },
+        {
+          "name": "cop"
+        },
+        {
+          "name": "vop"
+        },
+        {
+          "name": "bsrn"
+        },
+        {
+          "name": "tsstam"
+        },
+        {
+          "name": "iinn"
+        },
+        {
+          "name": "acn"
+        },
+        {
+          "name": "trmn"
+        },
+        {
+          "name": "pmt"
+        },
+        {
+          "name": "trn"
+        },
+        {
+          "name": "pcn"
+        },
+        {
+          "name": "pid"
+        },
+        {
+          "name": "pdt"
+        },
+        {
+          "name": "pv"
+        },
+        {
+          "name": "DocumentTypeID"
+        },
+        {
+          "name": "DocumentDate"
+        },
+        {
+          "name": "CustomerName"
+        },
+        {
+          "name": "BusinessDate"
+        },
+        {
+          "name": "DocumentCode"
+        },
+        {
+          "name": "tprdis"
+        },
+        {
+          "name": "tdis"
+        },
+        {
+          "name": "tadis"
+        },
+        {
+          "name": "tvam"
+        },
+        {
+          "name": "tbill"
+        },
+        {
+          "name": "cap"
+        }
+      ],
+      "dependencies": [
+        "StockDocument",
+        "StockDocumentLineItem",
+        "ThirdPartyView",
+        "CustomerView",
+        "SupplierView",
+        "EmployeeView",
+        "ItemDepartmentAssignmentView",
+        "Item",
+        "ItemCustomField",
+        "SaleInvoiceTaxReference"
+      ]
+    },
+    {
+      "name": "UV_TissInfo",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "خروجی مالیاتی مسیر تیس و شاخه عمده",
+      "scope": "Tis / مسیر قدیمی",
+      "source": "Script/UV_TissInfo_HaveBulk.sql",
+      "provisioning_fa": "تعریف در Script موجود؛ وابستگی‌های فروش باید قبل از آن آماده باشند.",
+      "columns": [
+        {
+          "name": "BookerStoreID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BaranTypeId",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ItemID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bpc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bbc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bpn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ft",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "scln",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "scc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "crn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cdcn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cdcd",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "billid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "todam",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tonw",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "torv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tocv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "setm",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "insp",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tvop",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "taxid",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 1,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "indatim",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 4000,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inty",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inno",
+          "clr_type": "long?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "irtaxid",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 1,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inp",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ins",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tins",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 11,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tinb",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tob",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tax17",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Indati2m",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sstid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sstt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 255,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "mu",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "am",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "nw",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fee",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cfee",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cut",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "exr",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ssrv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sscv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "prdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "dis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "adis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vra",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odr",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odam",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 1,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olr",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sbc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olam",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "consfee",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "spro",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bros",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tcpbs",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cop",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vop",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bsrn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tsstam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "iinn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "acn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "trmn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pmt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "trn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pcn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pdt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTypeID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tprdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tadis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tvam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tbill",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cap",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Ver",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 7,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": [
+        "SaleInvoice",
+        "SaleInvoiceLineItem",
+        "SaleInvoiceCustomField",
+        "Uv_TissInvoice",
+        "Item",
+        "ItemCustomField",
+        "CustomerView",
+        "InvoiceType",
+        "UV_TaxInfo_BulkSale"
+      ]
+    },
+    {
+      "name": "Usp_TaxCartable_DetailInfo",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "خواندن سربرگ و اقلام برای نگاشت و ارسال",
+      "scope": "همه مسیرهای فعلی",
+      "source": "TaxWebAppCore8/Models/DBScript/Usp_TaxCartable_DetailInfo-10.sql",
+      "provisioning_fa": "تعریف موجود و EmbeddedResource است؛ نسخه Fixed نیز وجود دارد و خودکار جایگزین مرجع نشده است.",
+      "columns": [],
+      "dependencies": [
+        "SaleInvoice",
+        "StockDocument",
+        "SaleInvoiceLineItem",
+        "Item",
+        "ItemCustomField",
+        "SaleInvoiceCustomField",
+        "Department",
+        "ItemDepartmentAssignmentView",
+        "CustomerView",
+        "UV_TaxInfo_BulkSale"
+      ],
+      "expected_parameter_count_from_call_site": 3
+    },
+    {
+      "name": "TaxGovermentSaveInvoiceInsert",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "ثبت پاسخ پذیرش ارسال: invoiceId, refId, status, uniqueId, uId",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "تعریف موجود؛ شرط OR 1=1 باعث درج در هر بار اجرا می‌شود.",
+      "columns": [],
+      "dependencies": [
+        "TaxGovermentInvoiceInfo"
+      ],
+      "expected_parameter_count_from_call_site": 5,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "@InvoiceId UNIQUEIDENTIFIER,@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@InvoiceUniqueId NVARCHAR(100),@UId NVARCHAR(100)",
+      "legacy_sql_parameter_count": 5
+    },
+    {
+      "name": "TaxGovermentInvoiceFinalInsertUpdate",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "ثبت آخرین نتیجه و ابطال: invoiceId, lastStatus, Done, TaxId, lastRefId, IsCancel",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "تعریف موجود؛ پارامتر آخر @Cancel است و رکورد ابطال با پسوند #R ذخیره می‌شود.",
+      "columns": [],
+      "dependencies": [
+        "TaxGovermentInvoiceFinal"
+      ],
+      "expected_parameter_count_from_call_site": 6,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "@InvoiceId NVARCHAR(50),\r\n    @LastStatus NVARCHAR(100),\r\n    @Done BIT,\r\n    @TaxId NVARCHAR(100),\r\n    @LastRefrenceId NVARCHAR(50),\r\n\t@Cancel bit = 0",
+      "legacy_sql_parameter_count": 6
+    },
+    {
+      "name": "TaxGovermentSaveInvoiceLogInsert",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "ثبت نتیجه استعلام: ReferenceNumber, Status, UId, Data, PacketType",
+      "scope": "Tax / NewTax و مسیرهای مشترک",
+      "source": "TaxWebAppCore8/Models/DBContextMedels/DatabaseStartupInitializer.cs",
+      "provisioning_fa": "فقط در صورت نبودن در شروع برنامه ساخته می‌شود؛ وجود نسخه قدیمی به معنی اصلاح آن نیست.",
+      "columns": [],
+      "dependencies": [
+        "TaxGovermentInvoiceInfo",
+        "TaxGovermentSendLog"
+      ],
+      "expected_parameter_count_from_call_site": 5,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@UId NVARCHAR(100),@Data NVARCHAR(MAX),@PacketType NVARCHAR(50)",
+      "legacy_sql_parameter_count": 5
+    },
+    {
+      "name": "TaxGovermentGetListInvoiceHeaderForShow",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "سربرگ نمایش جزئیات؛ قرارداد Consts دارای ۹ آرگومان است",
+      "scope": "نمایش جزئیات قدیمی",
+      "source": "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs",
+      "provisioning_fa": "DDL پیدا نشد؛ GetInvoice فعلی فقط یک ورودی به string.Format می‌دهد و نیاز به بررسی کد دارد.",
+      "columns": [],
+      "dependencies": [],
+      "expected_parameter_count_from_call_site": 9
+    },
+    {
+      "name": "TaxGovermentGetInvoiceDetailForShow",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "اقلام نمایشی یک فاکتور",
+      "scope": "نمایش جزئیات قدیمی",
+      "source": "TaxWebAppCore8/BI/Query/Consts.cs",
+      "provisioning_fa": "DDL پیدا نشد؛ یک ورودی InvoiceID در فراخوانی.",
+      "columns": [],
+      "dependencies": [],
+      "expected_parameter_count_from_call_site": 1
+    },
+    {
+      "name": "TaxGovermentGetInvoiceGroupHeaderForSend",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "سربرگ فاکتورهای گروهی بر اساس نوع و شناسه",
+      "scope": "ارسال گروهی قدیمی",
+      "source": "TaxWebAppCore8/BI/Query/Consts.cs",
+      "provisioning_fa": "DDL پیدا نشد؛ فراخوانی فعال در GetGroupOfInvoiceForSend.",
+      "columns": [],
+      "dependencies": [],
+      "expected_parameter_count_from_call_site": 3
+    },
+    {
+      "name": "TaxGovermentGetInvoiceDetailForSend",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "اقلام ارسال در مسیر گروهی قدیمی",
+      "scope": "ارسال گروهی قدیمی",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "تعریف موجود دو پارامتر دارد، اما فراخوانی گروهی فعلی سه آرگومان می‌دهد.",
+      "columns": [],
+      "dependencies": [
+        "SaleInvoice",
+        "SaleInvoiceLineItem",
+        "ItemForMobileView",
+        "ItemCustomField",
+        "Calendar",
+        "CustomerView",
+        "TaxGovermentInoiceDetailLog"
+      ],
+      "expected_parameter_count_from_call_site": 3,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "(\r\n    @InvoiceID NVARCHAR(50) = '',\r\n    @IsReturn BIT = 0\r\n)",
+      "legacy_sql_parameter_count": 2
+    },
+    {
+      "name": "TaxGovermentLastRefrenceId",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "آخرین پیگیری ناتمام؛ خروجی مورد انتظار LastRefrenceId",
+      "scope": "ادامه عملیات قدیمی",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "تعریف موجود؛ زمان انتظار از TaxGovermentSettingInfo خوانده می‌شود و نبود ردیف آن باید بررسی شود.",
+      "columns": [],
+      "dependencies": [
+        "TaxGovermentSettingInfo",
+        "TaxGovermentInvoiceFinal"
+      ],
+      "expected_parameter_count_from_call_site": 0,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "",
+      "legacy_sql_parameter_count": 0
+    },
+    {
+      "name": "TaxGovermentGetInvoiceHeaderForSend",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "سربرگ ارسال در قرارداد قبلی",
+      "scope": "فقط ثابت و کد کامنت‌شده",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "تعریف دوپارامتری است؛ ثابت قبلی سه آرگومان دارد. نیاز مسیر فعال جدا بررسی شود.",
+      "columns": [],
+      "dependencies": [
+        "SaleInvoice",
+        "SaleInvoiceLineItem",
+        "ItemForMobileView",
+        "ItemCustomField",
+        "Calendar",
+        "CustomerView",
+        "TaxGovermentInvoiceInfo",
+        "TaxGovermentInvoiceFinal"
+      ],
+      "expected_parameter_count_from_call_site": 3,
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_sql_parameter_declaration": "@InvoiceType SMALLINT = 1,\r\n    @InvoiceId NVARCHAR(50) = ''",
+      "legacy_sql_parameter_count": 2
+    },
+    {
+      "name": "TaxGovermentGetInvoiceGroupingDetailForSend",
+      "schema": "dbo",
+      "kind": "P",
+      "description_fa": "قرارداد قدیمی اقلام گروهی",
+      "scope": "فقط ثابت؛ فراخوانی فعال پیدا نشد",
+      "source": "TaxWebAppCore8/BI/Query/Consts.cs",
+      "provisioning_fa": "مرجع قدیمی؛ پیش‌نیاز قطعی همه نصب‌ها نیست.",
+      "columns": [],
+      "dependencies": [],
+      "expected_parameter_count_from_call_site": 3
+    },
+    {
+      "name": "SaleInvoiceInfo",
+      "schema": "dbo",
+      "kind": "?",
+      "description_fa": "مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/BaranDB/SaleInvoiceInfo.cs",
+      "provisioning_fa": "صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.",
+      "columns": [
+        {
+          "name": "BookerStoreID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "DailyInvoiceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 20,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TableID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ReasonID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Description",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 255,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "OrderCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 20,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "OrderState",
+          "clr_type": "short?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "DoctorCode",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 20,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "DoctorName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "DoctorExpertise",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "IsDoctorExpertise",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "VisitDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "SaleInvoiceView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/BaranDB/SaleInvoiceView.cs",
+      "provisioning_fa": "صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.",
+      "columns": [
+        {
+          "name": "BookerStoreID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTypeID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ExpectedAmount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreationUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreationDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ModifyUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ModifyDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "AuthorizeUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "IsOnlineSale",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ScanCount",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTime",
+          "clr_type": "TimeSpan?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "SaleChannelID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StockID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "SitNumber",
+          "clr_type": "byte?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "DailyInvoiceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 20,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "LanguageID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerStoreName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceType",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "UV_TaxInfo",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/UV_TaxInfo.cs",
+      "provisioning_fa": "صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.",
+      "columns": [
+        {
+          "name": "BookerStoreID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TypeID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ItemID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cap",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bpc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bbc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bpn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ft",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "scln",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "scc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "crn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cdcn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cdcd",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "billid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tprdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tadis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tvam",
+          "clr_type": "decimal",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "todam",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tbill",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tonw",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "torv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tocv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "setm",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "insp",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tvop",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "taxid",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 1,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "indatim",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 4000,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inty",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inno",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "irtaxid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 12,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "inp",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ins",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tins",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 10,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tinb",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tob",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Tax17",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Indati2m",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sstid",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 100,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sstt",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 255,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "mu",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "am",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "nw",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fee",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cfee",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cut",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "exr",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ssrv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sscv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "prdis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "dis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "adis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vra",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odr",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "odam",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olt",
+          "clr_type": "string",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": 1,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olr",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "sbc",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "olam",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "consfee",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "spro",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bros",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tcpbs",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "cop",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vop",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "bsrn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "tsstam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "iinn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "acn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "trmn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pmt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "trn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pcn",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pid",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pdt",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "pv",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTypeID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerName",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 152,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Uv_TaxInvoice",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/Uv_TaxInvoice.cs",
+      "provisioning_fa": "صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.",
+      "columns": [
+        {
+          "name": "ExpectedAmount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "LineItemID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ItemID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vra",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ManualDiscount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "PriceAmount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "Quantity",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscountPerLine",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "TotalDiscountPercent",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vop",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "fee",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "dis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "adis",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "vam",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "NewPayAmount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "UV_TaxSaleInvocie",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مدل یا DbSet قدیمی؛ نوع واقعی و نیاز عملیاتی از دیتابیس احراز شود.",
+      "scope": "مدل قدیمی؛ استفاده فعال احراز نشده",
+      "source": "TaxWebAppCore8/Models/SharedDTO/BaranDB/unuse/UV_TaxSaleInvocie.cs",
+      "provisioning_fa": "صرف وجود مدل مبنای ایجاد جدول یا ویو نیست.",
+      "columns": [
+        {
+          "name": "UniqueID",
+          "clr_type": "long?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ID",
+          "clr_type": "long?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerStoreID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BookerWorkstationID",
+          "clr_type": "int",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceID",
+          "clr_type": "Guid",
+          "key_attribute": true,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "BusinessDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceNumber",
+          "clr_type": "string",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": 50,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTypeID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CustomerID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ExpectedAmount",
+          "clr_type": "decimal?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreationUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "CreationDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ModifyUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ModifyDate",
+          "clr_type": "DateTime?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "AuthorizeUser",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "IsOnlineSale",
+          "clr_type": "bool?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "ScanCount",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "InvoiceTime",
+          "clr_type": "TimeSpan?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "SaleChannelID",
+          "clr_type": "int?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        },
+        {
+          "name": "StockID",
+          "clr_type": "Guid?",
+          "key_attribute": false,
+          "required_attribute": false,
+          "max_length": null,
+          "note_fa": "مشخصات مدل؛ جایگزین DDL، ایندکس یا مقدار پیش‌فرض دیتابیس نیست."
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "TaxGovermentInoiceDetailLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "لاگ اقلام با املای Inoice؛ SP قدیمی جزئیات در آن INSERT می‌کند.",
+      "scope": "مسیر قدیمی GenerateModel",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.",
+      "columns": [
+        {
+          "name": "Sstid",
+          "sql_type": "nvarchar(255)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Sstt",
+          "sql_type": "nvarchar(255)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Mu",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Am",
+          "sql_type": "decimal(19, 3)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Fee",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Prdis",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Dis",
+          "sql_type": "decimal(20, 3)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Adis",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vra",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odt",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odr",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olt",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olr",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Consfee",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Spro",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Bros",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tcpbs",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Cop",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vop",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Bsrn",
+          "sql_type": "varchar(1)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tsstam",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Nw",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Ssrv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Sscv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "Sstid",
+          "sql_type": "nvarchar(255)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Sstt",
+          "sql_type": "nvarchar(255)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Mu",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Am",
+          "sql_type": "decimal(19, 3)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Fee",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Prdis",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Dis",
+          "sql_type": "decimal(20, 3)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Adis",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vra",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odt",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odr",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Odam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olt",
+          "sql_type": "varchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olr",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Olam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Consfee",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Spro",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Bros",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tcpbs",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Cop",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Vop",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Bsrn",
+          "sql_type": "varchar(1)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tsstam",
+          "sql_type": "decimal(38, 6)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Nw",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Ssrv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Sscv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "TaxGovermentInoiceHeaderLog",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "لاگ سربرگ با املای Inoice؛ با مدل InvoiceHeaderLog یک نام نیست.",
+      "scope": "مسیر قدیمی GenerateModel",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.",
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "CreateDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "SaveDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inty",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Taxid",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inno",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inp",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Ins",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tins",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tob",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bid",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tinb",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Sbc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bpc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bbc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Ft",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Scln",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Scc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Crn",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Billid",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tprdis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tdis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tadis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tvam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Todam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tbill",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Setm",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Cap",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Insp",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tvop",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tax17",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Cdcn",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Cdcd",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tonw",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Torv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tocv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        }
+      ],
+      "dependencies": [],
+      "legacy_ddl_source": "GenerateModel.sql",
+      "legacy_ddl_columns": [
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "CreateDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "SaveDate",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inty",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Taxid",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inno",
+          "sql_type": "nvarchar(50)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Inp",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Ins",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tins",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tob",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bid",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tinb",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Sbc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bpc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Bbc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Ft",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Scln",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Scc",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Crn",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Billid",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tprdis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tdis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tadis",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tvam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Todam",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tbill",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Setm",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Cap",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Insp",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tvop",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tax17",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Cdcn",
+          "sql_type": "varchar(50)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Cdcd",
+          "sql_type": "int",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "Tonw",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Torv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Tocv",
+          "sql_type": "decimal(18, 0)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "sql_type": "datetime",
+          "nullable": true,
+          "identity": false
+        }
+      ]
+    },
+    {
+      "name": "ItemForMobileView",
+      "schema": "dbo",
+      "kind": "V",
+      "description_fa": "مشخصات کالا در SPهای قدیمی GenerateModel.",
+      "scope": "مسیر قدیمی GenerateModel",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.",
+      "columns": [],
+      "dependencies": []
+    },
+    {
+      "name": "Calendar",
+      "schema": "dbo",
+      "kind": "U",
+      "description_fa": "تقویم و تاریخ تجاری در SPهای قدیمی GenerateModel.",
+      "scope": "مسیر قدیمی GenerateModel",
+      "source": "GenerateModel.sql",
+      "provisioning_fa": "DDL جدول لاگ در همین فایل موجود است؛ منابع فروش از بسته فروش تأمین شوند.",
+      "columns": [],
+      "dependencies": []
+    }
+  ]
+}

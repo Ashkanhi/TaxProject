@@ -1,0 +1,12 @@
+{
+  "Trace": "C:/ProgramData/ArghamFinanceCompany/Logs/OmidApiTrace_20261205.txt",
+  "Time": "2026-12-05 17:16:10.457",
+  "ActualEndpoint": "/api/Invoice/SendInvoice",
+  "DocumentedGroupEndpoint": "/api/Invoice/SendGroupInvoice",
+  "InvoiceNumbers": [
+    2612050015,
+    2612050016,
+    2612050017
+  ],
+  "HttpStatus": 200
+}

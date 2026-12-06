@@ -34,6 +34,7 @@ using System.Data.Entity;
 using System.Reflection;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.DateTime;
 using TaxWebAppCore8.Models.Rima;
+using TaxWebAppCore8.BI;
 using TaxCollectData.Library.Algorithms;
 using TaxCollectData.Library.Providers;
 using Org.BouncyCastle.Crypto;
@@ -1841,6 +1842,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             public int Processed;
             public int Succeeded;
             public int Failed;
+            public List<string> FailureMessages { get; } = new();
             public object SyncRoot { get; } = new object();
         }
 
@@ -2004,6 +2006,8 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 result.Message = result.Success
                     ? "همه فاکتورها با موفقیت ارسال شدند."
                     : $"عملیات پایان یافت؛ {progress.Succeeded} فاکتور موفق و {progress.Failed} فاکتور ناموفق بود.";
+                if (!result.Success)
+                    result.Message += Environment.NewLine + string.Join(Environment.NewLine, progress.FailureMessages.Distinct());
             }
             catch (Exception ex)
             {
@@ -2048,7 +2052,12 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 appliedCount = Math.Min(Math.Max(0, count), Math.Max(0, progress.Total - progress.Processed));
                 progress.Processed += appliedCount;
                 if (succeeded) progress.Succeeded += appliedCount;
-                else progress.Failed += appliedCount;
+                else
+                {
+                    progress.Failed += appliedCount;
+                    if (appliedCount > 0 && !string.IsNullOrWhiteSpace(message))
+                        progress.FailureMessages.Add(message);
+                }
 
                 processed = progress.Processed;
                 succeededCount = progress.Succeeded;
@@ -2067,49 +2076,6 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 succeededCount,
                 failedCount,
                 processed >= progress.Total);
-        }
-
-        private static Dictionary<string, Queue<Guid>> BuildInvoiceIdLookup(
-            Dictionary<Guid, string> invoiceBatchData)
-        {
-            var lookup = new Dictionary<string, Queue<Guid>>(StringComparer.OrdinalIgnoreCase);
-            foreach (var invoiceData in invoiceBatchData)
-            {
-                try
-                {
-                    var invoice = JsonSerializer.Deserialize<InvoiceInputModel>(invoiceData.Value);
-                    var invoiceNumber = invoice?.header?.inno?.Trim();
-                    if (string.IsNullOrWhiteSpace(invoiceNumber))
-                        continue;
-
-                    if (!lookup.TryGetValue(invoiceNumber, out var invoiceIds))
-                    {
-                        invoiceIds = new Queue<Guid>();
-                        lookup[invoiceNumber] = invoiceIds;
-                    }
-                    invoiceIds.Enqueue(invoiceData.Key);
-                }
-                catch
-                {
-                    // اگر داده سریال‌شده قابل خواندن نباشد، در پایان batch ناموفق شمرده می‌شود.
-                }
-            }
-            return lookup;
-        }
-
-        private static bool TryTakeInvoiceId(
-            Dictionary<string, Queue<Guid>> lookup,
-            string? invoiceNumber,
-            out Guid invoiceId)
-        {
-            invoiceId = Guid.Empty;
-            if (string.IsNullOrWhiteSpace(invoiceNumber) ||
-                !lookup.TryGetValue(invoiceNumber.Trim(), out var invoiceIds) ||
-                invoiceIds.Count == 0)
-                return false;
-
-            invoiceId = invoiceIds.Dequeue();
-            return true;
         }
 
         private static async Task SaveSendFailureAsync(
@@ -2351,7 +2317,6 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             string? operationId)
         {
             ResultModel result = new ResultModel();
-            var invoiceIdLookup = BuildInvoiceIdLookup(invoiceBatchData);
             var accountedInvoiceIds = new HashSet<Guid>();
             var failedInvoiceIds = new HashSet<Guid>();
             try
@@ -2376,32 +2341,31 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                         ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                      LogInfoMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                  + " StatusCode ::" + res.StatusCode);
-                        if (res.StatusCode == HttpStatusCode.OK || res.StatusCode == HttpStatusCode.Accepted || res.IsSuccessStatusCode)
                         {
                             var resultofSend = await res.Content.ReadAsStringAsync();
-                            InvoiceRegisterViewModelResultListResult retData = JsonConvert.DeserializeObject<InvoiceRegisterViewModelResultListResult>(resultofSend);
-                            var countofSendTiss = 0;
-                            // Iterate over the results and associate them with the correct invoiceId
-                            var countofAllsend = retData.data.Count();
+                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
+                                .LogInfoMessage("RimaBatchResponse::" + JsonSerializer.Serialize(new
+                                {
+                                    httpStatus = (int)res.StatusCode,
+                                    invoiceIds = invoiceBatchData.Keys,
+                                    response = resultofSend
+                                }));
+                            var responses = RimaBatchResponseParser.Parse(invoiceBatchData, resultofSend, (int)res.StatusCode);
                             using (var context = new NPSGeneralContext())
-                                foreach (var r in retData.data)
+                                foreach (var r in responses)
                                 {
                                     try
                                     {
-                                        countofSendTiss++;
-                                        var responseInvoiceNumber = r.data?.inno;
+                                        var responseInvoiceNumber = r.InvoiceNumber;
+                                        var invoiceId = r.InvoiceId;
                                         ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                             LogInfoMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
-                        + " Send ::" + r.data?.id);
-                                        if (!TryTakeInvoiceId(invoiceIdLookup, responseInvoiceNumber, out var invoiceId))
-                                            throw new InvalidOperationException("شماره فاکتور پاسخ ریما با فاکتورهای batch تطبیق نداشت.");
+                        + " Send ::" + r.ReferenceNumber);
 
                                         var invoicejson = invoiceBatchData[invoiceId];
-                                        var responseMessage = r.messages == null
-                                            ? ""
-                                            : string.Join(" | ", r.messages.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        var responseMessage = r.Message;
 
-                                        if (!r.isSuccess || r.data?.id == null)
+                                        if (!r.Accepted)
                                         {
                                             if (accountedInvoiceIds.Add(invoiceId))
                                             {
@@ -2413,7 +2377,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                                         ? "ارسال یک فاکتور توسط سرویس ریما رد شد."
                                                         : responseMessage);
 
-                                                if (invoiceMetadata.TryGetValue(invoiceId, out var failedInvoiceMetadata))
+                                                if (r.Rejected && invoiceMetadata.TryGetValue(invoiceId, out var failedInvoiceMetadata))
                                                 {
                                                     try
                                                     {
@@ -2435,13 +2399,13 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                             continue;
                                         }
 
-                                        var referenceNumber = r.data.id;
+                                        var referenceNumber = r.ReferenceNumber;
                                         try
                                         {
                                             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxJsonResultOfTiss).
                                                       LogInfoMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                                                   + "TaxJson:InvoiceID:" + invoiceId + ":taxId:"
-                                                  + r.data.id + ":referenceNumber:" + r.data.id + "::\r\n" + invoicejson);
+                                                  + referenceNumber + ":referenceNumber:" + referenceNumber + "::\r\n" + invoicejson);
 
                                         }
                                         catch
@@ -2528,6 +2492,14 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                     }
                                     catch (Exception ef)
                                     {
+                                        if (accountedInvoiceIds.Add(r.InvoiceId))
+                                        {
+                                            failedInvoiceIds.Add(r.InvoiceId);
+                                            var message = r.Accepted
+                                                ? $"ریما فاکتور {r.InvoiceNumber} را پذیرفت، ولی ذخیره نتیجه کامل نشد. شماره پیگیری: {r.ReferenceNumber}؛ پیش از ارسال مجدد وضعیت بررسی شود."
+                                                : r.Message;
+                                            await MarkFailedAsync(progress, operationId, message);
+                                        }
                                         ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                  LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
              + "  ::" + ef.Message + "::" + ef.InnerException?.Message, ef);
@@ -2545,32 +2517,6 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                             result.Success = failedInvoiceIds.Count == 0 && missingResults == 0;
                             if (!result.Success && string.IsNullOrWhiteSpace(result.Message))
                                 result.Message = "ارسال یک یا چند فاکتور کامل نشد.";
-                        }
-                        else
-                        {
-                            var options = new JsonSerializerOptions
-                            {
-                                WriteIndented = true,
-                                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                            };
-
-                            var data = JsonSerializer.Serialize(content, options);
-                            var resultofRima = GetRimaApiKey() == null
-                                ? JsonSerializer.Serialize(res, options)
-                                : $"HTTP {(int)res.StatusCode}";
-                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.SaveResult).
-                    LogWarningMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
-                + " StatusCode BadReq---->::" + data); 
-                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.SaveResult).
-                    LogWarningMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
-                + " StatusCode resultofRima---->::" + resultofRima); 
-                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.SaveResult).
-                    LogWarningMessage($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
-                + " StatusCode BadReq----combinedData>::" + combinedData);
-                            var resultOfSend = await res.Content.ReadAsStringAsync();
-                            result.Success = false;
-                            result.Message = "ارتباط با سامانه مودیان برقرار نشد";
-                            await MarkFailedAsync(progress, operationId, result.Message, invoiceBatchData.Count);
                         }
                     }
                 else
@@ -2595,7 +2541,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 result.Message = GetPersianRimaError(ex, "ارسال فاکتورها");
                 var remainingInBatch = Math.Max(0, invoiceBatchData.Count - accountedInvoiceIds.Count);
                 if (remainingInBatch > 0)
-                    await MarkFailedAsync(progress, operationId, "ارسال بخشی از فاکتورها با خطا متوقف شد.", remainingInBatch);
+                    await MarkFailedAsync(progress, operationId, result.Message, remainingInBatch);
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
               LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
           + "  ::" + ex.Message + "::" + ex.InnerException?.Message, ex);

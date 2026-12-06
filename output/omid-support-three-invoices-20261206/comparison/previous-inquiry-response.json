@@ -1,0 +1,119 @@
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "swTrackId": "3ec8309f-a0ac-444b-8e75-9720f21bf432",
+      "errors": null,
+      "inno": "009BB0B853",
+      "innoOrigin": "009BB0B853",
+      "inquiryResultModel": {
+        "data": {
+          "error": [
+            {
+              "code": "0300901",
+              "message": "مقدار فیلد «شماره اقتصادی فروشنده» با اطلاعات سامانه منطبق نیست."
+            }
+          ],
+          "success": false,
+          "warning": [
+            {
+              "code": "14029",
+              "message": "فیلد «مبلغ پرداختی نقدی(C)» در الگوی صورتحساب ارسالی خارج از الگو است."
+            },
+            {
+              "code": "14028",
+              "message": "فیلد «روش تسویه» در الگوی صورتحساب ارسالی خارج از الگو است."
+            }
+          ]
+        },
+        "fiscalId": "A3DY2A",
+        "packetType": "receive_invoice_confirm",
+        "referenceNumber": "oUQ9Yaa8zjxJSEaOdLkL5kGKW_8BrusFZSpanA",
+        "sign": "",
+        "status": "FAILED",
+        "uid": "3ec8309f-a0ac-444b-8e75-9720f21bf432"
+      },
+      "invoiceStatus": "FAILED",
+      "invoiceStatusId": 4,
+      "requestId": "bf74ef5d-e60c-47c7-8418-bce63bce5d7a",
+      "taxId": "A3DY2A05138009BB0B8537"
+    },
+    {
+      "swTrackId": "628ba7a9-653a-4e83-a708-b7bf6be6c327",
+      "errors": null,
+      "inno": "009BB0B857",
+      "innoOrigin": "009BB0B857",
+      "inquiryResultModel": {
+        "data": {
+          "error": [
+            {
+              "code": "0300901",
+              "message": "مقدار فیلد «شماره اقتصادی فروشنده» با اطلاعات سامانه منطبق نیست."
+            }
+          ],
+          "success": false,
+          "warning": [
+            {
+              "code": "14029",
+              "message": "فیلد «مبلغ پرداختی نقدی(C)» در الگوی صورتحساب ارسالی خارج از الگو است."
+            },
+            {
+              "code": "14028",
+              "message": "فیلد «روش تسویه» در الگوی صورتحساب ارسالی خارج از الگو است."
+            }
+          ]
+        },
+        "fiscalId": "A3DY2A",
+        "packetType": "receive_invoice_confirm",
+        "referenceNumber": "BFX_O_ENtcb2VCf3o65-2QbcVnszSvmMOHyF4Q",
+        "sign": "",
+        "status": "FAILED",
+        "uid": "628ba7a9-653a-4e83-a708-b7bf6be6c327"
+      },
+      "invoiceStatus": "FAILED",
+      "invoiceStatusId": 4,
+      "requestId": "e4eeb793-2670-46de-93d4-3856e302fecd",
+      "taxId": "A3DY2A05138009BB0B8571"
+    },
+    {
+      "swTrackId": "b985a777-e230-4487-b7e4-46a714450a2b",
+      "errors": null,
+      "inno": "009BB0B85E",
+      "innoOrigin": "009BB0B85E",
+      "inquiryResultModel": {
+        "data": {
+          "error": [
+            {
+              "code": "0300901",
+              "message": "مقدار فیلد «شماره اقتصادی فروشنده» با اطلاعات سامانه منطبق نیست."
+            }
+          ],
+          "success": false,
+          "warning": [
+            {
+              "code": "14029",
+              "message": "فیلد «مبلغ پرداختی نقدی(C)» در الگوی صورتحساب ارسالی خارج از الگو است."
+            },
+            {
+              "code": "14028",
+              "message": "فیلد «روش تسویه» در الگوی صورتحساب ارسالی خارج از الگو است."
+            }
+          ]
+        },
+        "fiscalId": "A3DY2A",
+        "packetType": "receive_invoice_confirm",
+        "referenceNumber": "Olmss4_Hhs7xDMgHm4R5_0RhB7TTPrOqf0JSEQ",
+        "sign": "",
+        "status": "FAILED",
+        "uid": "b985a777-e230-4487-b7e4-46a714450a2b"
+      },
+      "invoiceStatus": "FAILED",
+      "invoiceStatusId": 4,
+      "requestId": "ce7d46ca-42ae-443b-9702-08d7719c588e",
+      "taxId": "A3DY2A05138009BB0B85E1"
+    }
+  ],
+  "errors": null,
+  "statusCode": 200
+}

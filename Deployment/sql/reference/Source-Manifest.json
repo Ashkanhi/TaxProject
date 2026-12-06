@@ -1,0 +1,70 @@
+﻿[
+  {
+    "source": "GenerateModel.sql",
+    "sha256": "6f25c76a02d0c80bac7fab6ef8e85b83f1ccae43546e5148ef17c9ee38c746d7"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/EntityComments-1.sql",
+    "sha256": "c84a4ddb065ce1817c0ee8e8fe2590a61ef7133e7ec78c6473a8bc1acd2549c5"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/Omid-AddInquiryAndAttemptLogs.sql",
+    "sha256": "a901aa36d7e1f065a7693c0c00a6e419268375af5ad3026b44c5519b9f78175d"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/OmidInvoiceSubmission-AddRequestId.sql",
+    "sha256": "90b15014107a07a92e350aa4be055308cd9883ff6391da243243b761e72ab02c"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/TaxConfiguration-RimaCalculateSettingType.sql",
+    "sha256": "faf588b87c41f15fd93e5882c0417d1876488d6ebeaf09c85a7537314a8ebc7f"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/TaxHistory-6.sql",
+    "sha256": "788468b9628776502a98f519cb035b71a2fd7f954663ffd3a5ce1f50c6827b80"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/tErrorsOfLog-3.sql",
+    "sha256": "b578ae62594f7035d06ecfe1bf916d237543b87e46a3e0c39954d9b5ebcabc57"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/tSendInvoiceTaxTissLog-2.sql",
+    "sha256": "8f55b3d7736326f4e1f192e8c211f6bb95f41593fce04fdb3a81ff9fb396ecb9"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/tTaxHistoryStateParallel-5.sql",
+    "sha256": "a5be51dd994a4ef2c9c7c94deed1f682ad78073c3cdbd23ac5ab326aabbae7fc"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/tTisTaxErrorType-4.sql",
+    "sha256": "fcec0ea837f45ea134353c0077575a46ad2f68daffcdd559c85fe9815ffb2958"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/Usp_TaxCartable_DetailInfo-10.sql",
+    "sha256": "e89beba5b7474b5811e94c55e8951b1bc74594f1f917e7baadbfee962d0b0be2"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/vw_TaxGovermentInvoiceHeaderForShow-9.sql",
+    "sha256": "a4256d3804b0524a9c0aeefe472b2011423147b19a9e4ac77a107aa99f8d1938"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/vwTaxHistory-8.sql",
+    "sha256": "ef798ea3ffaf9d0c5e5b09daa06286aea91e56fadaa691780a569d30eefc8c0c"
+  },
+  {
+    "source": "TaxWebAppCore8/Models/DBScript/vwTaxSendHistory-7.sql",
+    "sha256": "256ce336d8b57352bf642c4dd8901ef2128a189bba8332c6af2efba01ef7027a"
+  },
+  {
+    "source": "Script/Usp_TaxCartable_DetailInfo_Fixed.sql",
+    "sha256": "195ec8e38c1080375c5f57a0af9bdfede68b1b504863efb9f12f23c0bcb79471"
+  },
+  {
+    "source": "Script/UV_TaxInfo_BulkSale.sql",
+    "sha256": "b9e3fc6d97e362c4615745aaf6c9dd828fc0abdb0becc8611a64c0ca21afbfe5"
+  },
+  {
+    "source": "Script/UV_TissInfo_HaveBulk.sql",
+    "sha256": "cafde1a2b55a74f0618414e856eb4ce56efcf8391eaf8e5d41eef16f02b80aad"
+  }
+]

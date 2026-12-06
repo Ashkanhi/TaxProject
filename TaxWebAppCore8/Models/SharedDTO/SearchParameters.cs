@@ -12,6 +12,7 @@ namespace TaxServiceAndApp.Models.SharedDTO
         public Guid? InvoiceID { get; set; }
 
         public DateTime? DateTo { get; set; }
+        public bool DateToIncludesTime { get; private set; }
         /// <summary>
         ///   مقدار 0 برای ارسال نشده 1 ارسال نامعلوم و 2 ارسال موفق 
         /// </summary>
@@ -64,7 +65,10 @@ namespace TaxServiceAndApp.Models.SharedDTO
             set
             {
                 if (value != null)
+                {
                     DateTo = MD.PersianDateTime.PersianDateTime.Parse(value).ToDateTime();
+                    DateToIncludesTime = value.Contains(':');
+                }
             }
         }
 

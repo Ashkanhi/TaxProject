@@ -3,6 +3,11 @@
     var isRimaCalculate = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "RimaCalculate", StringComparison.OrdinalIgnoreCase);
     var inquiryController = isRimaCalculate ? "RimaCalculate" : "OmidInquiry";
     ViewData["Title"] = isRimaCalculate ? "استعلام وضعیت ریما" : "استعلام وضعیت امید";
+    var iranNow = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Iran Standard Time").DateTime;
+    var calendar = new System.Globalization.PersianCalendar();
+    var monthPrefix = FormattableString.Invariant($"{calendar.GetYear(iranNow):0000}/{calendar.GetMonth(iranNow):00}");
+    var defaultFromDate = monthPrefix + "/01";
+    var defaultToDate = FormattableString.Invariant($"{monthPrefix}/{calendar.GetDayOfMonth(iranNow):00}");
 }
 
 <style>
@@ -56,7 +61,7 @@
                                  data-enabletimepicker="false" data-placement="left">
                                 <span class="glyphicon glyphicon-calendar"></span>
                             </div>
-                            <input id="txtFromDate" type="text" class="form-control"
+                            <input id="txtFromDate" type="text" class="form-control" value="@defaultFromDate" dir="ltr"
                                    placeholder="از تاریخ ثبت فاکتور"
                                    data-mddatetimepicker="true" data-trigger="click"
                                    data-targetselector="#txtFromDate"
@@ -73,7 +78,7 @@
                                  data-enabletimepicker="false" data-placement="left">
                                 <span class="glyphicon glyphicon-calendar"></span>
                             </div>
-                            <input id="txtToDate" type="text" class="form-control"
+                            <input id="txtToDate" type="text" class="form-control" value="@defaultToDate" dir="ltr"
                                    placeholder="تا تاریخ ثبت فاکتور"
                                    data-mddatetimepicker="true" data-trigger="click"
                                    data-targetselector="#txtToDate"
@@ -140,7 +145,7 @@
                         <th>مالیات</th>
                     </tr></thead>
                     <tbody id="omidInquiryRows">
-                        <tr><td colspan="13">برای جستجو، بازهٔ تاریخ را وارد کنید.</td></tr>
+                        <tr><td colspan="13">برای نمایش صورتحساب‌ها، روی «جستجو» بزنید.</td></tr>
                     </tbody>
                 </table>
             </div>

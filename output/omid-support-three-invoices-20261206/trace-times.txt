@@ -1,0 +1,14 @@
+2026-12-06 10:34:03,260 | تابع: SendGroupInvoiceAsync | POST /api/Invoice/SendGroupInvoice
+کد HTTP: 200
+2026-12-06 13:43:13,272 | تابع: InquiryAsync | POST /api/Invoice/Invoiceinquiry
+کد HTTP: 200
+
+Previous submission:
+2026-12-06 09:51:30,569 | تابع: SendGroupInvoiceAsync | POST /api/Invoice/SendGroupInvoice
+Previous receipt inquiry:
+2026-12-06 13:39:17,276 | تابع: InquiryAsync | POST /api/Invoice/Invoiceinquiry
+
+Current single-inquiry checks:
+2026-12-06 13:39:16,655 | تابع: InquiryAsync | POST /api/Invoice/Invoiceinquiry
+2026-12-06 13:39:16,862 | تابع: InquiryAsync | POST /api/Invoice/Invoiceinquiry
+2026-12-06 13:39:17,060 | تابع: InquiryAsync | POST /api/Invoice/Invoiceinquiry

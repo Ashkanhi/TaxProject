@@ -7,6 +7,11 @@
         System.StringComparison.OrdinalIgnoreCase);
     bool isRimaCalculate = TaxWebAppCore8.Controllers.RimaCalculateController.IsActive;
     bool usePortalDesign = isOmidService || isRimaCalculate;
+    var iranNow = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Iran Standard Time").DateTime;
+    var calendar = new System.Globalization.PersianCalendar();
+    var monthPrefix = FormattableString.Invariant($"{calendar.GetYear(iranNow):0000}/{calendar.GetMonth(iranNow):00}");
+    var defaultFromDate = monthPrefix + "/01 00:00:00";
+    var defaultToDate = FormattableString.Invariant($"{monthPrefix}/{calendar.GetDayOfMonth(iranNow):00} {iranNow:HH:mm:ss}");
 }
 <style>
 
@@ -308,11 +313,11 @@
                             <div class="col-md-9 col-sm-12 col-xs-12 col-lg-9 col-xl-9">
                                 <div class="input-group">
                                     <div class="input-group-addon" data-mddatetimepicker="true" data-trigger="click" data-targetselector="#txtFromDate" data-groupid="group1"
-                                         data-fromdate="true" data-enabletimepicker="false" data-placement="left">
+                                         data-fromdate="true" data-enabletimepicker="true" data-placement="left">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </div>
-                                    <input type="text" class="form-control" id="txtFromDate" placeholder="تاریخ اعتبار تا" data-mddatetimepicker="true" data-trigger="click"
-                                           data-targetselector="#txtFromDate" data-groupid="group1" data-fromdate="true" data-enabletimepicker="false" data-placement="bottom" />
+                                    <input type="text" class="form-control" id="txtFromDate" value="@defaultFromDate" dir="ltr" placeholder="تاریخ و ساعت شروع" data-mddatetimepicker="true" data-trigger="click"
+                                           data-targetselector="#txtFromDate" data-groupid="group1" data-fromdate="true" data-enabletimepicker="true" data-placement="bottom" />
                                 </div>
 
                             </div>
@@ -324,11 +329,11 @@
                             <div class="col-md-9 col-sm-12 col-xs-12 col-lg-9 col-xl-9">
                                 <div class="input-group">
                                     <div class="input-group-addon" data-mddatetimepicker="true" data-trigger="click" data-targetselector="#txtToDate" data-groupid="group1"
-                                         data-fromdate="true" data-enabletimepicker="false" data-placement="left">
+                                         data-todate="true" data-enabletimepicker="true" data-placement="left">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </div>
-                                    <input type="text" class="form-control" id="txtToDate" placeholder="تاریخ اعتبار تا" data-mddatetimepicker="true" data-trigger="click"
-                                           data-targetselector="#txtToDate" data-groupid="group1" data-fromdate="true" data-enabletimepicker="false" data-placement="bottom" />
+                                    <input type="text" class="form-control" id="txtToDate" value="@defaultToDate" dir="ltr" placeholder="تاریخ و ساعت پایان" data-mddatetimepicker="true" data-trigger="click"
+                                           data-targetselector="#txtToDate" data-groupid="group1" data-todate="true" data-enabletimepicker="true" data-placement="bottom" />
                                 </div>
 
                             </div>

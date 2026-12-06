@@ -190,27 +190,33 @@ namespace TaxWebAppCore8.Controllers
                     });
                 }
 
-                // انتخاب‌های کاربر با درخواست‌های تکی و پشت‌سرهم به امید ارسال می‌شوند.
+                // همهٔ انتخاب‌ها با یک درخواست و آرایهٔ invoices به امید ارسال می‌شوند.
                 var result = await service.SubmitBatchInvoicesAsync(
                     invoices, client, cancellationToken);
 
                 int pendingCount = result.Items.Count(item => item.State == "Pending");
-                int errorCount = result.Items.Count(item => item.State == "Error");
+                int errorCount = result.Items.Count(item => item.State is "Failed" or "Unknown");
+                int unknownCount = result.Items.Count(item => item.State == "Unknown");
+                int failedCount = result.Items.Count(item => item.State == "Failed");
                 int notSentCount = result.Items.Count(item => item.State == "NotSent");
-                var errorItem = result.Items.FirstOrDefault(item => item.State == "Error");
+                var errorItem = result.Items.FirstOrDefault(item => item.State is "Failed" or "Unknown");
+                bool complete = result.ResponseAccepted && pendingCount == invoices.Count && result.UnmatchedReceiptCount == 0;
 
                 return Json(new
                 {
-                    success = errorCount == 0 && notSentCount == 0,
+                    success = complete,
                     pendingCount,
                     errorCount,
+                    unknownCount,
+                    failedCount,
                     notSentCount,
-                    message = errorCount == 0 && notSentCount == 0
-                        ? $"درخواست {pendingCount} فاکتور به‌صورت تکی پذیرفته شد؛ نتیجهٔ نهایی باید استعلام شود."
-                        : $"{pendingCount} فاکتور پذیرفته شد؛ {notSentCount} فاکتور هنوز ارسال نشده است. " +
+                    unmatchedReceiptCount = result.UnmatchedReceiptCount,
+                    message = complete
+                        ? $"همهٔ {pendingCount} فاکتور در یک درخواست گروهی پذیرفته شدند و رسید هر کدام ثبت شد؛ نتیجهٔ نهایی باید استعلام شود."
+                        : $"از درخواست گروهی، رسید {pendingCount} فاکتور ثبت شد؛ {failedCount} فاکتور رد شد و {unknownCount} نتیجه نامشخص است. " +
                           (errorItem != null
                               ? $"خطای فاکتور {errorItem.Inno}: {errorItem.Message}"
-                              : "عملیات پیش از تکمیل همهٔ ارسال‌ها لغو شد."),
+                              : "پاسخ سرویس پذیرش کامل گروه را تأیید نکرد یا رسید اضافی داشت؛ قبل از ارسال دوباره بررسی کنید."),
                     items = result.Items.Select(item => new
                     {
                         invoiceId = item.InvoiceId,

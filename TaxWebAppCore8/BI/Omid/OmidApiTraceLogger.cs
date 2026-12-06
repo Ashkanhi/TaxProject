@@ -54,8 +54,8 @@ namespace TaxWebAppCore8.BI.Omid
                 {
                     "/api/Auth/login" => nameof(OmidApiClient.LoginAsync),
 
-                    "/api/Invoice/SendInvoice" =>
-                        nameof(OmidApiClient.SendInvoiceAsync),
+                    OmidApiClient.SendEndpoint =>
+                        nameof(OmidApiClient.SendGroupInvoiceAsync),
 
                     "/api/Invoice/Invoiceinquiry" =>
                         nameof(OmidApiClient.InquiryAsync),
@@ -165,7 +165,7 @@ namespace TaxWebAppCore8.BI.Omid
                     .Append("شناسهٔ فاکتورها: ")
                     .AppendLine(string.Join(", ", invoiceIds))
                     .Append("وضعیت ذخیره‌شده: ")
-                    .AppendLine(state ?? "برای دستهٔ چندتایی نگاشت نشد")
+                    .AppendLine(state ?? "نتیجهٔ هر صورتحساب جداگانه ثبت شده است")
                     .AppendLine("شرح نتیجه:")
                     .AppendLine(string.IsNullOrWhiteSpace(message) ? "(ندارد)" : message)
                     .AppendLine("آخرین پاسخ امید:")

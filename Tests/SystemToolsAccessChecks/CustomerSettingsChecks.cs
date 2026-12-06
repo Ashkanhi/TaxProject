@@ -5,7 +5,7 @@ internal static class CustomerSettingsChecks
     public static void Run()
     {
         foreach (var key in new[] { "SBC", "RIMA_V0_API_KEY" })
-            Assert(CustomerSettingsStore.GetSettingType(key) == "Rima", $"Rima setting classification: {key}");
+            Assert(CustomerSettingsStore.GetSettingType(key) == "RimaCalculate", $"RimaCalculate setting classification: {key}");
         foreach (var field in CustomerSettingsStore.Fields.Where(field => field.Key.StartsWith("OMID_")))
             Assert(field.SettingType == "Omid", $"Omid setting classification: {field.Key}");
         foreach (var key in new[] { "TokenType", "FILE_CERTIFICATE", "LIBRARY_PATH", "NEWTAX_API_URL", "NEWTAX_PRIVATE_KEY_PATH",
@@ -13,14 +13,14 @@ internal static class CustomerSettingsChecks
             Assert(CustomerSettingsStore.GetSettingType(key) == "Direct", $"Direct setting classification: {key}");
         foreach (var key in new[] { "DataBaseServer", "DbName", "UserId", "UserPass", "ServiceType", "API_URL", "CustomerName", "TINS", "UnknownSetting" })
             Assert(CustomerSettingsStore.GetSettingType(key) == "Public", $"Shared setting classification: {key}");
-        Assert(new CustomerSettingField("test", "test", "test", Services: "Rima RimaCalculate").SettingType == "Rima",
-            "Both Rima modes belong to one setting type");
+        Assert(new CustomerSettingField("test", "test", "test", Services: "Rima RimaCalculate").SettingType == "Public",
+            "Settings shared by both Rima modes remain public");
         Assert(new CustomerSettingField("test", "test", "test", Services: "Tax NewTax").SettingType == "Direct",
             "Both direct modes belong to one setting type");
 
         foreach (var (service, type) in new[]
         {
-            ("Rima", "Rima"), (" RimaCalculate ", "Rima"), ("oMiD", "Omid"),
+            ("Rima", "Rima"), (" RimaCalculate ", "RimaCalculate"), ("oMiD", "Omid"),
             ("Tax", "Direct"), (" newtax ", "Direct"), ("Tis", "Public")
         })
             Assert(CustomerSettingsStore.GetSettingTypeForService(service) == type, $"Active service setting type: {service}");
@@ -106,6 +106,12 @@ internal static class CustomerSettingsChecks
             "Rima keeps public CustomerName and TINS and excludes the reclassified Direct settings");
         Assert(values["StoreId"] == "-1" && values["License"] == "fixture-license",
             "Reclassification preserves stored Direct values");
+        Set("ServiceType", "Rima");
+        var plainRimaSettings = store.LoadServerInfo();
+        Assert(plainRimaSettings.RIMA_V0_API_KEY == null && plainRimaSettings.SBC == null &&
+            plainRimaSettings.API_URL == values["API_URL"],
+            "Plain Rima excludes RimaCalculate-only settings and retains the shared API URL");
+        Set("ServiceType", "RimaCalculate");
         foreach (var branch in new[] { "000", "00000", "۰۰۰۰", "00a0" })
         {
             var invalidBranch = store.Read();

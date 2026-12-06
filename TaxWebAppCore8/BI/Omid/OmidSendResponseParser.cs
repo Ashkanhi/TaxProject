@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -20,6 +22,7 @@ namespace TaxWebAppCore8.BI.Omid
     // اطلاعات پیگیری مربوط به یک فاکتور در پاسخ امید.
     public sealed class OmidSendReceipt
     {
+        public bool? Success { get; set; }
         public string RequestId { get; set; } = string.Empty;
         public string TrackingId { get; set; } = string.Empty;
         public string InvoiceNumber { get; set; } = string.Empty;
@@ -51,7 +54,8 @@ namespace TaxWebAppCore8.BI.Omid
                     ex);
             }
 
-            if (root["success"]?.Value<bool>() == false)
+            if (root["success"]?.Value<bool>() == false &&
+                (root["data"] == null || root["data"]!.Type == JTokenType.Null))
                 return new OmidSendResponse
                 {
                     Success = false, ResponseJson = responseJson,
@@ -73,7 +77,7 @@ namespace TaxWebAppCore8.BI.Omid
             var result = new OmidSendResponse
             {
                 ResponseJson = responseJson,
-                Success = hasNestedResult
+                Success = root["success"]?.Value<bool>() == false ? false : hasNestedResult
                     ? envelope!["success"]!.Value<bool>()
                     : root["success"]?.Value<bool>() ?? false,
                 StatusCode = envelope?["statusCode"]?.Value<int?>()
@@ -115,6 +119,7 @@ namespace TaxWebAppCore8.BI.Omid
         {
             return new OmidSendReceipt
             {
+                Success = value["success"]?.Value<bool?>(),
                 RequestId = value["requestId"]?.Value<string>()
                     ?? string.Empty,
                 TrackingId = value["trackingId"]?.Value<string>()
@@ -144,8 +149,7 @@ namespace TaxWebAppCore8.BI.Omid
                         ? "امید درخواست ارسال فاکتور را نپذیرفت."
                         : response.Message, response.ResponseJson);
 
-            // فعلاً هر درخواست عملیاتی فقط یک فاکتور خواهد داشت.
-            // بنابراین باید دقیقاً یک رسید در پاسخ ببینیم.
+            // مسیر ارسال تکی همچنان باید دقیقاً یک رسید دریافت کند.
             if (response.Receipts == null ||
                 response.Receipts.Count != 1)
             {
@@ -156,7 +160,7 @@ namespace TaxWebAppCore8.BI.Omid
             var receipt = response.Receipts[0];
 
             // طبق پاسخ جدید امید، requestId شناسهٔ لازم برای استعلام است.
-            if (receipt == null ||
+            if (receipt == null || receipt.Success == false ||
                 string.IsNullOrWhiteSpace(receipt.RequestId))
             {
                 throw new InvalidOperationException(
@@ -164,6 +168,45 @@ namespace TaxWebAppCore8.BI.Omid
             }
 
             return receipt;
+        }
+
+        /// <summary>رسیدها را با شمارهٔ فاکتور تطبیق می‌دهد؛ ترتیب پاسخ ملاک نیست.</summary>
+        public static Dictionary<long, OmidSendReceipt> MatchBatchReceipts(
+            OmidSendResponse response,
+            IReadOnlyCollection<long> invoiceNumbers,
+            out int unmatchedReceiptCount)
+        {
+            // در پاسخ جزئی، رسید معتبرِ اعضای پذیرفته‌شده باید حفظ شود.
+            if (!response.Success && response.Receipts.Count == 0)
+                throw new OmidSendBusinessException(
+                    string.IsNullOrWhiteSpace(response.Message) ? "امید درخواست گروهی را نپذیرفت." : response.Message,
+                    response.ResponseJson);
+
+            var expected = new HashSet<long>(invoiceNumbers);
+            var requestIdCounts = response.Receipts
+                .Where(receipt => !string.IsNullOrWhiteSpace(receipt.RequestId))
+                .GroupBy(receipt => receipt.RequestId.Trim(), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.Count(), StringComparer.OrdinalIgnoreCase);
+            var candidates = new Dictionary<long, List<OmidSendReceipt>>();
+            foreach (var receipt in response.Receipts)
+            {
+                if (!long.TryParse(receipt.InvoiceNumber, NumberStyles.Integer, CultureInfo.InvariantCulture, out long inno) ||
+                    !expected.Contains(inno)) continue;
+                if (!candidates.TryGetValue(inno, out var group)) candidates[inno] = group = new();
+                group.Add(receipt);
+            }
+
+            var matched = new Dictionary<long, OmidSendReceipt>();
+            foreach (var (inno, group) in candidates)
+            {
+                var receipt = group[0];
+                if (group.Count == 1 && receipt.Success != false &&
+                    !string.IsNullOrWhiteSpace(receipt.RequestId) &&
+                    requestIdCounts[receipt.RequestId.Trim()] == 1)
+                    matched.Add(inno, receipt);
+            }
+            unmatchedReceiptCount = response.Receipts.Count - matched.Count;
+            return matched;
         }
     }
 }

@@ -75,7 +75,7 @@ internal sealed class TaxConfigurationStore(string connectionString)
                     [SettingKey] NVARCHAR(128) COLLATE Latin1_General_100_BIN2 NOT NULL
                         CONSTRAINT PK_TaxConfiguration PRIMARY KEY,
                     [SettingValue] NVARCHAR(MAX) NOT NULL,
-                    [SettingType] NVARCHAR(10) NOT NULL
+                    [SettingType] NVARCHAR(16) NOT NULL
                         CONSTRAINT DF_TaxConfiguration_SettingType DEFAULT N'Public'
                 );
             """, connection, transaction);
@@ -84,8 +84,10 @@ internal sealed class TaxConfigurationStore(string connectionString)
         using var ensureSettingType = new SqlCommand("""
             IF COL_LENGTH(N'dbo.TaxConfiguration', N'SettingType') IS NULL
                 ALTER TABLE dbo.TaxConfiguration ADD
-                    [SettingType] NVARCHAR(10) NOT NULL
+                    [SettingType] NVARCHAR(16) NOT NULL
                         CONSTRAINT DF_TaxConfiguration_SettingType DEFAULT N'Public' WITH VALUES;
+            IF COL_LENGTH(N'dbo.TaxConfiguration', N'SettingType') < 32
+                ALTER TABLE dbo.TaxConfiguration ALTER COLUMN [SettingType] NVARCHAR(16) NOT NULL;
             """, connection, transaction);
         ensureSettingType.ExecuteNonQuery();
 
@@ -112,7 +114,7 @@ internal sealed class TaxConfigurationStore(string connectionString)
             WHERE [SettingKey] = @Key AND [SettingType] <> @Type;
             """, connection, transaction);
         var key = command.Parameters.Add("@Key", SqlDbType.NVarChar, 128);
-        var type = command.Parameters.Add("@Type", SqlDbType.NVarChar, 10);
+        var type = command.Parameters.Add("@Type", SqlDbType.NVarChar, 16);
         foreach (var settingKey in keys)
         {
             key.Value = settingKey;
@@ -155,7 +157,7 @@ internal sealed class TaxConfigurationStore(string connectionString)
             SELECT [SettingKey], [SettingValue] FROM dbo.TaxConfiguration WITH (TABLOCK, HOLDLOCK)
             WHERE [SettingType] = N'Public' OR [SettingType] = @SettingType;
             """, connection, transaction);
-        command.Parameters.Add("@SettingType", SqlDbType.NVarChar, 10).Value = settingType;
+        command.Parameters.Add("@SettingType", SqlDbType.NVarChar, 16).Value = settingType;
         using var reader = command.ExecuteReader();
         var values = new Dictionary<string, string>(StringComparer.Ordinal);
         while (reader.Read()) values.Add(reader.GetString(0), reader.GetString(1));
@@ -204,7 +206,7 @@ internal sealed class TaxConfigurationStore(string connectionString)
             """, connection, transaction);
         var key = command.Parameters.Add("@Key", SqlDbType.NVarChar, 128);
         var value = command.Parameters.Add("@Value", SqlDbType.NVarChar, -1);
-        var type = command.Parameters.Add("@Type", SqlDbType.NVarChar, 10);
+        var type = command.Parameters.Add("@Type", SqlDbType.NVarChar, 16);
         foreach (var entry in values)
         {
             if (entry.Key.Length > key.Size) throw new InvalidDataException("A TaxConfiguration key exceeds 128 characters.");

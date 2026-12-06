@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "success": true,
+    "message": "تعداد 3 صورتحساب در صف ارسال قرار گرفت.",
+    "data": [
+      {
+        "companyId": 2,
+        "memoryId": "A3DY2A",
+        "inno": "2612050003",
+        "fingerprint": "72995E6E4C40FB18AB02BA103F086CBE92BA36E8F34F4770A13F3446507FD3ED",
+        "trackingId": "ab3fdd0f-ef08-42b8-bb23-1d8a9e1c9dd6",
+        "isNew": true,
+        "requestId": "bf74ef5d-e60c-47c7-8418-bce63bce5d7a"
+      },
+      {
+        "companyId": 2,
+        "memoryId": "A3DY2A",
+        "inno": "2612050007",
+        "fingerprint": "DD1D15F320F1D687FD8CB0C73530B8F5240AA56835585BDED5CDB57CD389B62E",
+        "trackingId": "9d857e42-23ec-4b45-9c04-6eeb5d667786",
+        "isNew": true,
+        "requestId": "e4eeb793-2670-46de-93d4-3856e302fecd"
+      },
+      {
+        "companyId": 2,
+        "memoryId": "A3DY2A",
+        "inno": "2612050014",
+        "fingerprint": "851ABDE85EB2D78F976B9CB06BB4FEF978C124419C090364D11C4D93A32F3DE9",
+        "trackingId": "2eb62832-47ef-4e56-8af6-b5ea82206421",
+        "isNew": true,
+        "requestId": "ce7d46ca-42ae-443b-9702-08d7719c588e"
+      }
+    ],
+    "errors": null,
+    "statusCode": 200
+  },
+  "errors": null,
+  "statusCode": 200
+}

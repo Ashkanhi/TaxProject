@@ -1,0 +1,282 @@
+﻿{
+  "baseline_fa": "نسخه اولیه امید، قبل از مهاجرت‌های commit 4a69d70 با عنوان Version 2.0.0.5؛ تاریخ نصب واقعی مشتری بررسی نشده است.",
+  "new_tables": [
+    {
+      "name": "dbo.OmidApiAttemptLog",
+      "description_fa": "لاگ خطاها و تلاش‌های ارتباط با API امید.",
+      "columns": [
+        {
+          "name": "Id",
+          "sql_type": "bigint",
+          "nullable": false,
+          "identity": true,
+          "primary_key": true,
+          "default": null,
+          "description_fa": "شناسه عددی خودکار و کلید اصلی ردیف لاگ."
+        },
+        {
+          "name": "InvoiceId",
+          "sql_type": "uniqueidentifier",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "شناسه فاکتور مرتبط؛ برای خطاهای عمومی ارتباط می‌تواند خالی باشد."
+        },
+        {
+          "name": "Operation",
+          "sql_type": "nvarchar(40)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "نام عملیات ارتباط با امید."
+        },
+        {
+          "name": "Endpoint",
+          "sql_type": "nvarchar(200)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "مسیر API فراخوانی‌شده."
+        },
+        {
+          "name": "HttpStatusCode",
+          "sql_type": "int",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "کد HTTP؛ در خطاهای بدون پاسخ می‌تواند خالی باشد."
+        },
+        {
+          "name": "Outcome",
+          "sql_type": "nvarchar(30)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "نتیجه یا طبقه‌بندی رخداد ارتباط."
+        },
+        {
+          "name": "ErrorMessage",
+          "sql_type": "nvarchar(2000)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "شرح خطای ثبت‌شده."
+        },
+        {
+          "name": "CreatedUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": false,
+          "identity": false,
+          "primary_key": false,
+          "default": "SYSUTCDATETIME()",
+          "description_fa": "زمان ثبت لاگ در UTC با مقدار پیش‌فرض SYSUTCDATETIME()."
+        }
+      ]
+    }
+  ],
+  "altered_existing_tables": [
+    {
+      "name": "dbo.OmidInvoiceSubmission",
+      "description_fa": "این جدول در نسخه اولیه امید وجود داشت؛ فقط چهار ستون زیر به آن اضافه شده‌اند.",
+      "added_columns": [
+        {
+          "name": "RequestId",
+          "sql_type": "nvarchar(100)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "شناسه درخواست برگشتی ارسال برای استعلام امید؛ با TrackingId یکسان نیست."
+        },
+        {
+          "name": "LastErrorStage",
+          "sql_type": "nvarchar(40)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "مرحله وقوع آخرین خطا، برای تفکیک خطای ارسال و استعلام."
+        },
+        {
+          "name": "LastInquiryResponseJson",
+          "sql_type": "nvarchar(max)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "آخرین پاسخ استعلام ذخیره‌شده برای همین فاکتور، جهت نمایش و پیگیری نتیجه."
+        },
+        {
+          "name": "LastInquiryUtc",
+          "sql_type": "datetime2(3)",
+          "nullable": true,
+          "identity": false,
+          "primary_key": false,
+          "default": null,
+          "description_fa": "زمان آخرین استعلام ثبت‌شده، بر مبنای UTC."
+        }
+      ]
+    }
+  ],
+  "new_indexes": [
+    {
+      "name": "IX_OmidApiAttemptLog_InvoiceId_CreatedUtc",
+      "table": "dbo.OmidApiAttemptLog",
+      "keys": [
+        {
+          "column": "InvoiceId",
+          "descending": false
+        },
+        {
+          "column": "CreatedUtc",
+          "descending": true
+        }
+      ],
+      "description_fa": "یافتن سریع رخدادهای هر فاکتور به ترتیب جدیدترین زمان."
+    }
+  ],
+  "new_views": [],
+  "new_stored_procedures": [],
+  "new_constraints": [
+    {
+      "name": "PK_OmidApiAttemptLog",
+      "kind": "PRIMARY KEY",
+      "column": "Id"
+    },
+    {
+      "name": "DF_OmidApiAttemptLog_CreatedUtc",
+      "kind": "DEFAULT",
+      "column": "CreatedUtc",
+      "expression": "SYSUTCDATETIME()"
+    }
+  ],
+  "initial_omid_table": {
+    "name": "dbo.OmidInvoiceSubmission",
+    "columns": [
+      {
+        "name": "InvoiceId",
+        "sql_type": "uniqueidentifier",
+        "nullable": false,
+        "identity": false,
+        "primary_key": true,
+        "default": null
+      },
+      {
+        "name": "State",
+        "sql_type": "nvarchar(20)",
+        "nullable": false,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "RequestId",
+        "sql_type": "nvarchar(100)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "TrackingId",
+        "sql_type": "nvarchar(100)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "InvoiceNumber",
+        "sql_type": "nvarchar(100)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "Fingerprint",
+        "sql_type": "nvarchar(100)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "LastError",
+        "sql_type": "nvarchar(1000)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "LastErrorStage",
+        "sql_type": "nvarchar(40)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "LastInquiryResponseJson",
+        "sql_type": "nvarchar(max)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "LastInquiryUtc",
+        "sql_type": "datetime2(3)",
+        "nullable": true,
+        "identity": false,
+        "primary_key": false,
+        "default": null
+      },
+      {
+        "name": "CreatedUtc",
+        "sql_type": "datetime2(3)",
+        "nullable": false,
+        "identity": false,
+        "primary_key": false,
+        "default": "SYSUTCDATETIME()"
+      },
+      {
+        "name": "UpdatedUtc",
+        "sql_type": "datetime2(3)",
+        "nullable": false,
+        "identity": false,
+        "primary_key": false,
+        "default": "SYSUTCDATETIME()"
+      }
+    ],
+    "note_fa": "فقط برای نصب فاقد امید، این جدول هم جدید محسوب می‌شود؛ در نصب امید قدیمی، جدول تازه نیست."
+  },
+  "shared_objects_excluded": [
+    "TaxHistory",
+    "tTaxHistoryStateParallel",
+    "tSendInvoiceTaxTissLog",
+    "tErrorsOfLog",
+    "tTisTaxErrorType",
+    "tEntityComments",
+    "TaxGovermentInvoiceInfo",
+    "TaxGovermentInvoiceFinal",
+    "TaxGovermentSendLog",
+    "TaxConfiguration",
+    "vw_TaxGovermentInvoiceHeaderForShow",
+    "vwTaxHistory",
+    "vwTaxSendHistory",
+    "Usp_TaxCartable_DetailInfo"
+  ],
+  "source_files": [
+    "TaxWebAppCore8/Models/DBScript/OmidInvoiceSubmission-AddRequestId.sql",
+    "TaxWebAppCore8/Models/DBScript/Omid-AddInquiryAndAttemptLogs.sql",
+    "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs"
+  ]
+}

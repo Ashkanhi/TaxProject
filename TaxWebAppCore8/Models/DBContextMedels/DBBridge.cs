@@ -459,10 +459,18 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
                     var vwTaxGoverment = nPSGeneral.vw_TaxGovermentInvoiceHeaderForShow.Where(a => a.fID > 0);
                     if (search.DateFrom != null && search.DateTo != null)
                     {
-                        var dateTo = search.DateTo.Value.AddHours(23).AddMinutes(59).AddSeconds(59)
-    .AddMilliseconds(500);
-                        vwTaxGoverment = vwTaxGoverment.Where(a => a.InvoiceDate >= search.DateFrom
-                        && a.InvoiceDate <= dateTo);
+                        var dateTo = search.DateTo.Value;
+                        if (search.DateToIncludesTime || dateTo.TimeOfDay != TimeSpan.Zero)
+                        {
+                            vwTaxGoverment = vwTaxGoverment.Where(a => a.InvoiceDate >= search.DateFrom
+                                && a.InvoiceDate <= dateTo);
+                        }
+                        else
+                        {
+                            var nextDay = dateTo.Date.AddDays(1);
+                            vwTaxGoverment = vwTaxGoverment.Where(a => a.InvoiceDate >= search.DateFrom
+                                && a.InvoiceDate < nextDay);
+                        }
                     }
 
                     if (search.Status != null && search.Status != -1)

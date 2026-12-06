@@ -840,7 +840,7 @@ function InitialTabels() {
             { data: "StoreName", name: "StoreName", title: "شعبه" },
             { data: "RealInvoiceNumber", name: "RealInvoiceNumber", title: "شماره فاکتور" },
             { data: "SendStatStr", name: "SendStatStr", title: "وضعیت" },
-            { data: "fListOfErrorCaption", name: "fListOfErrorCaption", title: "توضیح وضعیت" },
+            { data: "fListOfErrorCaption", name: "fListOfErrorCaption", title: "توضیح وضعیت", render: $.fn.dataTable.render.text() },
             { data: "PersianCreateDate", name: "PersianCreateDate", title: "تاریخ ثبت" },
             { data: "CustomerName", name: "CustomerName", title: "مشتری", sortable: false },
             { data: "InvoiceDescription", name: "InvoiceDescription", title: "شرح", sortable: false },
@@ -1251,6 +1251,7 @@ async function groupingSendForTaxWithParameter() {
                     succeeded: partialSentCount,
                     failed: Math.max(0, sumofCount - partialSentCount)
                 });
+                getAllInvoiceList(false);
             }
         } else {
             TaxOperationStatus.fail('ارسال انجام نشد', { message: 'فاکتوری جهت ارسال انتخاب نشده است.' });

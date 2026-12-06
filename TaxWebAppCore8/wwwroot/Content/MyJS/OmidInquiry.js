@@ -49,7 +49,11 @@
             else if (invoice.State === "Failed") {
                 let data = response?.data;
                 if (data && !Array.isArray(data) && data.success !== undefined) data = data.data;
-                const row = Array.isArray(data) ? data[0] : data;
+                const requestId = String(invoice.RequestId || '').trim().toLowerCase();
+                const candidates = Array.isArray(data) ? data : data ? [data] : [];
+                const matching = candidates.filter(item => requestId &&
+                    String(item.requestId || '').trim().toLowerCase() === requestId);
+                const row = matching.length === 1 ? matching[0] : null;
                 const errors = row?.errors || row?.inquiryResultModel?.data?.error;
                 message = "صورتحساب رد شد. " + readableError(errors ? JSON.stringify(errors) : invoice.LastError);
             }
@@ -68,7 +72,7 @@
     }
 
     function renderInquiryCell(cell, invoice) {
-        const signature = JSON.stringify([invoice.InquiryPhase, invoice.State, invoice.LastError,
+        const signature = JSON.stringify([invoice.RequestId, invoice.InquiryPhase, invoice.State, invoice.LastError,
             invoice.LastInquiryUtc, invoice.LastInquiryResponseJson, invoice.InquiryMessage]);
         if (cell.dataset.signature === signature) return;
         cell.dataset.signature = signature;

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Fill every REPLACE value before first startup. Example uses Omid.
+     Place a private copy under Resources/CustomerID/CustomerInformation.local.xml.
+     SQL TaxConfiguration becomes the configuration source after initial import. -->
+<DTOServerInfo>
+  <CustomerName>REPLACE_CUSTOMER_NAME</CustomerName>
+  <ServiceType>Omid</ServiceType>
+  <DataBaseType>baran</DataBaseType>
+  <DataBaseServer>REPLACE_SQL_SERVER</DataBaseServer>
+  <DbName>REPLACE_EXISTING_SALES_DATABASE</DbName>
+  <UserId>REPLACE_SQL_USER</UserId>
+  <UserPass>REPLACE_SQL_PASSWORD</UserPass>
+  <ConnectionTimeOut>30</ConnectionTimeOut>
+  <MEMORY_ID>REPLACE_MEMORY_ID</MEMORY_ID>
+  <TINS>REPLACE_SELLER_ECONOMIC_CODE</TINS>
+  <StoreId>0</StoreId>
+  <OMID_API_URL>https://REPLACE_VENDOR_HOST/</OMID_API_URL>
+  <OMID_API_KEY>REPLACE_API_KEY</OMID_API_KEY>
+  <OMID_API_SECRET>REPLACE_API_SECRET</OMID_API_SECRET>
+  <OMID_AES_KEY_BASE64>REPLACE_AES_KEY_BASE64</OMID_AES_KEY_BASE64>
+  <OMID_AES_IV_BASE64>REPLACE_AES_IV_BASE64</OMID_AES_IV_BASE64>
+  <OMID_USERNAME>REPLACE_OMID_USERNAME</OMID_USERNAME>
+  <OMID_PASSWORD>REPLACE_OMID_PASSWORD</OMID_PASSWORD>
+</DTOServerInfo>

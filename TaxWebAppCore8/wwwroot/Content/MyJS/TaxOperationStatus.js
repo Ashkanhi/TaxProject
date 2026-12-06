@@ -2,6 +2,7 @@
     'use strict';
 
     var currentOperationId = null;
+    var finishedOperationId = null;
     var currentConnection = null;
     var closeTimer = null;
 
@@ -53,6 +54,9 @@
         var text = String(message || '').trim();
         if (!text) return 'عملیات انجام نشد. جزئیات فنی در گزارش سیستم ثبت شد.';
 
+        // پیام سرویس که بک‌اند با توضیح فارسی برگردانده، شامل جزئیات اصلی خطا است.
+        if (/[\u0600-\u06FF]/.test(text)) return text;
+
         if (/invalid uri|hostname could not be parsed|uri format/i.test(text))
             return 'آدرس سرویس ریما در تنظیمات معتبر نیست. لطفاً تنظیم API_URL بررسی شود.';
         if (/timed?\s*out|timeout|task was canceled/i.test(text))
@@ -62,8 +66,6 @@
         if (/unauthorized|forbidden|\b401\b|\b403\b/i.test(text))
             return 'مجوز ارتباط با سرویس معتبر نیست. لطفاً اطلاعات ورود سرویس بررسی شود.';
 
-        // پیام فارسی بک‌اند بدون تغییر نمایش داده می‌شود؛ متن فنی انگلیسی به کاربر نهایی نشان داده نمی‌شود.
-        if (/[\u0600-\u06FF]/.test(text)) return text;
         return 'عملیات به دلیل خطای فنی انجام نشد. جزئیات در گزارش سیستم ثبت شد.';
     }
 
@@ -77,8 +79,10 @@
         var data = normalize(payload);
         // وقتی یک عملیات ردیابی‌شده فعال است، پیام‌های قدیمی/پس‌زمینه نباید
         // وضعیت همان عملیات را روی صفحه بازنویسی کنند.
-        if (currentOperationId && data.operationId !== currentOperationId) return;
-        if (!currentOperationId && data.operationId) return;
+        if (currentOperationId && data.operationId !== currentOperationId) return false;
+        // The final HTTP summary can arrive after SignalR's completion event.
+        if (!currentOperationId && data.operationId &&
+            (data.operationId !== finishedOperationId || type === 'info')) return false;
         if (type === 'error') data.message = localizeErrorMessage(data.message);
 
         var panel = $('#taxOperationStatus');
@@ -110,6 +114,7 @@
         if (!currentOperationId && !data.operationId && type !== 'error') {
             closeTimer = setTimeout(hide, 8000);
         }
+        return true;
     }
 
     function newId() {
@@ -138,6 +143,7 @@
 
     async function begin(connection, title, total) {
         await leaveCurrent();
+        finishedOperationId = null;
         currentConnection = connection || null;
         currentOperationId = newId();
 
@@ -167,13 +173,15 @@
     }
 
     function complete(title, payload) {
-        show(title, payload, 'success');
+        if (!show(title, payload, 'success')) return;
+        finishedOperationId = normalize(payload).operationId || null;
         leaveCurrent();
         closeTimer = setTimeout(hide, 8000);
     }
 
     function fail(title, payload) {
-        show(title, payload, 'error');
+        if (!show(title, payload, 'error')) return;
+        finishedOperationId = normalize(payload).operationId || null;
         leaveCurrent();
         closeTimer = setTimeout(hide, 15000);
     }

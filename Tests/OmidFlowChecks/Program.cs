@@ -7,6 +7,7 @@ using TaxWebAppCore8.BI.Omid;
 
 const string a = "006135e5-f7aa-4f0f-93e8-6b35cd5ffa7b";
 const string b = "33d148b1-f2f3-4ea5-90cd-1ddde57500f3";
+const string c = "206135e5-f7aa-4f0f-93e8-6b35cd5ffa7b";
 void Check(bool condition, string label)
 {
     if (!condition) throw new Exception("FAIL: " + label);
@@ -18,6 +19,25 @@ JObject Row(string id, string status, bool? success = null) => new JObject
     ["requestId"] = id, ["invoiceStatus"] = status,
     ["inquiryResultModel"] = new JObject { ["data"] = new JObject { ["success"] = success, ["error"] = null } }
 };
+var successResult = OmidInquiryResponseParser.Parse(Envelope(Row(a, "SUCCESS", true)), new[] { a })[a];
+Check(successResult.State == "Accepted" && successResult.IsFinal && successResult.Message == null,
+    "Omid SUCCESS is a final acceptance");
+Check(OmidInquiryResponseParser.Parse(Envelope(Row(a, " success ")), new[] { a })[a].State == "Accepted",
+    "SUCCESS is case insensitive and needs no optional success flag");
+Check(!OmidInquiryResponseParser.Parse(Envelope(Row(a, "SUCCESS", false)), new[] { a })[a].IsFinal,
+    "SUCCESS with contradictory success=false is not accepted");
+foreach (bool topLevelErrors in new[] { false, true })
+{
+    var conflictingSuccess = Row(a, "SUCCESS", true);
+    var error = new JArray(new JObject { ["code"] = "0300901", ["message"] = "seller mismatch" });
+    if (topLevelErrors) conflictingSuccess["errors"] = error;
+    else conflictingSuccess["inquiryResultModel"]!["data"]!["error"] = error;
+    var conflict = OmidInquiryResponseParser.Parse(Envelope(conflictingSuccess), new[] { a })[a];
+    Check(!conflict.IsFinal && conflict.Message!.Contains("0300901"),
+        $"SUCCESS cannot hide {(topLevelErrors ? "row" : "tax authority")} errors");
+}
+Check(!OmidInquiryResponseParser.Parse(Envelope(Row(b, "SUCCESS", true)), new[] { a })[a].IsFinal,
+    "foreign SUCCESS cannot confirm the selected invoice");
 var unknown = OmidInquiryResponseParser.Parse(Envelope(Row(Guid.Empty.ToString(), "", false)), new[] { a });
 Check(!unknown[a].IsFinal, "placeholder false is not a rejection");
 Check(!OmidInquiryResponseParser.Parse(Envelope(Row(a, "", false)), new[] { a })[a].IsFinal,
@@ -84,7 +104,56 @@ Check(queue.Enqueue(new Dictionary<Guid, string> { [invoiceA] = a }) == 1,
 // کل شبکه ساختگی است؛ رمزنگاری و بدنهٔ کلاینت واقعی را بررسی می‌کنیم.
 var config = CustomerConfigurationChecks.Run();
 await SettingsConnectionChecks.RunAsync(config);
-var handler = new FakeOmidHandler(config, new[] { Envelope(failedRow), "{\"success\":true,\"data\":null}", Envelope(Row(b, "ACCEPTED", true)) });
+string groupedResponse = Envelope(Row(c, "SUCCESS", true), failedRow, Row(b, "ACCEPTED", true));
+var groupedHandler = new FakeOmidHandler(config, new[] { groupedResponse });
+var groupedClient = new OmidApiClient(new HttpClient(groupedHandler), Options.Create(config));
+string returned = await groupedClient.InquiryAsync(new[] { a, b, c });
+Check(groupedHandler.LoginCount == 1 && groupedHandler.Requests.Count == 1 &&
+    groupedHandler.Requests[0].SequenceEqual(new[] { a, b, c }),
+    "three requestIds are encrypted and sent in ONE Invoiceinquiry request");
+Check(returned == groupedResponse && JObject.Parse(returned)["aggregated"] == null,
+    "direct inquiry returns the actual batch response");
+var groupedItems = OmidInquiryResponseParser.Parse(returned, new[] { a, b, c });
+Check(groupedItems[a].State == "Failed" && groupedItems[b].State == "Accepted" && groupedItems[c].State == "Accepted",
+    "mixed out-of-order results are matched to requestId, not response position");
+Check(groupedItems.Values.All(item =>
+{
+    var ownRows = (JArray)JObject.Parse(item.InvoiceResponseJson)["data"]!;
+    return ownRows.Count == 1 && ownRows[0]["requestId"]!.Value<string>() == item.RequestId;
+}), "every stored invoice response contains only its own result");
+var nestedGroup = new JObject { ["success"] = true, ["data"] = new JObject
+    { ["success"] = true, ["data"] = new JArray(Row(b, "SUCCESS", true), failedRow) } }.ToString();
+var nestedItems = OmidInquiryResponseParser.Parse(nestedGroup, new[] { a, b, c });
+Check(nestedItems[b].State == "Accepted" && nestedItems[b].IsFinal &&
+    JObject.Parse(nestedItems[a].InvoiceResponseJson)["data"]!["data"]![0]!["requestId"]!.Value<string>() == a &&
+    !((JArray)JObject.Parse(nestedItems[c].InvoiceResponseJson)["data"]!["data"]!).Any(),
+    "nested envelopes are preserved and a missing result cannot inherit another invoice's error");
+var successHandler = new FakeOmidHandler(config, new[] { Envelope(Row(a, "SUCCESS", true)) });
+OmidInquiryItemResult? persistedSuccess = null;
+var successInquiry = await new OmidApiClient(new HttpClient(successHandler), Options.Create(config))
+    .InquiryWithRetryAsync(new[] { a }, onAttemptCompleted: (items, attempt) =>
+    {
+        persistedSuccess = items[a];
+        return Task.CompletedTask;
+    });
+Check(successHandler.Requests.Count == 1 && successInquiry.Attempts == 1 &&
+    successInquiry.HasFinalResult && successInquiry.FinalSuccess == true &&
+    persistedSuccess?.State == "Accepted" && persistedSuccess.IsFinal &&
+    JObject.Parse(persistedSuccess.InvoiceResponseJson)["data"]![0]!["requestId"]!.Value<string>() == a,
+    "SUCCESS is delivered as Accepted for persistence and stops polling after one inquiry");
+var singleHandler = new FakeOmidHandler(config, new[] { Envelope(Row(a, "ACCEPTED", true)) });
+await new OmidApiClient(new HttpClient(singleHandler), Options.Create(config)).InquiryAsync(a);
+Check(singleHandler.Requests.Count == 1 && singleHandler.Requests[0].SequenceEqual(new[] { a }),
+    "single inquiry uses the same endpoint with a one-element requestIds array");
+var invalidHandler = new FakeOmidHandler(config, Array.Empty<string>());
+var invalidClient = new OmidApiClient(new HttpClient(invalidHandler), Options.Create(config));
+foreach (var invalidIds in new[] { new[] { "invalid" }, new[] { a, Guid.Parse(a).ToString("B") } })
+{
+    bool rejectedIds = false;
+    try { await invalidClient.InquiryAsync(invalidIds); } catch (InvalidOperationException) { rejectedIds = true; }
+    Check(rejectedIds && invalidHandler.LoginCount == 0, "invalid or canonically duplicate requestIds are rejected before network access");
+}
+var handler = new FakeOmidHandler(config, new[] { Envelope(Row(b, "PENDING"), failedRow), Envelope(Row(b, "ACCEPTED", true)) });
 var client = new OmidApiClient(new HttpClient(handler), Options.Create(config));
 var savedAttempts = new List<Dictionary<string, OmidInquiryItemResult>>();
 Console.WriteLine("Checking two-invoice retry using the real 30-second interval...");
@@ -94,16 +163,17 @@ var result = await client.InquiryWithRetryAsync(new[] { a, b }, onAttemptComplet
     savedAttempts.Add(items.ToDictionary(pair => pair.Key, pair => pair.Value));
     return Task.CompletedTask;
 });
-Check(handler.LoginCount == 1 && handler.Requests.Count == 3, "one login, three single-invoice inquiries, no send");
-Check(handler.Requests[0].SequenceEqual(new[] { a }) && handler.Requests[1].SequenceEqual(new[] { b }) && handler.Requests[2].SequenceEqual(new[] { b }),
+Check(handler.LoginCount == 1 && handler.Requests.Count == 2, "one login, one batch inquiry per attempt, no invoice send");
+Check(handler.Requests[0].SequenceEqual(new[] { a, b }) && handler.Requests[1].SequenceEqual(new[] { b }),
     "retry contains only unfinished invoice");
-Check(savedAttempts.Count == 3 && savedAttempts.All(x => x.Count == 1) && savedAttempts[0][a].IsFinal && !savedAttempts[1][b].IsFinal && savedAttempts[2][b].IsFinal,
+Check(savedAttempts.Count == 2 && savedAttempts[0].Count == 2 && savedAttempts[1].Count == 1 &&
+    savedAttempts[0][a].IsFinal && !savedAttempts[0][b].IsFinal && savedAttempts[1][b].IsFinal,
     "per-attempt persistence receives partial results immediately");
 Check(result.HasFinalResult && result.Attempts == 2 && result.Items[a].State == "Failed" && result.Items[b].State == "Accepted",
     "both results retained across attempts");
 Check(JObject.Parse(result.ResponseJson)["data"]!.Count() == 2 && result.FinalSuccess == null,
     "mixed final statuses are not presented as one shared status");
-Check(OmidApiTraceLogger.Count == traceBefore + 4, "every HTTP attempt invokes trace logging");
+Check(OmidApiTraceLogger.Count == traceBefore + 3, "every HTTP attempt invokes trace logging");
 
 using var cts = new CancellationTokenSource();
 var cancelHandler = new FakeOmidHandler(config, new[] { "{\"success\":true,\"data\":null}" });
@@ -114,7 +184,8 @@ try
         (items, attempt) => { persistedBeforeCancel = true; cts.Cancel(); return Task.CompletedTask; });
 }
 catch (OperationCanceledException) { }
-Check(persistedBeforeCancel && cancelHandler.Requests.Count == 1, "cancellation stops retry after current result is delivered for storage");
+Check(persistedBeforeCancel && cancelHandler.Requests.Count == 1 && cancelHandler.Requests[0].SequenceEqual(new[] { a, b }),
+    "cancellation stops retry after the whole current batch is delivered for storage");
 Console.WriteLine("All Omid flow checks passed. No real Omid API called.");
 
 sealed class FakeOmidHandler(OmidConfig config, IEnumerable<string> responses) : HttpMessageHandler

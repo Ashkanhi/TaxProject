@@ -43,6 +43,7 @@ namespace TaxWebAppCore8.BI.Omid
     /// </summary>
     public sealed class OmidApiClient
     {
+        public const string SendEndpoint = "/api/Invoice/SendGroupInvoice";
         private readonly HttpClient _httpClient;
         private readonly OmidConfig _config;
 
@@ -129,7 +130,14 @@ namespace TaxWebAppCore8.BI.Omid
         /// سرویس ارسال از این overload استفاده می‌کند تا خطای Login
         /// قبل از ثبت وضعیت Sending رخ دهد.
         /// </summary>
-        public async Task<OmidSendResponse> SendInvoiceAsync(
+        public Task<OmidSendResponse> SendInvoiceAsync(
+            OmidSendInvoiceRequest payload,
+            string token,
+            CancellationToken cancellationToken = default)
+            => SendGroupInvoiceAsync(payload, token, cancellationToken);
+
+        /// <summary>ارسال یک یا چند صورتحساب از مسیر مشترک SendGroupInvoice.</summary>
+        public async Task<OmidSendResponse> SendGroupInvoiceAsync(
             OmidSendInvoiceRequest payload,
             string token,
             CancellationToken cancellationToken = default)
@@ -137,11 +145,9 @@ namespace TaxWebAppCore8.BI.Omid
             // اعتبارسنجی قبل از درخواست شبکه‌ای ارسال فاکتور.
             OmidTaxService.ValidateForSend(payload);
 
-            // امید در هر فراخوانی ارسال فقط یک صورتحساب می‌پذیرد.
-            // انتخاب چندتایی باید در لایهٔ سرویس به درخواست‌های تکی تقسیم شود.
-            if (payload.Invoices.Count != 1)
+            if (payload.Invoices.Count > 100)
                 throw new InvalidOperationException(
-                    "هر درخواست ارسال به امید باید دقیقاً یک صورتحساب داشته باشد.");
+                    "هر درخواست ارسال به امید حداکثر ۱۰۰ صورتحساب دارد.");
 
             if (string.IsNullOrWhiteSpace(token))
                 throw new InvalidOperationException(
@@ -149,7 +155,7 @@ namespace TaxWebAppCore8.BI.Omid
 
             // درخواست را رمزنگاری و امضا کرده، به امید می‌فرستیم.
             string responseJson = await PostEncryptedAsync(
-                "/api/Invoice/SendInvoice",
+                SendEndpoint,
                 payload,
                 token,
                 cancellationToken);
@@ -172,62 +178,34 @@ namespace TaxWebAppCore8.BI.Omid
         }
 
         /// <summary>
-        /// انتخاب چندتایی را با درخواست‌های تکی و پشت‌سرهم استعلام می‌زند.
-        /// پاسخ تکی خام و پاسخ چندتایی جمع‌بندی محلی نتایج است.
+        /// همهٔ شناسه‌ها را در آرایهٔ requestIds و یک درخواست استعلام ارسال می‌کند.
         /// </summary>
         public async Task<string> InquiryAsync(
             IReadOnlyCollection<string> requestIds,
             CancellationToken cancellationToken = default)
         {
-            // عدد ۱۰۰ محدودیت داخلی برنامهٔ ما برای اندازهٔ هر دسته است؛
-            // در مستند، سقف رسمی تعداد requestIds مشخص نشده است.
-            if (requestIds == null ||
-                requestIds.Count == 0 ||
-                requestIds.Count > 100)
-            {
-                throw new InvalidOperationException(
-                    "در هر درخواست استعلام، بین ۱ تا ۱۰۰ requestId لازم است.");
-            }
-
-            var ids = new List<string>();
-            var uniqueIds = new HashSet<string>(
-                StringComparer.OrdinalIgnoreCase);
-
-            foreach (string requestId in requestIds)
-            {
-                if (string.IsNullOrWhiteSpace(requestId))
-                    throw new InvalidOperationException(
-                        "یکی از requestIdهای استعلام خالی است.");
-
-                string id = requestId.Trim();
-
-                if (!uniqueIds.Add(id))
-                    throw new InvalidOperationException(
-                        $"requestId {id} در انتخاب‌ها تکراری است.");
-
-                ids.Add(id);
-            }
-
+            var ids = NormalizeInquiryIds(requestIds);
             // برای کل دسته یک‌بار وارد امید می‌شویم.
             string token = await LoginAsync(cancellationToken);
+            return await PostEncryptedAsync(
+                "/api/Invoice/Invoiceinquiry", new { requestIds = ids }, token, cancellationToken);
+        }
 
-            var rows = new JArray();
-            foreach (string id in ids)
+        private static List<string> NormalizeInquiryIds(IReadOnlyCollection<string> requestIds)
+        {
+            // سقف ۱۰۰، محدودیت داخلی برنامه است؛ سقف رسمی سرویس نیست.
+            if (requestIds == null || requestIds.Count == 0 || requestIds.Count > 100)
+                throw new InvalidOperationException("در هر درخواست استعلام، بین ۱ تا ۱۰۰ requestId لازم است.");
+            var ids = new List<string>();
+            var unique = new HashSet<Guid>();
+            foreach (string id in requestIds)
             {
-                cancellationToken.ThrowIfCancellationRequested();
-                string response = await PostEncryptedAsync(
-                    "/api/Invoice/Invoiceinquiry", new { requestIds = new[] { id } },
-                    token, cancellationToken);
-                if (ids.Count == 1) return response;
-                foreach (var item in OmidInquiryResponseParser.Parse(response, new[] { id }).Values)
-                    if (item.Row != null) rows.Add(item.Row.DeepClone());
+                if (!Guid.TryParse(id?.Trim(), out Guid value) || value == Guid.Empty)
+                    throw new InvalidOperationException("requestId استعلام معتبر نیست.");
+                if (!unique.Add(value)) throw new InvalidOperationException("requestId تکراری است.");
+                ids.Add(value.ToString());
             }
-            return new JObject
-            {
-                ["success"] = true, ["aggregated"] = true,
-                ["message"] = "نتایج تجمیع‌شدهٔ استعلام‌های تکی",
-                ["data"] = rows, ["statusCode"] = 200
-            }.ToString(Formatting.None);
+            return ids;
         }
 
         /// <summary>
@@ -242,36 +220,7 @@ namespace TaxWebAppCore8.BI.Omid
             const int maxAttempts = 20;
             TimeSpan retryInterval = TimeSpan.FromSeconds(30);
 
-            if (requestIds == null || requestIds.Count == 0 ||
-                requestIds.Count > 100)
-            {
-                throw new InvalidOperationException(
-                    "در هر درخواست استعلام، بین ۱ تا ۱۰۰ requestId لازم است.");
-            }
-
-            var ids = new List<string>();
-            var uniqueIds = new HashSet<string>(
-                StringComparer.OrdinalIgnoreCase);
-
-            foreach (string requestId in requestIds)
-            {
-                if (string.IsNullOrWhiteSpace(requestId))
-                    throw new InvalidOperationException(
-                        "یکی از requestIdهای استعلام خالی است.");
-
-                string id = requestId.Trim();
-                if (!uniqueIds.Add(id))
-                    throw new InvalidOperationException(
-                        $"requestId {id} در انتخاب‌ها تکراری است.");
-
-                ids.Add(id);
-            }
-
-            // هر شناسه باید واقعی باشد؛ trackingId جایگزین requestId نمی‌شود.
-            ids = ids.Select(id => Guid.TryParse(id, out Guid value) && value != Guid.Empty
-                ? value.ToString() : throw new InvalidOperationException("requestId استعلام معتبر نیست.")).ToList();
-            if (ids.Distinct(StringComparer.OrdinalIgnoreCase).Count() != ids.Count)
-                throw new InvalidOperationException("requestId تکراری است.");
+            var ids = NormalizeInquiryIds(requestIds);
 
             string token = await LoginAsync(cancellationToken);
             var collected = new Dictionary<string, OmidInquiryItemResult>(StringComparer.OrdinalIgnoreCase);
@@ -280,20 +229,16 @@ namespace TaxWebAppCore8.BI.Omid
             {
                 // فاکتورهای تعیین‌تکلیف‌شده دوباره در حلقه استعلام نمی‌شوند.
                 var remaining = ids.Where(id => !collected.TryGetValue(id, out var item) || !item.IsFinal).ToArray();
-                foreach (string id in remaining)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    // هر HTTP فقط یک requestId دارد؛ همهٔ انتخاب‌ها در همین نوبت بررسی می‌شوند.
-                    // منتظر پایان ۲۰ تلاش فاکتور اول نمی‌مانیم تا به فاکتور دوم برسیم.
-                    string response = await PostEncryptedAsync(
-                        "/api/Invoice/Invoiceinquiry", new { requestIds = new[] { id } }, token, cancellationToken);
-                    var current = OmidInquiryResponseParser.Parse(response, new[] { id });
-                    foreach (var pair in current) collected[pair.Key] = pair.Value;
-                    attempts = attempt;
+                cancellationToken.ThrowIfCancellationRequested();
+                // یک HTTP برای تمام شناسه‌های باقی‌مانده در هر نوبت؛ بدون حلقهٔ ارسال تکی.
+                string response = await PostEncryptedAsync(
+                    "/api/Invoice/Invoiceinquiry", new { requestIds = remaining }, token, cancellationToken);
+                var current = OmidInquiryResponseParser.Parse(response, remaining);
+                foreach (var pair in current) collected[pair.Key] = pair.Value;
+                attempts = attempt;
 
-                    // پیش از درخواست فاکتور بعدی ذخیره می‌کنیم تا خطای بعدی نتیجهٔ قبلی را از بین نبرد.
-                    if (onAttemptCompleted != null) await onAttemptCompleted(current, attempt);
-                }
+                // نتیجهٔ تمام اعضای این پاسخ پیش از انتظار برای نوبت بعد ذخیره می‌شود.
+                if (onAttemptCompleted != null) await onAttemptCompleted(current, attempt);
                 if (ids.All(id => collected[id].IsFinal)) break;
                 if (attempt < maxAttempts) await Task.Delay(retryInterval, cancellationToken);
             }

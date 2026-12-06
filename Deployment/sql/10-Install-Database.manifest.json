@@ -1,0 +1,106 @@
+﻿{
+  "tables": [
+    "TaxConfiguration",
+    "TaxHistory",
+    "tTaxHistoryStateParallel",
+    "tTisTaxErrorType",
+    "tEntityComments",
+    "tSendInvoiceTaxTissLog",
+    "tErrorsOfLog",
+    "TaxGovermentInvoiceInfo",
+    "TaxGovermentInvoiceFinal",
+    "TaxGovermentSendLog",
+    "OmidInvoiceSubmission",
+    "OmidApiAttemptLog",
+    "TaxGovermentSettingInfo",
+    "TaxGovermentInoiceDetailLog",
+    "TaxGovermentInoiceHeaderLog"
+  ],
+  "modules": [
+    {
+      "name": "UV_TaxInfo_BulkSale",
+      "kind": "V",
+      "scope": "Application",
+      "argc": null,
+      "source": "Script/UV_TaxInfo_BulkSale.sql + DocumentCode projection"
+    },
+    {
+      "name": "vw_TaxGovermentInvoiceHeaderForShow",
+      "kind": "V",
+      "scope": "Application",
+      "argc": null,
+      "source": "TaxWebAppCore8/BI/Omid/OmidSetupCatalog.cs"
+    },
+    {
+      "name": "vwTaxHistory",
+      "kind": "V",
+      "scope": "Application",
+      "argc": null,
+      "source": "vwTaxHistory-8.sql + current model columns and string fInvoiceID"
+    },
+    {
+      "name": "vwTaxSendHistory",
+      "kind": "V",
+      "scope": "Application",
+      "argc": null,
+      "source": "vwTaxSendHistory-7.sql + current model columns and string fInvoiceID"
+    },
+    {
+      "name": "Usp_TaxCartable_DetailInfo",
+      "kind": "P",
+      "scope": "Application",
+      "argc": 3,
+      "source": "TaxWebAppCore8/Models/DBScript/Usp_TaxCartable_DetailInfo-10.sql"
+    },
+    {
+      "name": "TaxGovermentSaveInvoiceInsert",
+      "kind": "P",
+      "scope": "Application",
+      "argc": 5,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "TaxGovermentInvoiceFinalInsertUpdate",
+      "kind": "P",
+      "scope": "Application",
+      "argc": 6,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "TaxGovermentSaveInvoiceLogInsert",
+      "kind": "P",
+      "scope": "Application",
+      "argc": 5,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "TaxGovermentLastRefrenceId",
+      "kind": "P",
+      "scope": "Application",
+      "argc": 0,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "TaxGovermentGetInvoiceDetailForSend",
+      "kind": "P",
+      "scope": "Legacy",
+      "argc": 2,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "TaxGovermentGetInvoiceHeaderForSend",
+      "kind": "P",
+      "scope": "Legacy",
+      "argc": 2,
+      "source": "GenerateModel.sql"
+    },
+    {
+      "name": "UV_TissInfo",
+      "kind": "V",
+      "scope": "Legacy",
+      "argc": null,
+      "source": "Script/UV_TissInfo_HaveBulk.sql"
+    }
+  ],
+  "sha256": "2b65610edf1dcdb3c57b4983e4c2b91131ea6cd926fc8dd45d481d024f257690"
+}

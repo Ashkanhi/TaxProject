@@ -14,6 +14,8 @@ namespace TaxWebAppCore8.BI.Omid
         public JObject? Row { get; init; }
         // پاسخ خام همان تلاشی که این نتیجه را برگردانده است.
         public string ResponseJson { get; init; } = string.Empty;
+        // نسخهٔ مخصوص همین فاکتور؛ پاسخ خام گروهی همچنان در لاگ HTTP نگهداری می‌شود.
+        public string InvoiceResponseJson { get; init; } = string.Empty;
         public bool IsFinal => State == "Accepted" || State == "Failed";
     }
 
@@ -42,6 +44,7 @@ namespace TaxWebAppCore8.BI.Omid
                 result.Add(guid.ToString(), new OmidInquiryItemResult
                 {
                     RequestId = guid.ToString(), ResponseJson = responseJson,
+                    InvoiceResponseJson = ForInvoice(root, null),
                     Message = "نتیجهٔ قطعی این صورتحساب هنوز دریافت نشده است."
                 });
             }
@@ -70,19 +73,39 @@ namespace TaxWebAppCore8.BI.Omid
                 // این پاسخ نباید Pending بماند و دوباره استعلام شود.
                 if (status == "REJECTED" || status == "FAILED" || (status.Length == 0 && hasErrors && success != true))
                     state = "Failed";
-                else if ((status == "ACCEPTED" || (status.Length == 0 && success == true)) && success != false && !hasErrors)
+                // نمونهٔ کلاینت امید و پاسخ موفق واقعی، وضعیت نهایی را SUCCESS اعلام می‌کنند.
+                else if ((status is "SUCCESS" or "ACCEPTED" || (status.Length == 0 && success == true)) && success != false && !hasErrors)
                     state = "Accepted";
 
                 result[id] = new OmidInquiryItemResult
                 {
                     RequestId = id, State = state, Row = (JObject)row.DeepClone(),
                     ResponseJson = responseJson,
+                    InvoiceResponseJson = ForInvoice(root, row),
                     Message = state == "Accepted" ? null : hasErrors ? errors!.ToString(Formatting.None)
                         : state == "Failed" ? "امید صورتحساب را رد کرده است."
                         : "نتیجهٔ قطعی این صورتحساب هنوز دریافت نشده است."
                 };
             }
             return result;
+        }
+
+        private static string ForInvoice(JObject root, JObject? row)
+        {
+            // ردیف‌های کل گروه را برای هر فاکتور دوباره کپی نمی‌کنیم.
+            JObject CopyEnvelope(JObject source) => new(source.Properties()
+                .Where(property => property.Name != "data")
+                .Select(property => new JProperty(property.Name, property.Value.DeepClone())));
+            var response = CopyEnvelope(root);
+            var data = row == null ? new JArray() : new JArray(row.DeepClone());
+            if (root["data"] is JObject sourceEnvelope && sourceEnvelope["success"]?.Type == JTokenType.Boolean)
+            {
+                var envelope = CopyEnvelope(sourceEnvelope);
+                envelope["data"] = data;
+                response["data"] = envelope;
+            }
+            else response["data"] = data;
+            return response.ToString(Formatting.None);
         }
 
         private static bool HasContent(JToken? value) => value != null &&

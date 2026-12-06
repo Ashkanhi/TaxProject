@@ -85,7 +85,8 @@ public sealed class CustomerSettingsStore(
 
     public static string GetSettingTypeForService(string? service) => service?.Trim().ToUpperInvariant() switch
     {
-        "RIMA" or "RIMACALCULATE" => "Rima",
+        "RIMA" => "Rima",
+        "RIMACALCULATE" => "RimaCalculate",
         "OMID" => "Omid",
         "TAX" or "NEWTAX" => "Direct",
         "TIS" => "Public",

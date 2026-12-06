@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>راهنمای نصب سامانه مالیاتی</title><style>body{font-family:Tahoma,Arial,sans-serif;line-height:1.9;margin:32px auto;max-width:1000px;padding:0 24px;color:#15232f}h1{font-size:25px}h2{font-size:22px;margin-top:40px}p{margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #d9d9d9;padding:9px 12px;text-align:right;vertical-align:top;overflow-wrap:anywhere}th{background:#edf1f4}td:first-child{width:31%}pre{direction:ltr;text-align:left;background:#f5f6f7;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#235788}nav a{display:block}@media print{section{break-before:page}section:first-of-type{break-before:auto}nav{display:none}body{max-width:none;margin:0}tr{break-inside:avoid}h2{margin-top:0}}</style><body><h1>راهنمای نصب و موجودیت‌های دیتابیس</h1><nav>
+<a href="#s0">راهنمای نصب سامانه ارسال فاکتور به مالیات</a>
+<a href="#s1">۱. پیش‌نیازها و اطلاعات تحویل نصب</a>
+<a href="#s2">۲. ترتیب اجرای نصب و معیار پایان هر مرحله</a>
+<a href="#s3">۳. راه‌اندازی تنظیمات و اتصال‌ها</a>
+<a href="#s4">۴. تنظیمات اختصاصی سرویس‌ها</a>
+<a href="#s5">۵. جدول‌های مشترک کارتابل و خطا</a>
+<a href="#s6">۶. جدول‌های نتیجه ارسال و امید</a>
+<a href="#s7">۷. ویوهای مورد نیاز و وابستگی‌ها</a>
+<a href="#s8">۸. رویه اصلی و رویه‌های ثبت نتیجه</a>
+<a href="#s9">۹. SPهای قدیمی، مدل‌ها و وابستگی‌های فروش</a>
+<a href="#s10">۱۰. ترتیب اجرای اسکریپت‌ها و رفتار Setup</a>
+<a href="#s11">۱۱. ساخت خروجی و استقرار روی IIS</a>
+<a href="#s12">۱۲. مجوزها، پذیرش نصب و بازگشت</a>
+<a href="#s13">۱۳. رفع اشکال و منابع بررسی</a>
+</nav>
+<section id="s0"><h2>راهنمای نصب سامانه ارسال فاکتور به مالیات</h2>
+<p>برای نصب، ابتدا دیتابیس فروش و مسیر ورود فاکتور به کارتابل را آماده کنید، سپس تنظیمات مشتری و سرویس را وارد کنید و خروجی انتشار وب را روی سرور قرار دهید. آماده بودن صفحه وب به‌تنهایی به معنی آماده بودن ارسال و استعلام نیست.</p>
+<p>مبنای این سند، نسخه TaxWebAppCore8 با TargetFramework=net8.0، معماری x64 و AssemblyVersion=4.0.0.1 است. پروژه‌های قدیمی TaxServiceAndApp، TestTemp و سرویس‌های دیگر Solution هدف این نصب نیستند. اطلاعات از سورس فعلی محیط کار در ۲۰۲۶/۱۲/۰۶ استخراج شده‌اند؛ شناسه HEAD برابر 25ae108 است و محیط کار تغییرات ثبت‌نشده دارد.</p>
+<table><thead><tr><th>خروجی بسته</th><th>کاربرد</th></tr></thead><tbody>
+<tr><td>Installation-Guide.fa.docx</td><td>نسخه قابل ویرایش همین راهنما؛ شامل مراحل، جدول‌ها، ویوها، SPها و رفع اشکال.</td></tr>
+<tr><td>Installation-Guide.fa.html</td><td>نسخه راست‌به‌چپ قابل مشاهده و جست‌وجو در مرورگر.</td></tr>
+<tr><td>Database-Objects.json</td><td>فهرست موجودیت‌ها، توضیح، مسیر منبع، وابستگی و ستون‌های شناسایی‌شده.</td></tr>
+<tr><td>Database-Inventory.fa.html</td><td>نسخه قابل مطالعه فهرست موجودیت‌ها و مشخصات ستون‌ها در مرورگر.</td></tr>
+<tr><td>sql/00 ، sql/01 ، sql/02</td><td>بررسی ساختار دیتابیس برنامه، تنظیمات و استخراج وابستگی‌ها؛ فقط خواندن.</td></tr>
+<tr><td>sql/reference</td><td>نسخه بدون تغییر اسکریپت‌های اصلی پروژه و فهرست SHA-256 منابع؛ نیازمند تطبیق پیش از اجرا.</td></tr>
+<tr><td>templates</td><td>نمونه تنظیمات فاقد رمز یا اطلاعات واقعی مشتری.</td></tr>
+</tbody></table>
+<p>این بسته راهنمای آماده‌سازی و ابزار تشخیص است؛ نصب‌کننده کامل دیتابیس خالی نیست. GenerateModel.sql ریشه، تعریف جدول‌های نتیجه و شش SP قدیمی را دارد؛ تعریف چند رویه دیگر و منابع فروش باید از نصب معتبر تأمین شود. ساختار واقعی دیتابیس مشتری در این بررسی در دسترس نبوده است.</p>
+<p>دامنه نصب فعلی: دیتابیس فروش و اطلاعات عملیاتی برنامه عمدتاً مشترک‌اند. فقط مقصد TaxConfiguration می‌تواند مستقل باشد. فایل Docs/DatabaseSeparationChecklist.md برنامه آینده است و نباید به‌عنوان قابلیت اجراشده مبنای نصب قرار گیرد.</p>
+</section>
+<section id="s1"><h2>۱. پیش‌نیازها و اطلاعات تحویل نصب</h2>
+<table><thead><tr><th>مورد</th><th>آماده‌سازی لازم</th></tr></thead><tbody>
+<tr><td>سرور وب</td><td>Windows x64 با IIS؛ نصب Hosting Bundle متناظر با net8.0 و ASP.NET Core Module. ماشین ساخت به SDK سازگار با net8.0 نیاز دارد.</td></tr>
+<tr><td>SQL Server</td><td>دیتابیس معتبر فروش باران، دسترسی شبکه و حساب اختصاصی SQL. نسخه و Compatibility Level در محیط واقعی ثبت شوند؛ حداقل نسخه قطعی از سورس قابل تضمین نیست.</td></tr>
+<tr><td>فایل‌های ساخت</td><td>TaxWebAppCore8، ClsTools و NewTaxSdk؛ فایل محلی DLL/NPSDTOModels.dll نیز باید موجود باشد. مسیرهای پروژه را حفظ کنید.</td></tr>
+<tr><td>اطلاعات مشتری</td><td>نام مشتری، ServiceType، MEMORY_ID، TINS، سرور و نام دیتابیس، حساب SQL و مهلت اتصال.</td></tr>
+<tr><td>شبکه و زمان</td><td>دسترسی سرور اجرا به SQL و آدرس HTTPS سرویس منتخب؛ ساعت و منطقه زمانی سیستم بررسی شوند. امید در HttpClient از پروکسی سیستم استفاده نمی‌کند.</td></tr>
+<tr><td>فایل‌های مشتری</td><td>نسخه پشتیبان تنظیمات، کلید خصوصی یا گواهی لازم و مجوز خواندن حساب اجرای برنامه؛ کلید در wwwroot قرار نگیرد.</td></tr>
+<tr><td>پشتیبان</td><td>پشتیبان دیتابیس، پوشه انتشار قبلی، TaxConfiguration و فایل تنظیمات مشتری پیش از تغییر ساختار.</td></tr>
+</tbody></table>
+<p>مسئول نصب، مسئول دیتابیس و مسئول حساب سرویس باید پیش از اجرا مشخص باشند. در برگه تحویل، نام دیتابیس فروش، دیتابیس تنظیمات، مسیر انتشار، حساب Application Pool، میزبان سرویس و محل پشتیبان را ثبت کنید؛ رمز و کلید را در برگه عمومی ننویسید.</p>
+<p>وجود PackageReference برای Redis، RabbitMQ یا SQLite در csproj به‌تنهایی الزام نصب این سرویس‌ها را ثابت نمی‌کند. در Program.cs مسیر اصلی از حافظه داخلی برای cache و SQL Server برای داده‌های عملیاتی استفاده می‌کند. فایل App_Data/GeneralDb.sqlite در خروجی پروژه کپی می‌شود و هنگام بسته‌بندی باید وضعیت آن بررسی شود.</p>
+<p>منبع فنی پروژه: TaxWebAppCore8.csproj و Program.cs. جزئیات IIS بر اساس راهنمای Microsoft در بخش منابع آمده است؛ این سند گواهی پشتیبانی چرخه عمر نسخه چارچوب نیست.</p>
+</section>
+<section id="s2"><h2>۲. ترتیب اجرای نصب و معیار پایان هر مرحله</h2>
+<table><thead><tr><th>مرحله</th><th>کار و معیار پذیرش</th></tr></thead><tbody>
+<tr><td>۱ — ثبت وضع موجود</td><td>پشتیبان بگیرید؛ سرویس فعال و نسخه فایل‌ها را ثبت کنید؛ عملیات ارسال هم‌زمان در بازه ارتقا متوقف شود.</td></tr>
+<tr><td>۲ — بررسی دیتابیس فروش</td><td>sql/00 را با ServiceType صحیح اجرا کنید. نبودن یا نامرئی بودن اشیا، خطای کامپایل ویو و اختلاف ستون‌ها مشخص شوند.</td></tr>
+<tr><td>۳ — تأمین اشیای ناقص</td><td>GenerateModel و فایل‌های DBScript را با مدل تطبیق دهید؛ تعریف SPهای فاقد فایل و Trigger یا Job تغذیه TaxHistory از نصب مرجع تأمین شود.</td></tr>
+<tr><td>۴ — آماده‌سازی ساختار</td><td>ابتدا اشیای فروش، بعد جدول‌های داخلی، سپس ویوها و SPها آماده شوند. اسکریپت‌های قدیمی مستقیم روی دیتابیس مشتری اجرا نشوند.</td></tr>
+<tr><td>۵ — ورود تنظیمات اولیه</td><td>نمونه XML کامل شود یا TaxConfiguration از قبل مقداردهی شود. مقصد جدول تنظیمات و مقصد فاکتورها جداگانه بررسی شوند.</td></tr>
+<tr><td>۶ — ساخت و انتشار</td><td>پروژه وب را به‌تنهایی publish کنید؛ محتویات خروجی، تنظیمات Production و دسترسی فایل‌ها را بررسی کنید.</td></tr>
+<tr><td>۷ — راه‌اندازی و Setup</td><td>برنامه را اجرا، ابزارهای سیستم را باز و بررسی سرویس منتخب را انجام دهید. ایجاد خودکار برخی اشیا جایگزین بررسی کامل نیست.</td></tr>
+<tr><td>۸ — تحویل عملیاتی</td><td>کارتابل و جزئیات کنترل شوند؛ یک صورتحساب آزمایشی در محیط مجاز ارسال و تا پاسخ استعلام دنبال شود. نتیجه و روش بازگشت ثبت شوند.</td></tr>
+</tbody></table>
+<p>اسکریپت‌های این بسته به دیتابیس متصل نشده‌اند و هیچ تغییری روی SQL Server انجام نشده است. اسکریپت‌های تشخیص فقط جدول متغیر محلی و metadata می‌خوانند؛ SP تجاری را اجرا نمی‌کنند و ردیف فاکتور بازیابی نمی‌کنند.</p>
+<pre>sqlcmd -S SERVER -d SALES_DB -E -b -i Deployment\sql\00-Check-ApplicationDatabase.sql
+sqlcmd -S SERVER -d SETTINGS_DB -E -b -i Deployment\sql\01-Check-ConfigurationDatabase.sql</pre>
+<p>دستورهای بالا نمونه با احراز هویت ویندوز هستند. برای سنجش مجوز واقعی، همین فایل‌ها را با حساب اتصال برنامه در SSMS اجرا کنید؛ رمز SQL را در خط فرمان یا فایل عمومی قرار ندهید. خروجی چند مجموعه نتیجه دارد و نتیجه نهایی PASS صادر نمی‌کند.</p>
+</section>
+<section id="s3"><h2>۳. راه‌اندازی تنظیمات و اتصال‌ها</h2>
+<p>ترتیب شروع در Program.cs: مسیر Resources تعیین می‌شود؛ TaxConfigurationStore.Open جدول تنظیمات را باز می‌کند؛ BMain سرویس را از تنظیمات می‌سازد؛ سپس DatabaseStartupInitializer اجرا می‌شود. خطای تنظیمات می‌تواند قبل از دسترسی به صفحه ابزارها مانع بالا آمدن برنامه شود.</p>
+<table><thead><tr><th>مسیر</th><th>روش کار</th></tr></thead><tbody>
+<tr><td>نصب با XML اولیه</td><td>از templates/CustomerInformation.local.example.xml کپی خصوصی بسازید و همه REPLACEها را کامل کنید. آن را کنار خروجی برنامه در Resources/CustomerID/CustomerInformation.local.xml قرار دهید.</td></tr>
+<tr><td>مقصد جدول تنظیمات</td><td>ConnectionStrings:TaxConfiguration یا متغیر محیطی ConnectionStrings__TaxConfiguration مقصد SQL تنظیمات را مشخص می‌کند. اگر نبود، اتصال از XML فعال استخراج می‌شود.</td></tr>
+<tr><td>اولویت فایل</td><td>CustomerInformation.local.xml بر CustomerInformation.xml اولویت دارد؛ مسیر مبنا AppContext.BaseDirectory است، نه الزاماً پوشه جاری خط فرمان.</td></tr>
+<tr><td>ورود اولیه</td><td>فقط اگر جدول تنظیمات خالی باشد، داده XML وارد می‌شود. تعریف ConnectionString برای جدول خالی، نیاز به XML اولیه را حذف نمی‌کند.</td></tr>
+<tr><td>نصب بدون XML</td><td>ConnectionString مستقل و جدول از قبل پرشده لازم است؛ ServiceType معتبر و کلیدهای اتصال فاکتورها و سرویس فعال باید کامل باشند.</td></tr>
+<tr><td>اتصال فاکتورها</td><td>DataBaseServer، DbName، UserId، UserPass و ConnectionTimeOut داخل تنظیمات، اتصال داده عملیاتی را می‌سازند؛ DataBaseType معمول نصب باران برابر baran است.</td></tr>
+</tbody></table>
+<p>ساختار TaxConfiguration: کلید SettingKey از نوع nvarchar(128) با کلید اصلی و collation حساس به بایت Latin1_General_100_BIN2؛ مقدار SettingValue از نوع nvarchar(max)؛ دسته SettingType از نوع nvarchar(16). دسته‌ها Public، Omid، Rima، RimaCalculate و Direct هستند. مقدار ServiceType یکی از Omid، NewTax، Tax، Rima، RimaCalculate یا Tis است.</p>
+<p>برنامه فقط Public و دسته سرویس فعال را برای اجرا بارگذاری می‌کند. فرم /CustomerSettings با رمز SystemTools:Password قابل دسترسی است؛ تنظیمات محیطی معادل آن SystemTools__Password است. پس از ذخیره، Application Pool یا برنامه را راه‌اندازی مجدد کنید. تست اتصال فرم فقط SELECT 1 است و آماده بودن جدول‌ها یا اعتبار کلید سرویس را ثابت نمی‌کند.</p>
+<p>منبع: BI/TaxConfigurationStore.cs، BI/CustomerSettingsStore.cs و Docs/CustomerSettings.md. فایل نمونه appsettings این بسته را با حفظ تنظیمات Logging و SMTP نصب خود ادغام کنید؛ آن را بدون جایگزینی مقادیر نمونه فعال نکنید.</p>
+</section>
+<section id="s4"><h2>۴. تنظیمات اختصاصی سرویس‌ها</h2>
+<table><thead><tr><th>سرویس</th><th>کلیدها و کنترل نصب</th></tr></thead><tbody>
+<tr><td>Omid</td><td>OMID_API_URL، OMID_API_KEY، OMID_API_SECRET، OMID_AES_KEY_BASE64، OMID_AES_IV_BASE64، OMID_USERNAME و OMID_PASSWORD؛ همراه MEMORY_ID و TINS. کلید و IV باید Base64 معتبر مطابق قرارداد امید باشند.</td></tr>
+<tr><td>NewTax</td><td>NEWTAX_API_URL از نوع HTTPS، NEWTAX_PRIVATE_KEY_PATH، MEMORY_ID و TINS. فایل PEM از نوع PKCS#8 با BEGIN PRIVATE KEY؛ MEMORY_ID شامل ۶ حرف بزرگ لاتین یا رقم است. کلید عمومی متناظر در کارپوشه ثبت شود.</td></tr>
+<tr><td>Tax</td><td>API_URL، TokenType و فایل‌های کلید، گواهی یا کتابخانه توکن متناسب با روش انتخاب‌شده. FILE_CERTIFICATE، FILE_KEY_PRIVATE، LIBRARY_PATH، CertificateName و PASSWORD طبق قرارداد همین مشتری تکمیل شوند.</td></tr>
+<tr><td>RimaCalculate</td><td>API_URL عمومی، RIMA_V0_API_KEY و SBC در دسته RimaCalculate. آدرس حالت API Key باید HTTPS باشد؛ هدر احراز هویت X-Api-Key است.</td></tr>
+<tr><td>Rima</td><td>API_URL و اطلاعات احراز هویت متناسب با مسیر فعال ریما. سازگاری مسیر قدیمی با طبقه‌بندی تنظیمات باید پیش از تحویل بررسی شود.</td></tr>
+<tr><td>Tis</td><td>API_URL و اطلاعات قرارداد تیس؛ دسته بارگذاری فعلی Public است. وابستگی‌های قدیمی UV_TissInfo و گروه فاکتورها نیز بررسی شوند.</td></tr>
+</tbody></table>
+<p>نکته ریما: CertificateName، PASSWORD و FILE_KEY_PRIVATE در طبقه‌بندی فعلی Direct هستند و هنگام اجرای Rima و RimaCalculate بارگذاری نمی‌شوند. مسیر API Key ریما با محاسبه مستقل است؛ مسیر قدیمی بدون API Key به بررسی کد و تنظیمات مشترک نیاز دارد و آماده بودن آن در این راهنما تأیید نشده است.</p>
+<p>تست امید در فرم تنظیمات، با مقادیر موقت و بدون ذخیره، ورود سرویس را بررسی می‌کند و فاکتور ارسال نمی‌کند. تست موفق جای ذخیره و راه‌اندازی مجدد را نمی‌گیرد. نشانی نمونه service.omid.tax در فایل قدیمی نمونه، مبنای قطعی آدرس عملیاتی مشتری نیست؛ آدرس را از قرارداد معتبر بگیرید.</p>
+<p>هر جدول TaxConfiguration یک مجموعه تنظیمات فعال دارد. با تغییر مقادیر اتصال فاکتورها، خود جدول تنظیمات جابه‌جا نمی‌شود. اطلاعات هر مشتری و مسیر کلیدهای او را مستقل نگه دارید و نسخه پشتیبان جدول را به‌عنوان اطلاعات محرمانه نگهداری کنید.</p>
+</section>
+<section id="s5"><h2>۵. جدول‌های مشترک کارتابل و خطا</h2>
+<p>TaxHistory</p>
+<p>فهرست محلی فاکتورهای کارتابل و جمع مبالغ. ایجاد جدول به‌تنهایی فاکتور وارد نمی‌کند. تعریف فعلی در کاتالوگ امید؛ منبع تغذیه داده باید از نصب فروش مشخص شود.</p>
+<p>tTaxHistoryStateParallel</p>
+<p>آخرین وضعیت مشترک ارسال، خطاها، پیگیری و شناسه مالیاتی هر فاکتور. کاتالوگ امید تعریف فعلی دارد؛ اسکریپت شماره ۵ قدیمی ناسازگار است.</p>
+<p>tSendInvoiceTaxTissLog</p>
+<p>تلاش‌های ارسال، ترتیب تلاش، وضعیت، تاریخ و شناسه لاگ. DDL قدیمی موجود؛ نوع fInvoiceID و ستون fTaxID باید با مدل تطبیق داده شوند.</p>
+<p>tErrorsOfLog</p>
+<p>جزئیات خطاهای هر تلاش و ارتباط با fLogUID و fSendLogUID. اسکریپت شماره ۳؛ روی جدول موجود دوباره اجرا نشود.</p>
+<p>tTisTaxErrorType</p>
+<p>واژه‌نامه کد و شرح خطاهای مالیاتی. کاتالوگ امید یا اسکریپت شماره ۴؛ بدون اطلاعات ثابت اجباری در این راهنما.</p>
+<p>tEntityComments</p>
+<p>توضیحات کاربر برای یک موجودیت با شناسه، تاریخ و علامت حذف. اسکریپت شماره ۱؛ در برنامه از مدل Comment.cs استفاده می‌شود.</p>
+<p>شناسه منطقی فاکتور در مدل‌های TaxHistory، tTaxHistoryStateParallel و tSendInvoiceTaxTissLog از نوع Guid است. برای نصب تازه، قرارداد SQL باید uniqueidentifier باشد؛ فایل‌های قدیمی به‌ترتیب nvarchar(100) یا nvarchar(max) دارند. در ارتقا، مقادیر نامعتبر، NULLها و وابستگی‌ها پیش از تبدیل نوع بررسی شوند؛ تبدیل خودکار روی داده مشتری در این بسته انجام نمی‌شود.</p>
+<p>اسکریپت‌های قدیمی tTaxHistoryStateParallel و tSendInvoiceTaxTissLog ستون fTaxID را ندارند، ولی مدل فعلی از آن استفاده می‌کند. همچنین ساخت TaxHistory داده کارتابل را تولید نمی‌کند. مسیر درج و به‌روزرسانی آن باید با Trigger، Job یا SP موجود در نصب واقعی مشخص شود؛ در سورس فعلی مسیر قابل اتکای ایجاد این ردیف‌ها پیدا نشد.</p>
+<p>منابع: Models/DBScript فایل‌های ۱ تا ۶، Models/SharedDTO و BI/Omid/OmidSetupCatalog.cs. در Database-Objects.json ستون‌ها و مشخصات صریح مدل یا کاتالوگ ثبت شده‌اند؛ همه ارتباط‌های InvoiceId در این بخش الزاماً Foreign Key فیزیکی ندارند.</p>
+</section>
+<section id="s6"><h2>۶. جدول‌های نتیجه ارسال و امید</h2>
+<p>TaxGovermentInvoiceInfo</p>
+<p>نتیجه پذیرش ارسال: ReferenceNumber، InvoiceUniqueId، UId و Done. DDL در GenerateModel.sql ریشه موجود است؛ طول InvoiceUniqueId در جدول ۵۰ و پارامتر SP برابر ۱۰۰ است.</p>
+<p>TaxGovermentInvoiceFinal</p>
+<p>آخرین وضعیت، TaxId، LastRefrenceId و زمان آخرین بررسی. DDL و SP در GenerateModel.sql؛ نوع InvoiceId عمداً متنی است و در ابطال پسوند #R می‌گیرد.</p>
+<p>TaxGovermentSendLog</p>
+<p>پاسخ‌های استعلام، Json و پیوند با نتیجه ارسال. DDL در GenerateModel.sql؛ ستون ارتباط TaxGovermentInvoiceInfoId از نوع nchar(10) است، برخلاف کلید bigint جدول اصلی.</p>
+<p>OmidInvoiceSubmission</p>
+<p>رزرو فاکتور و وضعیت امید، RequestId، TrackingId، خطا و آخرین استعلام. ساخت از Setup امید؛ ارتقای ستون‌ها با اسکریپت‌های امید و بررسی ساختار.</p>
+<p>OmidApiAttemptLog</p>
+<p>ثبت Operation، Endpoint، HTTP status، Outcome و خطای تلاش ارتباط. ساخت در Setup امید یا راه‌اندازی؛ ایندکس InvoiceId و CreatedUtc DESC دارد.</p>
+<p>کلید اصلی OmidInvoiceSubmission برابر InvoiceId از نوع uniqueidentifier است. RequestId و TrackingId هر دو nvarchar(100) و دو مفهوم جدا هستند؛ استعلام به RequestId نیاز دارد. State از نوع nvarchar(20) است و CreatedUtc و UpdatedUtc مقدار پیش‌فرض SYSUTCDATETIME دارند. ستون‌های LastErrorStage، LastInquiryResponseJson و LastInquiryUtc برای تشخیص خطا و آخرین پاسخ لازم‌اند.</p>
+<p>ایندکس IX_OmidApiAttemptLog_InvoiceId_CreatedUtc بر InvoiceId و CreatedUtc نزولی تعریف شده است. وضعیت‌های Prepared، Sending، Pending، Accepted، Failed و Unknown در منطق فعلی امید دیده می‌شوند. رکوردهای در انتظار یا نامشخص را برای آزاد کردن ارسال مجدد حذف نکنید؛ شناسه پیگیری و پاسخ واقعی باید تعیین تکلیف شوند.</p>
+<p>GenerateModel دو جدول TaxGovermentInoiceDetailLog و TaxGovermentInoiceHeaderLog با املای Inoice دارد؛ نام دومی با مدل TaxGovermentInvoiceHeaderLog یکسان نیست. TaxGovermentSettingInfo نیز در GenerateModel تعریف شده و SP قدیمی TaxGovermentLastRefrenceId از آن زمان انتظار می‌خواند؛ جای TaxConfiguration را نمی‌گیرد. ستون‌های Url و Tins مدل در این DDL قدیمی وجود ندارند.</p>
+</section>
+<section id="s7"><h2>۷. ویوهای مورد نیاز و وابستگی‌ها</h2>
+<table><thead><tr><th>ویو</th><th>هدف و پیش‌نیاز</th></tr></thead><tbody>
+<tr><td>vw_TaxGovermentInvoiceHeaderForShow</td><td>کارتابل ارسال و فیلتر تاریخ دقیق InvoiceDate؛ وابسته به TaxHistory, tTaxHistoryStateParallel, SaleInvoiceCustomField, SaleInvoice. تعریف فعلی در OmidSetupCatalog؛ فایل شماره ۹ فاقد InvoiceDate و fTaxID است.</td></tr>
+<tr><td>vwTaxHistory</td><td>تاریخچه و شماره پیگیری برای استعلام؛ وابسته به TaxHistory, tTaxHistoryStateParallel. فایل شماره ۸ فاقد fTaxID مورد انتظار مدل است؛ نوع fInvoiceID خروجی نیز بررسی شود.</td></tr>
+<tr><td>vwTaxSendHistory</td><td>تاریخچه ارسال همراه با خطا و اطلاعات کارتابل؛ وابسته به tSendInvoiceTaxTissLog, TaxHistory, tErrorsOfLog, tTisTaxErrorType. فایل شماره ۷ فاقد fTaxID مدل است؛ نوع fInvoiceID خروجی با مدل string تطبیق داده شود.</td></tr>
+<tr><td>UV_TaxInfo_BulkSale</td><td>خروجی مالیاتی اسناد عمده؛ حتی شاخه عمده SP به آن وابسته است؛ وابسته به StockDocument, StockDocumentLineItem, ThirdPartyView, CustomerView, SupplierView, EmployeeView, ItemDepartmentAssignmentView, Item, ItemCustomField, SaleInvoiceTaxReference. تعریف موجود است؛ ساختار واقعی فروش و خروجی کامل با شاخه UNION ALL تطبیق داده شود.</td></tr>
+<tr><td>UV_TissInfo</td><td>خروجی مالیاتی مسیر تیس و شاخه عمده؛ وابسته به SaleInvoice, SaleInvoiceLineItem, SaleInvoiceCustomField, Uv_TissInvoice, Item, ItemCustomField, CustomerView, InvoiceType, UV_TaxInfo_BulkSale. تعریف در Script موجود؛ وابستگی‌های فروش باید قبل از آن آماده باشند.</td></tr>
+</tbody></table>
+<p>برای کارتابل، تعریف فعلی OmidSetupCatalog از SaleInvoice نیز می‌خواند و ستون‌های InvoiceDate و fTaxID را برمی‌گرداند. فایل vw_TaxGovermentInvoiceHeaderForShow-9.sql قدیمی این دو ستون را ندارد. DBBridge برای فیلتر تاریخ از InvoiceDate استفاده می‌کند؛ نبود این ستون می‌تواند حتی با وجود ویو، فهرست را خراب کند.</p>
+<p>در vwTaxHistory مدل، fInvoiceID از نوع string است، درحالی‌که مدل جدول وضعیت Guid است. مدل vwTaxSendHistory نیز fInvoiceID را string می‌داند. پس از اصلاح نوع شناسه جدول، نوع خروجی ویوها باید صریحاً با مدل‌ها تطبیق داده شود. تغییر نوع جدول بدون بررسی خروجی ویو کافی نیست.</p>
+<p>وابستگی UV_TaxInfo_BulkSale از داخل UNION ALL رویه جزئیات وجود دارد؛ استفاده نکردن از فروش عمده لزوماً نیاز به تعریف این ویو را حذف نمی‌کند. ستون‌های شاخه عمده از فایل مرجع SP در فهرست JSON استخراج شده‌اند.</p>
+</section>
+<section id="s8"><h2>۸. رویه اصلی و رویه‌های ثبت نتیجه</h2>
+<table><thead><tr><th>رویه</th><th>قرارداد و تأمین</th></tr></thead><tbody>
+<tr><td>Usp_TaxCartable_DetailInfo</td><td>سه پارامتر به ترتیب @InvoiceID از نوع uniqueidentifier، @BookerStoreID از نوع int و @BookerWorkstationID از نوع int. خروجی شامل فیلدهای سربرگ، کالا، مبالغ و مالیات است؛ خواندن فاکتور باید با همین سه شناسه کنترل شود.</td></tr>
+<tr><td>TaxGovermentSaveInvoiceInsert</td><td>پنج پارامتر در GenerateModel.sql: InvoiceId از نوع uniqueidentifier و ReferenceNumber، Status، InvoiceUniqueId و UId متنی. شرط OR 1=1 در تعریف قدیمی، هر بار رکورد جدید درج می‌کند.</td></tr>
+<tr><td>TaxGovermentInvoiceFinalInsertUpdate</td><td>شش پارامتر در GenerateModel.sql: InvoiceId، LastStatus، Done، TaxId، LastRefrenceId و Cancel. دو پارامتر Done و Cancel از نوع bit هستند؛ ابطال با پسوند #R در InvoiceId ثبت می‌شود.</td></tr>
+<tr><td>TaxGovermentSaveInvoiceLogInsert</td><td>پنج آرگومان: ReferenceNumber، Status، UId، Data و PacketType. تعریف در DatabaseStartupInitializer موجود است؛ رویه نتیجه استعلام را در TaxGovermentSendLog ثبت می‌کند.</td></tr>
+</tbody></table>
+<p>طول InvoiceUniqueId در جدول GenerateModel برابر ۵۰ و پارامتر SP برابر ۱۰۰ است؛ LastStatus و TaxId نیز در جدول ۵۰ و در SP ثبت نهایی ۱۰۰ هستند. پیش از نصب این اختلاف‌ها با داده واقعی تطبیق داده شوند. برای رویه‌های فاقد DDL، تعداد آرگومان فقط از فراخوانی معلوم است. فایل sql/02 برای مقایسه تعریف مستقر با مرجع است.</p>
+<p>اسکریپت مرجع Usp_TaxCartable_DetailInfo-10.sql به‌صورت EmbeddedResource با نام OmidSetup.Detail.sql در پروژه وارد شده است. نسخه Script/Usp_TaxCartable_DetailInfo_Fixed.sql نیز وجود دارد، اما صرف نام Fixed نشان نمی‌دهد همین نسخه در خروجی فعال است. نسخه مستقر، نسخه تعبیه‌شده و DDL مرجع را مقایسه کنید.</p>
+<p>در SQL مرجع و ویوی عمده مقدار ثابت tins و تنظیمات زمانی دیده می‌شود. امید و NewTax شماره اقتصادی را از تنظیمات جایگزین می‌کنند؛ رفتار سایر سرویس‌ها باید با خروجی واقعی کنترل شود. شناسه اقتصادی، سریال، تاریخ، واحد پول و جمع مالیات هر مشتری را پیش از ارسال اول تأیید کنید.</p>
+</section>
+<section id="s9"><h2>۹. SPهای قدیمی، مدل‌ها و وابستگی‌های فروش</h2>
+<table><thead><tr><th>نام</th><th>کاربرد و وضعیت</th></tr></thead><tbody>
+<tr><td>TaxGovermentGetListInvoiceHeaderForShow</td><td>سربرگ نمایش جزئیات؛ قرارداد Consts دارای ۹ آرگومان است. DDL پیدا نشد؛ GetInvoice فعلی فقط یک ورودی به string.Format می‌دهد و نیاز به بررسی کد دارد.</td></tr>
+<tr><td>TaxGovermentGetInvoiceDetailForShow</td><td>اقلام نمایشی یک فاکتور. DDL پیدا نشد؛ یک ورودی InvoiceID در فراخوانی.</td></tr>
+<tr><td>TaxGovermentGetInvoiceGroupHeaderForSend</td><td>سربرگ فاکتورهای گروهی بر اساس نوع و شناسه. DDL پیدا نشد؛ فراخوانی فعال در GetGroupOfInvoiceForSend.</td></tr>
+<tr><td>TaxGovermentGetInvoiceDetailForSend</td><td>اقلام ارسال در مسیر گروهی قدیمی. تعریف موجود دو پارامتر دارد، اما فراخوانی گروهی فعلی سه آرگومان می‌دهد.</td></tr>
+<tr><td>TaxGovermentLastRefrenceId</td><td>آخرین پیگیری ناتمام؛ خروجی مورد انتظار LastRefrenceId. تعریف موجود؛ زمان انتظار از TaxGovermentSettingInfo خوانده می‌شود و نبود ردیف آن باید بررسی شود.</td></tr>
+<tr><td>TaxGovermentGetInvoiceHeaderForSend</td><td>سربرگ ارسال در قرارداد قبلی. تعریف دوپارامتری است؛ ثابت قبلی سه آرگومان دارد. نیاز مسیر فعال جدا بررسی شود.</td></tr>
+<tr><td>TaxGovermentGetInvoiceGroupingDetailForSend</td><td>قرارداد قدیمی اقلام گروهی. مرجع قدیمی؛ پیش‌نیاز قطعی همه نصب‌ها نیست.</td></tr>
+</tbody></table>
+<p>در DBBridge.GetInvoice، ثابت TaxGovermentGetListInvoiceHeaderForShow دارای ۹ جایگاه قالب است ولی string.Format فقط InvoiceID دریافت می‌کند. این مورد یک اشکال کد یا قرارداد است و با ساختن SP برطرف نمی‌شود. نمایش جزئیات در مسیر مربوط باید در پذیرش نصب بررسی و جداگانه اصلاح شود.</p>
+<p>منابع فروش شامل Store، SaleInvoice، SaleInvoiceCustomField، SaleInvoiceLineItem، StockDocument، StockDocumentLineItem، Item، ItemCustomField، Department و SaleInvoiceTaxReference و ویوهای CustomerView، ItemDepartmentAssignmentView، ThirdPartyView، SupplierView و EmployeeView است. SPهای قدیمی GenerateModel به ItemForMobileView و Calendar نیز وابسته‌اند؛ مسیر تیس Uv_TissInvoice و InvoiceType را می‌خواهد.</p>
+<p>منابع فروش باید از بسته اصلی فروش تأمین شوند. مدل‌های Store و برخی مدل‌های قدیمی ستون‌های بیشتری از حداقل بررسی Setup دارند؛ سبز شدن چند ستون حداقلی، سازگاری کل دیتابیس فروش را اثبات نمی‌کند. SaleInvoiceInfo، SaleInvoiceView، UV_TaxInfo، Uv_TaxInvoice و UV_TaxSaleInvocie به‌عنوان مدل‌های قدیمی در JSON ثبت شده‌اند و الزام عمومی نصب محسوب نشده‌اند.</p>
+</section>
+<section id="s10"><h2>۱۰. ترتیب اجرای اسکریپت‌ها و رفتار Setup</h2>
+<table><thead><tr><th>ترتیب</th><th>اقدام</th></tr></thead><tbody>
+<tr><td>الف — منابع فروش</td><td>جدول‌ها و ویوهای استاندارد باران و وابستگی‌های عمده را آماده کنید. با sql/02 وابستگی‌های انتقالی و Triggerها را استخراج کنید.</td></tr>
+<tr><td>ب — جدول‌های داخلی</td><td>پس از تطبیق مدل، ساخت tEntityComments، tSendInvoiceTaxTissLog، tErrorsOfLog، tTisTaxErrorType، tTaxHistoryStateParallel و TaxHistory؛ نسخه شماره‌دار قدیمی مبنای اجرای بی‌بررسی نیست.</td></tr>
+<tr><td>پ — ثبت نتیجه</td><td>برای سرویس‌های مربوط، جدول‌های InvoiceInfo، InvoiceFinal و SendLog و SPهای ثبت را از GenerateModel پس از تطبیق آماده کنید؛ نام کامل با پیشوند TaxGoverment است.</td></tr>
+<tr><td>ت — ویو و جزئیات</td><td>ویو عمده، سه ویوی کارتابل و تاریخچه و SP جزئیات بعد از منابعشان ساخته شوند؛ ستون‌ها و نوع خروجی‌ها با مدل فعلی تطبیق داده شوند.</td></tr>
+<tr><td>ث — امید</td><td>OmidInvoiceSubmission و OmidApiAttemptLog را از Setup امید بسازید؛ برای نصب موجود اسکریپت‌های AddRequestId و AddInquiryAndAttemptLogs را با پیش‌شرط آن‌ها بررسی کنید.</td></tr>
+<tr><td>ج — تنظیمات</td><td>TaxConfiguration را در مقصد تنظیمات آماده کنید. اسکریپت TaxConfiguration-RimaCalculateSettingType.sql فقط ارتقای جدول موجود است و نصب اولیه محسوب نمی‌شود.</td></tr>
+</tbody></table>
+<p>فایل‌های شماره‌دار Models/DBScript دارای USE [RWP_Sale_DB] هستند؛ مقصد را پیش از اجرا اصلاح کنید. فایل‌های ویو و SP از ALTER استفاده می‌کنند و برای شیء ناموجود قابل اجرا نیستند. جداول با CREATE ساخته می‌شوند و اجرای دوباره روی شیء موجود خطا می‌دهد. گزینه OPTIMIZE_FOR_SEQUENTIAL_KEY در اسکریپت‌های قدیمی با نسخه SQL مقصد بررسی شود.</p>
+<p>GenerateModel نیز نصب‌کننده قابل اجرای مجددِ تضمین‌شده نیست: شرط نام ثابت برای DEFAULT بی‌نام LastResponseCheckTime می‌تواند در اجرای بعدی دوباره ADD کند؛ SPهای سربرگ و اقلام قدیمی دو پارامتر دارند، درحالی‌که ثابت‌های برنامه سه آرگومان می‌دهند. نسخه اصلی همه فایل‌های SQL در sql/reference با مسیر منبع حفظ شده است.</p>
+<p>/OmidSetup فقط وقتی سرویس فعال Omid باشد در دسترس است. از تعاریف محدود کاتالوگ، اشیای مفقود را پس از بررسی وابستگی می‌سازد؛ شیء موجود ناسازگار را خودکار ALTER نمی‌کند. /NewTaxSetup فقط بررسی می‌کند و هیچ جدول یا رویه‌ای ایجاد نمی‌کند. هر دو صفحه با رمز ابزارهای سیستم محافظت می‌شوند.</p>
+<p>DatabaseStartupInitializer فقط رویه SaveInvoiceLog را در صورت نبودن و جدول OmidApiAttemptLog و بعضی ستون‌های امید را تضمین می‌کند؛ خطاها را لاگ می‌کند و ممکن است برنامه ادامه یابد. EnsureDatabaseSchema در NPSGeneralContext عملاً شامل کدهای کامنت‌شده است؛ از راه‌اندازی برنامه انتظار نصب کامل دیتابیس نداشته باشید.</p>
+</section>
+<section id="s11"><h2>۱۱. ساخت خروجی و استقرار روی IIS</h2>
+<p>از ریشه مخزن، پروژه وب اصلی را منتشر کنید. مسیر نمونه خروجی باید یک پوشه جدید و خالی باشد؛ تنظیمات و دیتابیس محلی مشتری را با انتشار نسخه جدید بازنویسی نکنید.</p>
+<pre>dotnet restore .\TaxWebAppCore8\TaxWebAppCore8.csproj
+dotnet publish .\TaxWebAppCore8\TaxWebAppCore8.csproj -c Release -r win-x64 --self-contained false -o .\artifacts\install-publish</pre>
+<p>فرمان‌ها دستور نصب برای اپراتور هستند و در تهیه این راهنما اجرا نشده‌اند. برای بررسی خروجی، TaxWebAppCore8.dll، فایل‌های deps.json و runtimeconfig.json، web.config، wwwroot، کتابخانه‌های وابسته، Resources/CustomerID و App_Data/GeneralDb.sqlite را کنترل کنید. SDK جدیدتر روی ماشین ساخت به‌تنهایی به معنی وجود Runtime 8 روی سرور نیست.</p>
+<table><thead><tr><th>تنظیم</th><th>اقدام استقرار</th></tr></thead><tbody>
+<tr><td>IIS و Hosting Bundle</td><td>IIS و ASP.NET Core Module را آماده کنید؛ اگر Hosting Bundle قبل از IIS نصب شده، طبق راهنمای Microsoft آن را repair کنید.</td></tr>
+<tr><td>Application Pool</td><td>یک Pool اختصاصی با No Managed Code و Enable 32-Bit Applications=False برای خروجی x64؛ حساب اجرا و مجوزها مشخص باشند.</td></tr>
+<tr><td>مسیر و HTTPS</td><td>Physical Path روی پوشه خروجی publish، Binding و گواهی HTTPS معتبر و محیط Production تنظیم شوند. AllowedHosts با میزبان واقعی هماهنگ شود.</td></tr>
+<tr><td>مجوز فایل</td><td>حساب Pool روی فایل‌های اجرا و تنظیمات دسترسی خواندن و روی پوشه Logs و محل لازم برای لاگ دسترسی نوشتن داشته باشد. کلید PEM خارج از wwwroot فقط قابل خواندن برای حساب مجاز باشد.</td></tr>
+<tr><td>تنظیمات مشتری</td><td>فایل local و appsettings.Production.json را از نمونه خصوصی کامل کنید؛ تنظیمات واقعی مشتری همراه خروجی عمومی توزیع نشوند.</td></tr>
+<tr><td>اجرای آزمایشی</td><td>پیش از باز کردن دسترسی عمومی، شروع برنامه، لاگ و صفحه تنظیمات بررسی شوند. restart پس از تغییر سرویس یا اتصال لازم است.</td></tr>
+</tbody></table>
+<p>Quartz همراه برنامه اجرا می‌شود: NightlyJob هر روز ساعت ۶ و MonthlyEmailJob با وجود نامش هر دوشنبه ساعت ۱۲ اجرا می‌شود. در کد TimeZone صریح تعیین نشده و زمان سرور ملاک بررسی نصب است. ایمیل مقصد در MonthlyEmailJob ثابت است؛ پیش از فعال شدن SMTP مقصد و قرارداد SSL را کنترل کنید. برای امید، فراخوانی عمومی استعلام NightlyJob در BMain هنوز خطای «پیاده‌سازی نشده» دارد و جای استعلام اختصاصی امید نیست.</p>
+</section>
+<section id="s12"><h2>۱۲. مجوزها، پذیرش نصب و بازگشت</h2>
+<p>مجوز نصب و مجوز اجرای روزمره را برای هر دیتابیس جدا بررسی کنید. ساخت اولیه ممکن است به CREATE TABLE، CREATE VIEW، CREATE PROCEDURE و ALTER روی schema یا جدول مربوط نیاز داشته باشد؛ حساب اجرا باید SELECT منابع فروش، خواندن و نوشتن جدول‌های وضعیت، خطا و تنظیمات و EXECUTE روی رویه‌های فعال را داشته باشد. نیاز DDL زمان راه‌اندازی فعلی را پیش از محدود کردن حساب آزمایش کنید.</p>
+<table><thead><tr><th>کنترل پذیرش</th><th>نتیجه مورد انتظار</th></tr></thead><tbody>
+<tr><td>تنظیمات</td><td>sql/01 روی مقصد درست؛ ServiceType معتبر؛ SettingType با طول کافی؛ رمز ابزارها فعال؛ تنظیمات پس از restart حفظ شوند.</td></tr>
+<tr><td>ساختار</td><td>sql/00 و Setup سرویس بدون موجودیت مفقود، نوع نادرست، ستون جاافتاده یا خطای کامپایل؛ خروجی چندمجموعه‌ای کامل بررسی شود.</td></tr>
+<tr><td>داده و کارتابل</td><td>فاکتور مشخص با StoreID و BookerWorkstationID واقعی دیده شود؛ فاکتور تازه از مسیر معتبر به TaxHistory وارد شود و فیلتر تاریخ درست باشد.</td></tr>
+<tr><td>جزئیات و JSON</td><td>شناسه کالا، سریال، مرجع اصلاح یا برگشت، TINS، تاریخ و جمع مبالغ با فاکتور فروش مطابقت داشته باشند.</td></tr>
+<tr><td>ارسال و استعلام</td><td>در محیط آزمایشی مجاز یک فاکتور ارسال شود؛ شناسه‌ها و نتیجه در SQL ثبت و بعد از restart قابل استعلام باشند. تست اتصال به‌تنهایی کافی نیست.</td></tr>
+<tr><td>جلوگیری از تکرار</td><td>پاسخ نامشخص و قطع ارتباط با بررسی شناسه قبلی پیگیری شوند؛ فاکتور پذیرفته‌شده یا در انتظار دوباره ارسال نشود.</td></tr>
+<tr><td>تحویل</td><td>نام سرور و دیتابیس، مسیر خروجی، نسخه، سرویس فعال، زمان نصب، نتایج کنترل و محل پشتیبان ثبت شوند.</td></tr>
+</tbody></table>
+<p>برای بازگشت، عملیات هم‌زمان ارسال و استعلام را متوقف و نسخه قبلی فایل‌ها و تنظیمات را طبق برنامه تغییر بازگردانید. اگر بعد از پشتیبان، ارسال جدیدی به سرویس بیرونی انجام شده است، بازگرداندن کورکورانه دیتابیس می‌تواند شناسه پیگیری را حذف کند؛ ابتدا سوابق جدید و وضعیت بیرونی تطبیق داده شوند. ساختار ارتقایافته را صرفاً با جایگزینی DLL معکوس‌شده فرض نکنید.</p>
+<p>پذیرش نهایی این سند وابسته به اجرای کنترل‌ها روی محیط مقصد است. در این بررسی به SQL Server یا سرویس مالیاتی مشتری وصل نشده‌ایم، publish عملیاتی اجرا نشده و ارسال آزمایشی انجام نشده است.</p>
+</section>
+<section id="s13"><h2>۱۳. رفع اشکال و منابع بررسی</h2>
+<table><thead><tr><th>نشانه</th><th>بررسی پیشنهادی</th></tr></thead><tbody>
+<tr><td>خطا پیش از باز شدن سایت</td><td>ConnectionString تنظیمات، وجود XML اولیه برای جدول خالی، مجوز SQL و معتبر بودن ServiceType را بررسی کنید.</td></tr>
+<tr><td>صفحه باز است ولی فاکتور نیست</td><td>لاگ را بررسی کنید؛ DBBridge بعضی خطاها را ثبت و فهرست خالی برمی‌گرداند. پر بودن TaxHistory، StoreID و InvoiceDate در ویو کنترل شوند.</td></tr>
+<tr><td>خطای Guid یا ستون ناموجود</td><td>نوع شناسه در جدول‌های قدیمی، fTaxID و InvoiceDate در ویوها و قرارداد خروجی EF بررسی شوند.</td></tr>
+<tr><td>Setup با ۴۰۴</td><td>ServiceType با صفحه هماهنگ نیست؛ OmidSetup فقط امید و NewTaxSetup فقط NewTax است.</td></tr>
+<tr><td>ورود ابزارها ممکن نیست</td><td>SystemTools:Password در تنظیمات محیط واقعی باید مقدار داشته باشد؛ پس از تغییر آن restart و ورود دوباره انجام شود.</td></tr>
+<tr><td>امید وارد می‌شود ولی استعلام ندارد</td><td>RequestId با TrackingId اشتباه نشود؛ ستون‌های مهاجرت و LastInquiryResponseJson و لاگ تلاش API بررسی شوند.</td></tr>
+<tr><td>ریما بدون کلید خطای ورود دارد</td><td>مسیر قدیمی و مشکل دسته‌بندی Direct کلیدهای مشترک را بررسی کنید؛ تغییر رمز به‌تنهایی ممکن است کافی نباشد.</td></tr>
+<tr><td>خطای نمایش جزئیات قدیمی</td><td>قرارداد ۹ آرگومانی سربرگ در برابر فراخوانی تک‌ورودی DBBridge.GetInvoice نیاز به اصلاح جداگانه دارد.</td></tr>
+</tbody></table>
+<p>منابع اصلی: GenerateModel.sql و Script در ریشه؛ Program.cs؛ BI/TaxConfigurationStore.cs؛ BI/CustomerSettingsStore.cs؛ Models/DBContextMedels/DatabaseStartupInitializer.cs؛ BI/Omid/OmidSetupCatalog.cs و OmidSetupService.cs؛ BI/NewTax/NewTaxSetupCatalog.cs و NewTaxSetupService.cs؛ Models/DBContextMedels/DBBridge.cs؛ BI/Query/Consts.cs؛ Models/DBScript؛ Docs/CustomerSettings.md و Docs/NewTax.md در TaxWebAppCore8.</p>
+<p>راهنمای رسمی استقرار IIS: <a href="https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-10.0">https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-10.0</a></p>
+<p>نحو CREATE OR ALTER VIEW و الزام شروع batch مستقل: <a href="https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=sql-server-ver17">https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=sql-server-ver17</a></p>
+<p>برای اطلاعات جزئی ستون‌ها و وضعیت تأمین هر موجودیت، Database-Objects.json را کنار این سند نگه دارید. مشخصات CLR در این فایل، جایگزین DDL نهایی دیتابیس و بررسی کلیدها، قیود، ایندکس‌ها و Triggerهای محیط مقصد نیست.</p>
+</section>
+</body></html>

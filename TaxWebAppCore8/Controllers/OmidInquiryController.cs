@@ -151,7 +151,7 @@ namespace TaxWebAppCore8.Controllers
             {
                 var row = await store.GetAsync(id, cancellationToken);
                 if (row == null) continue;
-                data.Add(new { row.InvoiceId, row.State, row.LastError, row.LastInquiryUtc,
+                data.Add(new { row.InvoiceId, row.RequestId, row.State, row.LastError, row.LastInquiryUtc,
                     row.LastInquiryResponseJson, InquiryPhase = queue.GetPhase(id) });
             }
             return Json(new { success = true, data });

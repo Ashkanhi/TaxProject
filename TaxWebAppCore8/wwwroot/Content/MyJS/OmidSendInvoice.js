@@ -981,7 +981,7 @@ function SelectAndUnSelectAll(typ) {
     }
 }
 async function getAllInvoiceList(trackOperation) {
-
+    var shouldTrack = trackOperation !== false;
     try {
         //var filter = CreateFilter();
         var filter = {
@@ -995,13 +995,13 @@ async function getAllInvoiceList(trackOperation) {
         };
         $('#waiting').show();
         setButtonsDesible(true);
-        var shouldTrack = trackOperation !== false;
         var operationId = shouldTrack
             ? await TaxOperationStatus.begin(connection1, 'فراخوانی فاکتورها', 0)
             : null;
-        $.ajax({
+        await $.ajax({
             url: '/SendInvoice/GetAllInvoice',
             type: 'POST',
+            timeout: 120000,
             data: {
                 searchFilter: filter
             },
@@ -1062,7 +1062,8 @@ async function getAllInvoiceList(trackOperation) {
         $('#waiting').hide();
         setButtonsDesible(false);
         OnchangeStat();
-        TaxOperationStatus.fail('فراخوانی فاکتورها ناموفق بود', { message: errgetAllInvoiceList.message || 'فاکتورها بارگذاری نشدند.' });
+        if (shouldTrack)
+            TaxOperationStatus.fail('فراخوانی فاکتورها ناموفق بود', { operationId: operationId, message: errgetAllInvoiceList.message || 'فاکتورها بارگذاری نشدند.' });
     }
 }
 function CreateFilter() {
@@ -1376,7 +1377,7 @@ function setButtonsDesible(value) {
 }
 
 // تمام فاکتورهای انتخاب‌شده را از مسیر مستقل امید ارسال می‌کند.
-// هر درخواست حداکثر ۱۰۰ فاکتور دارد و درخواست‌ها پشت سر هم اجرا می‌شوند.
+// همهٔ انتخاب‌ها در یک درخواست گروهی ارسال می‌شوند و به درخواست تکی تقسیم نمی‌شوند.
 async function sendSelectedInvoicesToOmid() {
     if (omidSendInProgress) return;
 
@@ -1384,6 +1385,10 @@ async function sendSelectedInvoicesToOmid() {
 
     if (selectedRows.length === 0) {
         alert('ابتدا حداقل یک فاکتور انتخاب کنید.');
+        return;
+    }
+    if (selectedRows.length > 100) {
+        alert('در هر ارسال گروهی حداکثر ۱۰۰ فاکتور انتخاب کنید؛ هیچ فاکتوری ارسال نشد.');
         return;
     }
 
@@ -1426,51 +1431,64 @@ async function sendSelectedInvoicesToOmid() {
 
     var pendingTotal = 0;
     var requestStarted = false;
+    var operationId = null;
 
     try {
-        for (var offset = 0; offset < requests.length; offset += 100) {
-            var batch = requests.slice(offset, offset + 100);
-            requestStarted = true;
-
-            var response = await $.ajax({
-                url: '/OmidSendInvoice/SendSelectedInvoices',
-                type: 'POST',
-                contentType: 'application/json; charset=utf-8',
-                data: JSON.stringify(batch)
+        operationId = await TaxOperationStatus.begin(null, 'ارسال گروهی صورتحساب به امید', requests.length);
+        TaxOperationStatus.update('ارسال گروهی صورتحساب به امید', {
+            operationId: operationId,
+            message: 'در حال آماده‌سازی اطلاعات ' + requests.length +
+                ' فاکتور و ارسال آن‌ها در یک درخواست گروهی؛ خواندن اطلاعات دیتابیس ممکن است زمان ببرد.',
+            processed: 0, total: requests.length, succeeded: 0, failed: 0
+        });
+        requestStarted = true;
+        var response = await $.ajax({
+            url: '/OmidSendInvoice/SendSelectedInvoices',
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            timeout: Math.max(300000, requests.length * 120000 + 240000),
+            data: JSON.stringify(requests)
+        });
+        pendingTotal = Number(response && response.pendingCount || 0);
+        if (!response || response.success !== true || pendingTotal !== requests.length) {
+            TaxOperationStatus.fail('نتیجهٔ ارسال گروهی نیاز به بررسی دارد', {
+                operationId: operationId,
+                message: (response && response.message ? response.message : 'رسید معتبر برای همهٔ فاکتورها دریافت نشد.') +
+                    '\nتعداد رسیدهای Pending ثبت‌شده: ' + pendingTotal +
+                    '\nبدون بررسی وضعیت، دوباره ارسال نکنید.',
+                processed: Math.min(requests.length, pendingTotal + Number(response && response.errorCount || 0)),
+                total: requests.length, succeeded: pendingTotal, failed: Number(response && response.errorCount || 0)
             });
-
-            pendingTotal += Number(response && response.pendingCount || 0);
-
-            // اگر نتیجهٔ یک دسته نامشخص شد، دستهٔ بعدی را نمی‌فرستیم.
-            if (!response || response.success !== true) {
-                alert(
-                    'ارسال در دستهٔ شروع‌شونده از فاکتور ' + (offset + 1) +
-                    ' متوقف شد.\n' +
-                    (response && response.message ? response.message : 'نتیجه مشخص نیست.') +
-                    '\nتعداد Pending تا این لحظه: ' + pendingTotal +
-                    '\nبدون بررسی وضعیت، دوباره ارسال نکنید.'
-                );
-                return;
-            }
+            return;
         }
 
-        alert('درخواست ارسال ' + pendingTotal +
-            ' فاکتور پذیرفته شد.\nنتیجهٔ نهایی را بعداً استعلام کنید.');
+        TaxOperationStatus.complete('ارسال گروهی به امید تکمیل شد', {
+            operationId: operationId,
+            message: 'همهٔ ' + pendingTotal +
+                ' فاکتور در یک درخواست گروهی پذیرفته شدند و رسید هر کدام ثبت شد. نتیجهٔ نهایی را از پنل استعلام صورتحساب بررسی کنید.',
+            processed: requests.length, total: requests.length, succeeded: pendingTotal, failed: 0
+        });
     } catch (error) {
         var message = error.responseJSON && error.responseJSON.message
             ? error.responseJSON.message
-            : 'ارتباط قطع شد یا پاسخ دریافت نشد.';
+            : error.statusText === 'timeout'
+                ? 'مهلت دریافت پاسخ گروهی پایان یافت؛ نتیجهٔ فاکتورها هنوز مشخص نیست.'
+                : 'ارتباط قطع شد یا پاسخ دریافت نشد.';
 
-        alert(message +
+        TaxOperationStatus.fail('ارسال متوقف شد', { operationId: operationId, message: message +
             '\nتعداد Pending ثبت‌شده تا این لحظه: ' + pendingTotal +
-            '\nقبل از تلاش دوباره وضعیت فاکتورها را بررسی کنید.');
+            '\nقبل از تلاش دوباره وضعیت فاکتورها را بررسی کنید.',
+            processed: pendingTotal, total: requests.length, succeeded: pendingTotal, failed: 0
+        });
     } finally {
-        if (requestStarted) getAllInvoiceList(false);
-
         $('#waiting').hide();
-        setButtonsDesible(false);
-        OnchangeStat();
-        $('#btnSendOmidInvoices').prop('disabled', false);
-        omidSendInProgress = false;
+        try {
+            if (requestStarted) await getAllInvoiceList(false);
+        } finally {
+            $('#waiting').hide();
+            setButtonsDesible(false);
+            OnchangeStat();
+            omidSendInProgress = false;
+        }
     }
 }

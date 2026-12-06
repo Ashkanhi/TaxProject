@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "swTrackId": "00000000-0000-0000-0000-000000000000",
+      "errors": null,
+      "inno": "",
+      "innoOrigin": "",
+      "inquiryResultModel": {
+        "data": {
+          "error": null,
+          "success": false,
+          "warning": null
+        },
+        "fiscalId": "",
+        "packetType": "",
+        "referenceNumber": "",
+        "sign": "",
+        "status": "",
+        "uid": ""
+      },
+      "invoiceStatus": "",
+      "invoiceStatusId": 0,
+      "requestId": "00000000-0000-0000-0000-000000000000",
+      "taxId": ""
+    }
+  ],
+  "errors": null,
+  "statusCode": 200
+}

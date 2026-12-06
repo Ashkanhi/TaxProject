@@ -75,7 +75,8 @@ namespace TaxWebAppCore8.BI.Omid
         /// این متد نه HTTP ارسال می‌کند و نه رکوردی در جدول وضعیت ثبت می‌کند.
         /// </summary>
         public OmidSendInvoiceRequest BuildBatchRequest(
-            IReadOnlyCollection<DTOInvoiceLimitParameter> selectedInvoices)
+            IReadOnlyCollection<DTOInvoiceLimitParameter> selectedInvoices,
+            CancellationToken cancellationToken = default)
         {
             if (selectedInvoices == null || selectedInvoices.Count == 0)
                 throw new InvalidOperationException(
@@ -89,6 +90,7 @@ namespace TaxWebAppCore8.BI.Omid
 
             foreach (var selected in selectedInvoices)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 index++;
 
                 if (selected == null ||
@@ -158,6 +160,16 @@ namespace TaxWebAppCore8.BI.Omid
             var payload = BuildRequest(invoice);
             ValidateForSend(payload);
 
+            return await SubmitPreparedInvoiceAsync(invoice, payload, client, cancellationToken);
+        }
+
+        private async Task<(string LocalInvoiceId, OmidSendReceipt Receipt)>
+            SubmitPreparedInvoiceAsync(
+                DTOInvoiceLimitParameter invoice,
+                OmidSendInvoiceRequest payload,
+                OmidApiClient client,
+                CancellationToken cancellationToken)
+        {
             if (!Guid.TryParse(invoice.InvoiceID, out Guid localInvoiceId))
                 throw new InvalidOperationException(
                     "InvoiceID فاکتور معتبر نیست.");
@@ -204,7 +216,7 @@ namespace TaxWebAppCore8.BI.Omid
 
             try
             {
-                OmidSendResponse response = await client.SendInvoiceAsync(
+                OmidSendResponse response = await client.SendGroupInvoiceAsync(
                     payload,
                     token,
                     cancellationToken);
@@ -230,7 +242,7 @@ namespace TaxWebAppCore8.BI.Omid
                         store,
                         localInvoiceId,
                         "SendInvoice",
-                        "/api/Invoice/SendInvoice",
+                        OmidApiClient.SendEndpoint,
                         sendError,
                         "Rejected",
                         rejection);
@@ -260,7 +272,7 @@ namespace TaxWebAppCore8.BI.Omid
                     store,
                     localInvoiceId,
                     "SendInvoice",
-                    "/api/Invoice/SendInvoice",
+                    OmidApiClient.SendEndpoint,
                     sendError,
                     "Unknown");
 
@@ -290,8 +302,8 @@ namespace TaxWebAppCore8.BI.Omid
         }
 
         /// <summary>
-        /// انتخاب چندتایی کاربر را به درخواست‌های تکی و پشت‌سرهم تبدیل می‌کند.
-        /// هر رسید پیش از شروع فاکتور بعدی ذخیره می‌شود؛ استعلام در این مرحله انجام نمی‌شود.
+        /// همهٔ انتخاب‌ها را در آرایهٔ invoices با یک درخواست گروهی ارسال می‌کند.
+        /// هر رسید با inno به فاکتور محلی وصل می‌شود؛ ترتیب پاسخ ملاک نیست.
         /// </summary>
         public async Task<OmidBatchSendResult> SubmitBatchInvoicesAsync(
             IReadOnlyCollection<DTOInvoiceLimitParameter> selectedInvoices,
@@ -308,9 +320,7 @@ namespace TaxWebAppCore8.BI.Omid
                 throw new InvalidOperationException(
                     "تعداد فاکتورهای این درخواست باید بین ۲ تا ۱۰۰ باشد.");
 
-            // فقط برای بررسی اولیهٔ داده‌ها و جلوگیری از شناسهٔ تکراری است.
-            // این مجموعه هرگز به صورت یک درخواست به امید فرستاده نمی‌شود.
-            var validated = BuildBatchRequest(selected);
+            var validated = BuildBatchRequest(selected, cancellationToken);
             var result = new OmidBatchSendResult();
             for (int i = 0; i < selected.Count; i++)
             {
@@ -323,39 +333,120 @@ namespace TaxWebAppCore8.BI.Omid
                 });
             }
 
-            for (int i = 0; i < selected.Count; i++)
+            var store = new OmidSubmissionStore(_serverInfo);
+            string token;
+            try
             {
-                var item = result.Items[i];
-                if (cancellationToken.IsCancellationRequested)
+                token = await client.LoginAsync(cancellationToken);
+            }
+            catch (Exception loginError)
+            {
+                foreach (var item in result.Items)
+                    await TryLogAttemptErrorAsync(store, item.InvoiceId, "Login", "/api/Auth/login", loginError, "LoginFailed");
+                throw new InvalidOperationException("ورود به امید ناموفق بود؛ درخواست گروهی صورتحساب‌ها ارسال نشده و وضعیت فاکتورها تغییر نکرده است.", loginError);
+            }
+
+            var invoiceIds = result.Items.Select(item => item.InvoiceId).ToArray();
+            if (!await store.TrySaveOmidInvoiceSubmissionBatchAsync(invoiceIds, cancellationToken))
+                throw new InvalidOperationException("حداقل یکی از فاکتورهای انتخاب‌شده قبلاً ثبت شده است؛ هیچ‌کدام از فاکتورهای این درخواست دوباره ارسال نشدند. ابتدا وضعیت آن‌ها را بررسی کنید.");
+
+            try
+            {
+                await store.MarkBatchSendingAsync(invoiceIds, cancellationToken);
+            }
+            catch (Exception prepareError)
+            {
+                try { await store.DeletePreparedOmidInvoiceSubmissionBatchAsync(invoiceIds, CancellationToken.None); }
+                catch (Exception cleanupError)
                 {
-                    item.Message = "عملیات لغو شد؛ این فاکتور و موارد بعدی ارسال نشدند.";
-                    break;
+                    throw new AggregateException("درخواست گروهی به امید ارسال نشد، اما آزادسازی رزروها ناموفق بود؛ وضعیت محلی را بررسی کنید.", prepareError, cleanupError);
+                }
+                throw new InvalidOperationException("آماده‌سازی وضعیت ارسال گروهی ناموفق بود؛ هیچ درخواستی به امید ارسال نشد.", prepareError);
+            }
+
+            Dictionary<long, OmidSendReceipt> matched;
+            try
+            {
+                // تنها فراخوانی ارسال برای کل انتخاب‌ها؛ بدون ارسال تکی یا تکرار خودکار.
+                var response = await client.SendGroupInvoiceAsync(validated, token, cancellationToken);
+                result.ResponseAccepted = response.Success;
+                matched = OmidSendResponseParser.MatchBatchReceipts(response,
+                    result.Items.Select(item => item.Inno).ToArray(), out int unmatchedCount);
+                result.UnmatchedReceiptCount = unmatchedCount;
+            }
+            catch (Exception sendError)
+            {
+                foreach (var item in result.Items)
+                    await RecordBatchSendFailureAsync(store, item, sendError);
+                return result;
+            }
+
+            foreach (var item in result.Items)
+            {
+                if (!matched.TryGetValue(item.Inno, out var receipt))
+                {
+                    await RecordBatchSendFailureAsync(store, item,
+                        new InvalidOperationException($"برای فاکتور {item.Inno} رسید یکتا و قابل تطبیق با requestId دریافت نشد؛ قبل از ارسال دوباره وضعیت را بررسی کنید."));
+                    continue;
                 }
 
+                item.RequestId = receipt.RequestId;
+                item.TrackingId = receipt.TrackingId;
                 try
                 {
-                    // همان مسیر آزموده‌شدهٔ تکی: ورود، کنترل ارسال تکراری، ارسال و ذخیرهٔ رسید.
-                    // await باعث می‌شود دو درخواست ارسال هم‌زمان اجرا نشوند.
-                    var sent = await SubmitSingleInvoiceAsync(
-                        selected[i], client, cancellationToken);
+                    // رسیدها حتی پس از قطع اتصال مرورگر باید ذخیره شوند.
+                    await store.MarkPendingAsync(item.InvoiceId, receipt, CancellationToken.None);
                     item.State = "Pending";
-                    item.RequestId = sent.Receipt.RequestId;
-                    item.TrackingId = sent.Receipt.TrackingId;
-                    item.Message = "امید درخواست را پذیرفت؛ نتیجهٔ نهایی باید استعلام شود.";
+                    item.Message = "رسید ارسال گروهی ثبت شد؛ نتیجهٔ نهایی باید استعلام شود.";
                 }
-                catch (Exception error)
+                catch (Exception saveError)
                 {
-                    // Error فقط نتیجهٔ این تلاش در خروجی است، نه وضعیت جدید دیتابیس.
-                    // مسیر تکی مسئول ثبت Failed یا Unknown متناسب با خطای واقعی است.
-                    item.State = "Error";
-                    item.Message = error.Message;
-                    // با توقف، خطای ورود یا دیتابیس برای تمام انتخاب‌ها تکرار نمی‌شود.
-                    // رسیدهای قبلی حفظ می‌شوند و اعضای بعدی هیچ رکورد ارسالی تازه‌ای ندارند.
-                    break;
+                    await RecordBatchSendFailureAsync(store, item,
+                        new InvalidOperationException($"امید برای فاکتور {item.Inno} رسید داد، اما ذخیرهٔ آن ناموفق بود؛ ارسال دوباره نکنید.", saveError));
                 }
             }
 
             return result;
+        }
+
+        private static async Task RecordBatchSendFailureAsync(
+            OmidSubmissionStore store, OmidBatchSendItemResult item, Exception error)
+        {
+            string rejection = string.Empty;
+            bool rejected = !ContainsReceiptEvidence(error) && TryGetDefinitiveRejection(error, out rejection);
+            item.State = rejected ? "Failed" : "Unknown";
+            item.Message = rejected ? rejection : error.Message;
+            await TryLogAttemptErrorAsync(store, item.InvoiceId, "SendInvoice",
+                OmidApiClient.SendEndpoint, error, item.State, item.Message);
+            try
+            {
+                if (rejected) await store.MarkFailedAsync(item.InvoiceId, item.Message, CancellationToken.None);
+                else await store.MarkUnknownAsync(item.InvoiceId, item.Message, CancellationToken.None);
+            }
+            catch (Exception stateError)
+            {
+                item.State = "Unknown";
+                item.Message += " ثبت وضعیت محلی نیز ناموفق بود؛ پیش از ارسال مجدد بررسی کنید.";
+                await TryLogAttemptErrorAsync(store, item.InvoiceId, "SendInvoice",
+                    OmidApiClient.SendEndpoint, stateError, "StateSaveFailed");
+            }
+        }
+
+        private static bool ContainsReceiptEvidence(Exception error)
+        {
+            string? json = error switch
+            {
+                OmidApiException http => http.ResponseJson,
+                OmidSendBusinessException business => business.ResponseJson,
+                _ => null
+            };
+            if (json == null) return false;
+            try
+            {
+                return JToken.Parse(json).SelectTokens("$..requestId")
+                    .Any(value => value.Type != JTokenType.Null && !string.IsNullOrWhiteSpace(value.ToString()));
+            }
+            catch { return false; }
         }
 
         /// <summary>
@@ -459,8 +550,9 @@ namespace TaxWebAppCore8.BI.Omid
     public sealed class OmidBatchSendResult
     {
         public List<OmidBatchSendItemResult> Items { get; set; } = new();
+        public bool ResponseAccepted { get; set; }
 
-        // تعداد رسیدهایی که به هیچ inno ارسالی وصل نشدند.
+        // تعداد رسیدهایی که تطبیق یکتا و معتبر با فاکتورهای انتخاب‌شده ندارند.
         public int UnmatchedReceiptCount { get; set; }
     }
 
