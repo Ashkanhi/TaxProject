@@ -1,0 +1,197 @@
+{
+  "CheckedAtUtc": "2026-12-30T05:51:36.8798555Z",
+  "Database": "Taxpayers_ِDB",
+  "SourceDatabase": "RWP_Sale_DB_Bakhshi",
+  "Passed": true,
+  "ExternalApiCalled": false,
+  "Checks": [
+    {
+      "Name": "Independent routing",
+      "Passed": true,
+      "Detail": "Actual persisted settings and production independent bridge/service, in an isolated process."
+    },
+    {
+      "Name": "Full list financial parity",
+      "Passed": true,
+      "Detail": "0 mismatches between prepared headers and the production list view, across all prepared invoices."
+    },
+    {
+      "Name": "List uniqueness",
+      "Passed": true,
+      "Detail": "0 duplicate invoice IDs in the list view."
+    },
+    {
+      "Name": "Ready samples exist",
+      "Passed": true,
+      "Detail": "4 actual prepared invoices selected, including an invoice with the most detail rows."
+    },
+    {
+      "Name": "Production list sample",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19"
+    },
+    {
+      "Name": "Production detail preview",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19: 173 cached details."
+    },
+    {
+      "Name": "Production send header parity",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19"
+    },
+    {
+      "Name": "Production send detail count",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19"
+    },
+    {
+      "Name": "Production Rima model",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19: actual GetInvoice conversion only; no Send/Inquiry API method invoked."
+    },
+    {
+      "Name": "Sample freeze rolled back",
+      "Passed": true,
+      "Detail": "bb8d7c76-0d04-42db-828c-a053ecd46a19"
+    },
+    {
+      "Name": "Production list sample",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100"
+    },
+    {
+      "Name": "Production detail preview",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100: 1 cached details."
+    },
+    {
+      "Name": "Production send header parity",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100"
+    },
+    {
+      "Name": "Production send detail count",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100"
+    },
+    {
+      "Name": "Production Rima model",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100: actual GetInvoice conversion only; no Send/Inquiry API method invoked."
+    },
+    {
+      "Name": "Sample freeze rolled back",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000100"
+    },
+    {
+      "Name": "Production list sample",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099"
+    },
+    {
+      "Name": "Production detail preview",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099: 1 cached details."
+    },
+    {
+      "Name": "Production send header parity",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099"
+    },
+    {
+      "Name": "Production send detail count",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099"
+    },
+    {
+      "Name": "Production Rima model",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099: actual GetInvoice conversion only; no Send/Inquiry API method invoked."
+    },
+    {
+      "Name": "Sample freeze rolled back",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000099"
+    },
+    {
+      "Name": "Production list sample",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098"
+    },
+    {
+      "Name": "Production detail preview",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098: 1 cached details."
+    },
+    {
+      "Name": "Production send header parity",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098"
+    },
+    {
+      "Name": "Production send detail count",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098"
+    },
+    {
+      "Name": "Production Rima model",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098: actual GetInvoice conversion only; no Send/Inquiry API method invoked."
+    },
+    {
+      "Name": "Sample freeze rolled back",
+      "Passed": true,
+      "Detail": "20261205-0100-4000-8000-000000000098"
+    },
+    {
+      "Name": "Actual dated list",
+      "Passed": true,
+      "Detail": "2026-12-29: 1 invoices; 47 ms including comparison query."
+    },
+    {
+      "Name": "Invalid invoice rejected",
+      "Passed": true,
+      "Detail": "Actual cached reader blocks incomplete invoices instead of silently constructing a partial send."
+    },
+    {
+      "Name": "Operational state preserved",
+      "Passed": true,
+      "Detail": "No persisted freeze, send state, receipt or send log was created by local model verification."
+    }
+  ],
+  "Samples": [
+    {
+      "InvoiceId": "bb8d7c76-0d04-42db-828c-a053ecd46a19",
+      "DetailCount": 173,
+      "ListMilliseconds": 6539.54,
+      "SendReadMilliseconds": 672.43,
+      "ModelCreated": true
+    },
+    {
+      "InvoiceId": "20261205-0100-4000-8000-000000000100",
+      "DetailCount": 1,
+      "ListMilliseconds": 7.11,
+      "SendReadMilliseconds": 9.6,
+      "ModelCreated": true
+    },
+    {
+      "InvoiceId": "20261205-0100-4000-8000-000000000099",
+      "DetailCount": 1,
+      "ListMilliseconds": 3.35,
+      "SendReadMilliseconds": 12.04,
+      "ModelCreated": true
+    },
+    {
+      "InvoiceId": "20261205-0100-4000-8000-000000000098",
+      "DetailCount": 1,
+      "ListMilliseconds": 4.48,
+      "SendReadMilliseconds": 13.01,
+      "ModelCreated": true
+    }
+  ],
+  "ListRoute": "DBBridge.GetAllInvoice -> dbo.vw_TaxGovermentInvoiceHeaderForShow -> dbo.TaxpayerInvoiceHeader + local state (legacy fallback retained)",
+  "SendRoute": "DBBridge.GetLastInvoiceForSend -> dbo.Usp_IndependentRima_ReadPreparedInvoice -> dbo.TaxpayerInvoiceHeader + dbo.TaxpayerInvoiceDetail -> RimaServiceCalculateMethod.GetInvoice",
+  "Caveat": "Legacy list fallback and generic store/startup checks still have Baran dependencies. Prepared send reader has no Baran dependency."
+}

@@ -13,6 +13,8 @@ using System.Threading.Tasks;
 
 namespace ClsTools.Logger
 {
+    public enum LogRegistrationMode { All, ErrorsOnly }
+
     public enum ModuleName
     {
         ArghamFinanceUI,
@@ -30,6 +32,17 @@ namespace ClsTools.Logger
 
     public static class NPSLogger
     {
+        private static volatile LogRegistrationMode registrationMode = LogRegistrationMode.All;
+        public static LogRegistrationMode RegistrationMode
+        {
+            get => registrationMode;
+            set
+            {
+                if (!Enum.IsDefined(value)) throw new ArgumentOutOfRangeException(nameof(value));
+                registrationMode = value;
+            }
+        }
+
         private static Dictionary<ModuleName, Log4NetLogger> _loggers = new Dictionary<ModuleName, Log4NetLogger>();
         private static object loggerLock = new object();
         public static Log4NetLogger GetLogger(ModuleName module)
@@ -174,6 +187,7 @@ namespace ClsTools.Logger
 
         public void LogWarningMessage(string message)
         {
+            if (NPSLogger.RegistrationMode == LogRegistrationMode.ErrorsOnly) return;
             if (_log.IsWarnEnabled)
             {
                 _log.Warn(string.Format(CultureInfo.InvariantCulture, "{0}", message));
@@ -182,7 +196,7 @@ namespace ClsTools.Logger
 
         public void LogInfoMessage(string message)
         {
-
+            if (NPSLogger.RegistrationMode == LogRegistrationMode.ErrorsOnly) return;
             _log.Info(string.Format(CultureInfo.InvariantCulture, "{0}", message));
         }
 

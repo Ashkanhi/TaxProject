@@ -2,6 +2,7 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
     var isRimaCalculate = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "RimaCalculate", StringComparison.OrdinalIgnoreCase);
     var inquiryController = isRimaCalculate ? "RimaCalculate" : "OmidInquiry";
+    var isIndependentRima = isRimaCalculate && TaxWebAppCore8.BI.ServiceTypes.IsIndependentRimaCalculate(TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType);
     ViewData["Title"] = isRimaCalculate ? "استعلام وضعیت ریما" : "استعلام وضعیت امید";
     var iranNow = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Iran Standard Time").DateTime;
     var calendar = new System.Globalization.PersianCalendar();
@@ -94,6 +95,10 @@
                             <option value="Unknown">وضعیت نامشخص</option>
                             <option value="Accepted">تأییدشده</option>
                             <option value="Failed">ارسال‌شده با خطا</option>
+                            @if (isIndependentRima)
+                            {
+                                <option value="InquiryError">خطای دریافت استعلام</option>
+                            }
                         </select>
                     </div>
                     <div class="col-md-3 col-sm-12 form-group">
@@ -123,6 +128,10 @@
                     @if (isRimaCalculate)
                     {
                         <span>استعلام برای فاکتورهای در انتظار تعیین وضعیت فعال است.</span>
+                        @if (isIndependentRima)
+                        {
+                            <span>خطای ارتباطی قابل استعلام دوباره است. فاکتور ردشده در مرحلهٔ ارسال، تا دریافت شمارهٔ پیگیری قابل استعلام نیست.</span>
+                        }
                     }
                 </div>
             </form>

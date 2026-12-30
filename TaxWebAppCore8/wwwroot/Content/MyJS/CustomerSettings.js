@@ -3,27 +3,18 @@
     const form = document.getElementById('customerSettingsForm');
     if (!form) return;
     const service = document.getElementById('setting-ServiceType');
-    const tabs = Array.from(form.querySelectorAll('[data-settings-tab]'));
-    function selectTab(tab) {
-        tabs.forEach(item => {
-            const selected = item === tab;
-            item.setAttribute('aria-selected', String(selected));
-            item.tabIndex = selected ? 0 : -1;
-            document.getElementById(item.dataset.settingsTab).hidden = !selected;
+    const rimaApiKey = document.getElementById('setting-RIMA_V0_API_KEY');
+    const rimaLegacyFields = ['FILE_KEY_PRIVATE', 'CertificateName', 'PASSWORD']
+        .map(key => document.getElementById('setting-' + key).closest('[data-services]'));
+    const revealButtons = Array.from(form.querySelectorAll('[data-reveal]'));
+    const serviceFamily = () => service.value === 'IndependentRimaCalculate' ? 'RimaCalculate' : service.value;
+    function updateRimaAuthentication() {
+        const useApiKey = serviceFamily() === 'RimaCalculate' &&
+            (rimaApiKey.value.length > 0 || rimaApiKey.dataset.configured === 'true');
+        rimaLegacyFields.forEach(field => {
+            field.hidden = !field.dataset.services.split(' ').includes(serviceFamily()) || useApiKey;
         });
     }
-    tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectTab(tab));
-        tab.addEventListener('keydown', event => {
-            let next;
-            if (event.key === 'ArrowLeft') next = tabs[(index + 1) % tabs.length];
-            if (event.key === 'ArrowRight') next = tabs[(index + tabs.length - 1) % tabs.length];
-            if (event.key === 'Home') next = tabs[0];
-            if (event.key === 'End') next = tabs[tabs.length - 1];
-            if (next) { event.preventDefault(); selectTab(next); next.focus(); }
-        });
-    });
-    const revealButtons = Array.from(form.querySelectorAll('[data-reveal]'));
     function mask(button) {
         document.getElementById(button.dataset.reveal).type = 'password';
         button.setAttribute('aria-pressed', 'false');
@@ -43,10 +34,12 @@
         document.getElementById('omidConnectionTest').hidden = service.value !== 'Omid';
         form.querySelectorAll('[data-services]').forEach(field => {
             const supported = field.dataset.services.split(' ');
-            const visible = !field.dataset.services || supported.includes(service.value);
+            const visible = !field.dataset.services || supported.includes(serviceFamily());
             field.hidden = !visible;
             field.querySelectorAll('input, select').forEach(input => { input.disabled = !visible; });
         });
+        // Keep supported hidden inputs enabled so saving preserves the legacy settings.
+        updateRimaAuthentication();
         form.querySelectorAll('[data-settings-group]').forEach(group => {
             group.hidden = !Array.from(group.querySelectorAll('[data-services]')).some(field => !field.hidden);
         });
@@ -56,47 +49,12 @@
         form.querySelector('[data-field-label="FILE_KEY_PRIVATE"]').textContent = direct ? 'مسیر فایل کلید خصوصی روی سرور' : 'توکن سرویس';
     }
     service.addEventListener('change', updateService);
+    rimaApiKey.addEventListener('input', updateRimaAuthentication);
+    rimaApiKey.addEventListener('change', updateRimaAuthentication);
     updateService();
     window.addEventListener('pageshow', () => { updateService(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) revealButtons.forEach(mask); });
 
-    const test = document.getElementById('testDatabase');
-    const result = document.getElementById('databaseTestResult');
-    let testRevision = 0;
-    function clearResult() { testRevision++; result.hidden = true; }
-    document.getElementById('databasePanel').addEventListener('input', clearResult);
-    test.addEventListener('click', async () => {
-        const revision = ++testRevision;
-        test.disabled = true;
-        test.setAttribute('aria-busy', 'true');
-        result.hidden = false;
-        result.className = 'settings-test-result';
-        result.textContent = 'در حال بررسی اتصال…';
-        const data = new FormData(form);
-        // Send only database values and the anti-forgery/version tokens to this endpoint.
-        for (const key of Array.from(data.keys())) {
-            if (key.startsWith('Values[') && !document.getElementById('databasePanel').querySelector('[name="' + key + '"]')) data.delete(key);
-        }
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 16000);
-        try {
-            const response = await fetch(form.dataset.testUrl, { method: 'POST', body: data, credentials: 'same-origin', signal: controller.signal });
-            const contentType = response.headers.get('content-type') || '';
-            if (!contentType.includes('application/json')) throw new Error('invalid-response');
-            const body = await response.json();
-            if (revision !== testRevision) return;
-            result.className = 'settings-test-result ' + (body.Success ? 'is-success' : 'is-error');
-            result.textContent = body.Message || 'تست اتصال ناموفق بود.';
-        } catch (error) {
-            if (revision !== testRevision) return;
-            result.className = 'settings-test-result is-error';
-            result.textContent = error.name === 'AbortError' ? 'مهلت تست اتصال پایان یافت.' : 'پاسخ تست دریافت نشد؛ اتصال برنامه را بررسی کنید.';
-        } finally {
-            clearTimeout(timer);
-            test.disabled = false;
-            test.removeAttribute('aria-busy');
-        }
-    });
     const omidTest = document.getElementById('testOmid');
     const omidResult = document.getElementById('omidTestResult');
     let omidRevision = 0;

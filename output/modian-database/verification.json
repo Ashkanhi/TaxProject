@@ -1,0 +1,31 @@
+{
+  "Server": "DESKTOP-S0EBT2U\\RWP_2022",
+  "OriginalDatabase": "RWP_Sale_DB_Bakhshi",
+  "NewDatabase": "Taxpayers_ِDB",
+  "Tables": 20,
+  "Views": 9,
+  "Procedures": 11,
+  "PersistedDataRows": 0,
+  "SourceSchemaUnchanged": true,
+  "SourceUserTableRowCountsUnchanged": true,
+  "ApplicationFilesUnchanged": 309,
+  "ApplicationConnectionDatabase": "RWP_Sale_DB_Bakhshi",
+  "ComparisonChecksPassed": 59,
+  "ComparisonChecksFailed": 0,
+  "PreviewOnlyProcedures": [
+    "Usp_TaxInnoGenerator",
+    "Usp_UniqueTaxidGenerator"
+  ],
+  "ComparisonReport": "modules/comparison-report.json",
+  "InstallScript": "modules/Install-Modian-Modules.sql",
+  "FinalState": {
+    "Database": "Taxpayers_ِDB",
+    "TableCount": 20,
+    "ViewCount": 9,
+    "ProcedureCount": 11,
+    "ClrAssemblyCount": 0,
+    "RemainingTestSchemas": 0,
+    "PersistedDataRows": 0
+  },
+  "VerifiedAt": "2026-12-20T14:55:46.2955116Z"
+}

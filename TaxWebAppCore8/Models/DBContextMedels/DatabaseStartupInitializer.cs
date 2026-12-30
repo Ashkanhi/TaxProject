@@ -108,7 +108,7 @@ public static class DatabaseStartupInitializer
         END;
         """;
 
-    public static void EnsureRequiredObjects(string? connectionString)
+    public static void EnsureRequiredObjects(string? connectionString, string? serviceType)
     {
         var logger = ClsTools.Logger.NPSLogger.GetLogger(
             ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment);
@@ -136,6 +136,13 @@ public static class DatabaseStartupInitializer
             logger.LogInfoMessage(
                 $"{nameof(DatabaseStartupInitializer)}::TaxGovermentSaveInvoiceLogInsert::" +
                 (wasCreated ? "Created" : "AlreadyExists"));
+
+            if (TaxWebAppCore8.BI.ServiceTypes.IsRimaCalculate(serviceType))
+                TaxWebAppCore8.BI.RimaCancellationStore.EnsureSchema(connection);
+
+            // Only Omid installations may inspect or upgrade Omid's private tables.
+            if (!string.Equals(serviceType?.Trim(), "Omid", StringComparison.OrdinalIgnoreCase))
+                return;
 
             using var omidLogCommand = new SqlCommand(
                 EnsureOmidApiAttemptLogSql,

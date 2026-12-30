@@ -1,0 +1,118 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Property": "Taxpayer.SqlVersion",
+  "ObjectCount": 22,
+  "DefinitionsUnchanged": true,
+  "Objects": [
+    {
+      "Name": "TaxGovermentGetInvoiceDetailForSend",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentGetInvoiceHeaderForSend",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentGetListInvoiceHeaderForShow",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentInvoiceFinalInsertUpdate",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentLastRefrenceId",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentSaveInvoiceInsert",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "TaxGovermentSaveInvoiceLogInsert",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_IndependentRima_ReadPreparedInvoice",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_TaxCartable_DetailInfo",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_TaxInnoGenerator",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_UniqueTaxidGenerator",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_UpdateTaxCartable",
+      "Version": "2.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Uv_CalcTaxpayer_Detail",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Uv_CalcTaxpayer_Header",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Uv_IndependentRima_LegacyCartable",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "UV_TaxInfo_BulkSale",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "UV_TaxSaleInvocie",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "vw_TaxGovermentInvoiceHeaderForShow",
+      "Version": "2.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "vwTaxHistory",
+      "Version": "2.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "vwTaxSendHistory",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Uv_IndependentRima_Stores",
+      "Version": "1.0.0",
+      "PreviouslyRegistered": false
+    },
+    {
+      "Name": "Usp_IndependentRima_LoadInvoices",
+      "Version": "2.0.0",
+      "PreviouslyRegistered": false
+    }
+  ]
+}

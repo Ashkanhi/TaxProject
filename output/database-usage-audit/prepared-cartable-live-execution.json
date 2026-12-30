@@ -1,0 +1,111 @@
+﻿{
+    "StartedAtUtc":  "2026-12-30T05:41:03.9321514Z",
+    "Database":  "Taxpayers_ِDB",
+    "SourceDatabase":  "RWP_Sale_DB_Bakhshi",
+    "ExternalApiCalled":  false,
+    "Completed":  true,
+    "Guard":  {
+                  "DatabaseName":  "Taxpayers_ِDB",
+                  "ServiceType":  "IndependentRimaCalculate",
+                  "SalesDatabaseName":  "RWP_Sale_DB_Bakhshi",
+                  "ProcedureVersion":  "2.0.0"
+              },
+    "Before":  [
+                   {
+                       "TableName":  "TaxpayerInvoiceHeader",
+                       "RowCount":  0
+                   },
+                   {
+                       "TableName":  "TaxpayerInvoiceDetail",
+                       "RowCount":  0
+                   },
+                   {
+                       "TableName":  "TaxHistory",
+                       "RowCount":  0
+                   },
+                   {
+                       "TableName":  "tTaxHistoryStateParallel",
+                       "RowCount":  0
+                   },
+                   {
+                       "TableName":  "tSendInvoiceTaxTissLog",
+                       "RowCount":  0
+                   },
+                   {
+                       "TableName":  "TaxGovermentInvoiceInfo",
+                       "RowCount":  0
+                   }
+               ],
+    "DurationSeconds":  140.08,
+    "Result":  {
+                   "AddedCount":  570948,
+                   "UpdatedCount":  0,
+                   "InvalidCount":  196899,
+                   "FrozenCount":  0
+               },
+    "After":  [
+                  {
+                      "TableName":  "TaxpayerInvoiceDetail",
+                      "RowCount":  1164755
+                  },
+                  {
+                      "TableName":  "TaxHistory",
+                      "RowCount":  0
+                  },
+                  {
+                      "TableName":  "tTaxHistoryStateParallel",
+                      "RowCount":  0
+                  },
+                  {
+                      "TableName":  "tSendInvoiceTaxTissLog",
+                      "RowCount":  0
+                  },
+                  {
+                      "TableName":  "TaxGovermentInvoiceInfo",
+                      "RowCount":  0
+                  },
+                  {
+                      "TableName":  "TaxpayerInvoiceHeader",
+                      "RowCount":  570948
+                  }
+              ],
+    "StatusCounts":  [
+                         {
+                             "PreparationStatus":  "Invalid",
+                             "InvoiceCount":  196899,
+                             "FrozenCount":  0,
+                             "FirstInvoiceDate":  "\/Date(1716477660000)\/",
+                             "LastInvoiceDate":  "\/Date(1798528767613)\/"
+                         },
+                         {
+                             "PreparationStatus":  "Ready",
+                             "InvoiceCount":  374049,
+                             "FrozenCount":  0,
+                             "FirstInvoiceDate":  "\/Date(1688895635000)\/",
+                             "LastInvoiceDate":  "\/Date(1796422200000)\/"
+                         }
+                     ],
+    "InvalidReasons":  [
+                           {
+                               "PreparationError":  "تعداد اقلام محاسبه‌شده با فروش یکسان نیست. ",
+                               "InvoiceCount":  128667
+                           },
+                           {
+                               "PreparationError":  "هیچ قلم قابل‌محاسبه‌ای پیدا نشد؛ نگاشت واحد و گروه مالیاتی کالاها را بررسی کنید.",
+                               "InvoiceCount":  68182
+                           },
+                           {
+                               "PreparationError":  "شمارهٔ مالیاتی معتبر نیست. ",
+                               "InvoiceCount":  50
+                           }
+                       ],
+    "Integrity":  [
+                      {
+                          "OrphanDetails":  0,
+                          "ReadyWithoutDetails":  0,
+                          "MissingFromList":  0
+                      }
+                  ],
+    "SourceDefinitionsUnchanged":  true,
+    "FinishedAtUtc":  "2026-12-30T05:43:25.4677170Z"
+}

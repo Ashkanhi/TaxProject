@@ -176,6 +176,10 @@ function InitElemans() {
         GetStores();
         GetErrorTypes();
         $("#cmdStat").on('change', function () {
+            if (window.IndependentRimaInvoicePanel) {
+                window.IndependentRimaInvoicePanel.clear();
+                return;
+            }
             ListOffAllInvoice = [];
             ListSelectedNotSend = [];
             ListSelectedSendNoStatus = [];
@@ -542,6 +546,10 @@ function GetErrorTypes() {
 
 }
 function updateButtonStates() {
+    if (window.IndependentRimaInvoicePanel) {
+        window.IndependentRimaInvoicePanel.updateSelection();
+        return;
+    }
     var selectedRows = tblDoNotSend.rows('.selected').data();
     var selectedRows = tblDoNotSend.rows('.row_selected').data();
 
@@ -773,6 +781,10 @@ function InitialInqTables() {
 
 }
 function InitialTabels() {
+    if (window.IndependentRimaInvoicePanel) {
+        window.IndependentRimaInvoicePanel.init();
+        return;
+    }
     const search = $("#omidInvoiceSearch");
     tblDoNotSend = $("#tblDoNotSend").DataTable({
         dom: search.length ? 'lrtip' : 'lfrtip',
@@ -949,6 +961,10 @@ function InitialTabels() {
 
 
 function OnchangeStat() {
+    if (window.IndependentRimaInvoicePanel) {
+        window.IndependentRimaInvoicePanel.updateSelection();
+        return;
+    }
     try {
         var status = $("#cmdStat").val();
         if (status == 1 || status == 3) {
@@ -965,6 +981,10 @@ function OnchangeStat() {
     }
 }
 function SelectAndUnSelectAll(typ) {
+    if (window.IndependentRimaInvoicePanel) {
+        window.IndependentRimaInvoicePanel.selectPage();
+        return;
+    }
     if (document.getElementById("omidInvoiceSearch")) {
         const rows = $(tblDoNotSend.rows({ search: 'applied' }).nodes());
         rows.toggleClass('row_selected', rows.not('.row_selected').length > 0);
@@ -1037,6 +1057,10 @@ function SelectAndUnSelectAll(typ) {
     }
 }
 async function getAllInvoiceList(trackOperation) {
+    if (window.IndependentRimaInvoicePanel) {
+        window.IndependentRimaInvoicePanel.reload();
+        return;
+    }
     
     try {
         //var filter = CreateFilter();
@@ -1196,6 +1220,7 @@ async function groupingSendForTaxWithParameter() {
 
             // Collect InvoiceId from selected rows
             for (var i = 0; i < selectedRows.length; i++) {
+                if (window.IndependentRimaInvoicePanel && !window.IndependentRimaInvoicePanel.canSelect(selectedRows[i])) continue;
                 if (
                     selectedRows[i]['fSendState'] === 2 ||
                     selectedRows[i]['fSendState'] === '2' ||
@@ -1379,6 +1404,7 @@ function SendFactorForCheckTax(dataID) {
 }
 
 function setButtonsDesible(value) {
+    if (window.IndependentRimaInvoicePanel) window.IndependentRimaInvoicePanel.setLocked(value);
     $('#btnSearch').prop('disabled', value);
     $('#btnSelectAll').prop('disabled', value);
     $('#btnSendGroupForTax').prop('disabled', value);

@@ -1,0 +1,725 @@
+﻿{
+    "OriginalDatabase":  "RWP_Sale_DB_Bakhshi",
+    "NewDatabase":  "Taxpayers_ِDB",
+    "Tests":  [
+                  {
+                      "Name":  "Detail/Sale/20261205-0100-4000-8000-000000000100",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/0/20261205-0100-4000-8000-000000000100",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/0/20261205-0100-4000-8000-000000000100",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/1/20261205-0100-4000-8000-000000000100",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/1/20261205-0100-4000-8000-000000000100",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Detail/Sale/20261205-0100-4000-8000-000000000099",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/0/20261205-0100-4000-8000-000000000099",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/0/20261205-0100-4000-8000-000000000099",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/1/20261205-0100-4000-8000-000000000099",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/1/20261205-0100-4000-8000-000000000099",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Detail/Sale/20261205-0100-4000-8000-000000000098",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/0/20261205-0100-4000-8000-000000000098",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/0/20261205-0100-4000-8000-000000000098",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Sale/1/20261205-0100-4000-8000-000000000098",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Sale/1/20261205-0100-4000-8000-000000000098",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Detail/Return/c9ec4c19-0461-4924-84b7-062572feb60a",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Return/0/c9ec4c19-0461-4924-84b7-062572feb60a",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Return/0/c9ec4c19-0461-4924-84b7-062572feb60a",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Return/1/c9ec4c19-0461-4924-84b7-062572feb60a",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Return/1/c9ec4c19-0461-4924-84b7-062572feb60a",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Detail/Bulk/eb470235-9c10-42bf-b9a9-61b48bf62f35",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Bulk/0/eb470235-9c10-42bf-b9a9-61b48bf62f35",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Bulk/0/eb470235-9c10-42bf-b9a9-61b48bf62f35",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Bulk/1/eb470235-9c10-42bf-b9a9-61b48bf62f35",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Bulk/1/eb470235-9c10-42bf-b9a9-61b48bf62f35",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Detail/Missing/00000000-0000-4000-8000-000000000001",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Missing/0/00000000-0000-4000-8000-000000000001",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Missing/0/00000000-0000-4000-8000-000000000001",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Header/Missing/1/00000000-0000-4000-8000-000000000001",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "DetailWithLog/Missing/1/00000000-0000-4000-8000-000000000001",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/Uv_TaxInvoice",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  3,
+                                         "ActualRows":  3,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/Uv_TissInvoice",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  3,
+                                         "ActualRows":  3,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/UV_TaxSaleInvocie",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  4,
+                                         "ActualRows":  4,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/UV_TaxInfo_BulkSale",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  78,
+                                         "ActualRows":  78,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/UV_TaxInfo",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  3,
+                                         "ActualRows":  3,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/UV_TissInfo",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  81,
+                                         "ActualRows":  81,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/vw_TaxGovermentInvoiceHeaderForShow",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  4,
+                                         "ActualRows":  4,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/vwTaxSendHistory",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "View/vwTaxHistory/reference projection (source view missing)",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  4,
+                                         "ActualRows":  4,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Refresh/reference and candidate with bounded temporary input",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  4,
+                                         "ActualRows":  4,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     },
+                                     {
+                                         "ResultSet":  2,
+                                         "ExpectedRows":  4,
+                                         "ActualRows":  4,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "WriteProcedure/TaxGovermentSaveInvoiceInsert",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  2,
+                                         "ActualRows":  2,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "WriteProcedure/TaxGovermentSaveInvoiceLogInsert",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "WriteProcedure/TaxGovermentInvoiceFinalInsertUpdate",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "WriteProcedure/TaxGovermentLastRefrenceId",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "LegacyCartable/repaired projection/status 1",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  3,
+                                         "ActualRows":  3,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "LegacyCartable/repaired projection/status 2",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "LegacyCartable/repaired projection/status 3",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "LegacyCartable/repaired projection/status 4",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  0,
+                                         "ActualRows":  0,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Preview/Usp_TaxInnoGenerator/returns a plan",
+                      "Passed":  true,
+                      "Detail":  {
+                                     "Rows":  10,
+                                     "Writes":  0
+                                 }
+                  },
+                  {
+                      "Name":  "Preview/Usp_TaxInnoGenerator/apply blocked",
+                      "Passed":  true,
+                      "Detail":  "The original sales tables are never updated."
+                  },
+                  {
+                      "Name":  "Preview/Usp_UniqueTaxidGenerator/returns a plan",
+                      "Passed":  true,
+                      "Detail":  {
+                                     "Rows":  0,
+                                     "Writes":  0
+                                 }
+                  },
+                  {
+                      "Name":  "Preview/Usp_UniqueTaxidGenerator/apply blocked",
+                      "Passed":  true,
+                      "Detail":  "The original sales tables are never updated."
+                  },
+                  {
+                      "Name":  "Preview/latest tax id matches the newest local submission",
+                      "Passed":  true,
+                      "Detail":  [
+                                     {
+                                         "ResultSet":  1,
+                                         "ExpectedRows":  1,
+                                         "ActualRows":  1,
+                                         "SchemaEqual":  true,
+                                         "ValuesEqual":  true
+                                     }
+                                 ]
+                  },
+                  {
+                      "Name":  "Legacy invoice-number overflow documented with a read-only expression",
+                      "Passed":  true,
+                      "Detail":  "The original generator was never executed. Its int arithmetic cannot hold the current highest number."
+                  },
+                  {
+                      "Name":  "All temporary fixture rows rolled back",
+                      "Passed":  true,
+                      "Detail":  {
+                                     "Tables":  20,
+                                     "Rows":  0
+                                 }
+                  },
+                  {
+                      "Name":  "Original database schema unchanged",
+                      "Passed":  true,
+                      "Detail":  "Full object, column, index, module, constraint and assembly inventory compared."
+                  },
+                  {
+                      "Name":  "Original database row counts unchanged",
+                      "Passed":  true,
+                      "Detail":  "All original user-table row counts compared; only read-only original routines were executed."
+                  },
+                  {
+                      "Name":  "Application code and configuration unchanged",
+                      "Passed":  true,
+                      "Detail":  {
+                                     "Files":  309,
+                                     "Changed":  [
+
+                                                 ]
+                                 }
+                  },
+                  {
+                      "Name":  "Only the 20 Modian-owned tables exist",
+                      "Passed":  true,
+                      "Detail":  [
+
+                                 ]
+                  }
+              ],
+    "Passed":  59,
+    "Failed":  0,
+    "Notes":  [
+                  "The original legacy cartable procedure uses missing TaxHistory columns; it was not executed or altered. Its new compatibility version was checked against a current-view projection.",
+                  "vwTaxHistory is absent in the original database; the added view was compared with the equivalent read-only source-table projection.",
+                  "The original invoice-number generator overflows int with current data (maximum is above 2,147,483,647). The new read-only preview uses decimal(38,0); write-back remains disabled.",
+                  "Result rows are compared as multisets. Only the legacy detail-log result Date=GETDATE() is excluded from value comparison; its schema remains compared."
+              ],
+    "CheckedAt":  "2026-12-20T14:54:25.7248208Z"
+}

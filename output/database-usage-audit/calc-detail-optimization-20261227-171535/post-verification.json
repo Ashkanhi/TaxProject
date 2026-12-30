@@ -1,0 +1,12 @@
+{
+  "original_database_metadata_unchanged": true,
+  "independent_changed_objects": [
+    "UV_TissInfo",
+    "Uv_CalcTaxpayer_Detail"
+  ],
+  "all_other_independent_objects_unchanged": true,
+  "indexes_unchanged": true,
+  "renamed_view_object_id_preserved": true,
+  "old_name_dependency_count": 0,
+  "remaining_view_count": 7
+}

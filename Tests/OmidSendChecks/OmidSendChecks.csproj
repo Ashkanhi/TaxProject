@@ -12,6 +12,7 @@
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidCryptoHelper.cs" Link="OmidCryptoHelper.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidInquiryResponseParser.cs" Link="OmidInquiryResponseParser.cs" />
     <Compile Include="../../TaxWebAppCore8/Models/SharedDTO/DTOServerInfo.cs" Link="DTOServerInfo.cs" />
+    <Compile Include="../../TaxWebAppCore8/BI/ServiceTypes.cs" Link="ServiceTypes.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidTaxService.cs" Link="OmidTaxService.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidSendInvoiceRequest.cs" Link="OmidSendInvoiceRequest.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/Omid/OmidSendResponseParser.cs" Link="OmidSendResponseParser.cs" />

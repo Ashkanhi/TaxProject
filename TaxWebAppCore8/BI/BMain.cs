@@ -22,6 +22,7 @@ using Org.BouncyCastle.Crypto;
 using System.Reflection;
 using TaxWebAppCore8.BI.Omid;
 using TaxWebAppCore8.BI.NewTax;
+using TaxWebAppCore8.BI;
 
 namespace TaxServiceAndApp.BI
 {
@@ -64,6 +65,8 @@ namespace TaxServiceAndApp.BI
                 StringComparison.OrdinalIgnoreCase);
         }
 
+        private static bool IsRimaCalculate => ServiceTypes.IsRimaCalculate(SrvInfo?.ServiceType);
+
         /// <summary>
         /// برای عملیات امید که هنوز آماده نیستند خطای مشخص می‌سازد.
         /// </summary>
@@ -84,8 +87,9 @@ namespace TaxServiceAndApp.BI
 
             var databaseType = SrvInfo.DataBaseType ?? "baran";
 
-            _Context = DBBridge.getInstance(
-                databaseType.ToLowerInvariant());
+            _Context = ServiceTypes.IsIndependentRimaCalculate(settings.ServiceType)
+                ? DBBridge.CreateIndependent(databaseType.ToLowerInvariant(), settings)
+                : DBBridge.GetClassicForSettings(databaseType.ToLowerInvariant(), settings);
 
             if (IsService("Tax"))
                 _taxService = TaxService.getInstance(_Context);
@@ -93,9 +97,11 @@ namespace TaxServiceAndApp.BI
                 _newTaxService = new NewTaxService(_Context, SrvInfo);
             else if (IsService("Rima"))
                 _rimaService = RimaService.getInstance(_Context);
-            else if (IsService("RimaCalculate"))
+            else if (IsRimaCalculate)
                 _rimaCalcService =
-                    RimaServiceCalculateMethod.getInstance(_Context);
+                    ServiceTypes.IsIndependentRimaCalculate(settings.ServiceType)
+                        ? new IndependentRimaCalculateService(_Context, settings)
+                        : RimaServiceCalculateMethod.getInstance(_Context);
             else if (IsService("Omid"))
                 _omidService = new OmidTaxService(_Context, SrvInfo);
             else if (IsService("Tis"))
@@ -123,7 +129,7 @@ namespace TaxServiceAndApp.BI
             if (IsService("Rima"))
                 return await _rimaService.GetAllInvoice(search);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService.GetAllInvoice(search);
 
             if (IsService("Omid"))
@@ -157,7 +163,7 @@ namespace TaxServiceAndApp.BI
                 return await _rimaService
                     .GetAllInvoiceByInqFromServer(search);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .GetAllInvoiceByInqFromServer(
                         search,
@@ -223,7 +229,7 @@ namespace TaxServiceAndApp.BI
                         fromdate,
                         todate);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .GetInvoiceStatusByDateRange(
                         fromdate,
@@ -261,7 +267,7 @@ namespace TaxServiceAndApp.BI
                 return await _rimaService
                     .GetInvoiceStatusByRefrenceAsync(invoiceID);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .GetInvoiceStatusByRefrenceAsync(invoiceID);
 
@@ -293,7 +299,7 @@ namespace TaxServiceAndApp.BI
             else if (IsService("Rima"))
                 await _rimaService
                     .GetNotFinishedLastRefrenceIdAsync();
-            else if (IsService("RimaCalculate"))
+            else if (IsRimaCalculate)
                 await _rimaCalcService
                     .GetNotFinishedLastRefrenceIdAsync();
             else if (IsService("Omid"))
@@ -326,7 +332,7 @@ namespace TaxServiceAndApp.BI
                     await _taxService.Init();
                 else if (IsService("Rima"))
                     await _rimaService.Init();
-                else if (IsService("RimaCalculate"))
+                else if (IsRimaCalculate)
                     await _rimaCalcService.Init();
                 else if (IsService("Tis"))
                     await _tissServise.Init();
@@ -370,7 +376,7 @@ namespace TaxServiceAndApp.BI
                 return await _rimaService
                     .SendGroupInvoicesForGroupingAsync(ids);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .SendGroupInvoicesForGroupingAsync(
                         ids,
@@ -414,7 +420,7 @@ namespace TaxServiceAndApp.BI
                 return await _rimaService
                     .SendGroupInvoicesForGroupingAsync(invoices);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .SendGroupInvoicesForGroupingAsync(invoices);
 
@@ -471,7 +477,7 @@ namespace TaxServiceAndApp.BI
             if (IsService("Rima"))
                 return await _rimaService.CheckConnectionAsync();
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .CheckConnectionAsync();
 
@@ -527,7 +533,7 @@ namespace TaxServiceAndApp.BI
                 return await _rimaService
                     .GetInvoiceByID(invoiceId);
 
-            if (IsService("RimaCalculate"))
+            if (IsRimaCalculate)
                 return await _rimaCalcService
                     .GetInvoiceByID(invoiceId);
 

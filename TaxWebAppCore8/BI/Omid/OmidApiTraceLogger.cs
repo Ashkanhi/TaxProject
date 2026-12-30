@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using ClsTools.Logger;
 
 namespace TaxWebAppCore8.BI.Omid
 {
@@ -32,6 +33,8 @@ namespace TaxWebAppCore8.BI.Omid
         {
             try
             {
+                var level = GetLevel(httpStatusCode, responseJson, error);
+                if (NPSLogger.RegistrationMode == LogRegistrationMode.ErrorsOnly && level != "ERROR") return;
                 DateTime now = DateTime.Now;
 
                 // همان پوشه‌ای که صفحهٔ «لاگ‌های سیستم» از آن فایل‌ها را می‌خواند.
@@ -70,7 +73,7 @@ namespace TaxWebAppCore8.BI.Omid
                 entry.Append(now.ToString(
                         "yyyy-MM-dd HH:mm:ss,fff",
                         CultureInfo.InvariantCulture))
-                    .Append(" | تابع: ")
+                    .Append(' ').Append(level).Append(" | تابع: ")
                     .Append(functionName)
                     .Append(" | POST ")
                     .AppendLine(servicePath);
@@ -141,6 +144,8 @@ namespace TaxWebAppCore8.BI.Omid
         {
             try
             {
+                var level = GetLevel(200, lastResponse, null, state);
+                if (NPSLogger.RegistrationMode == LogRegistrationMode.ErrorsOnly && level != "ERROR") return;
                 DateTime now = DateTime.Now;
                 string directory = Path.Combine(
                     Environment.GetFolderPath(
@@ -157,7 +162,7 @@ namespace TaxWebAppCore8.BI.Omid
                     .Append(now.ToString(
                         "yyyy-MM-dd HH:mm:ss,fff",
                         CultureInfo.InvariantCulture))
-                    .AppendLine(" | تابع: InquiryWithRetryAsync | نتیجهٔ چرخهٔ استعلام")
+                    .Append(' ').Append(level).AppendLine(" | تابع: InquiryWithRetryAsync | نتیجهٔ چرخهٔ استعلام")
                     .Append("تعداد تلاش‌ها: ")
                     .AppendLine(attempts.ToString(CultureInfo.InvariantCulture))
                     .Append("تعداد فاکتورها: ")
@@ -184,6 +189,36 @@ namespace TaxWebAppCore8.BI.Omid
                     "Omid inquiry summary could not be written: {0}",
                     ex.GetType().Name);
             }
+        }
+
+        internal static string GetLevel(int? httpStatusCode, string? responseJson, Exception? error, string? state = null)
+        {
+            if (error != null || httpStatusCode is null or >= 400 || IsFailureState(state)) return "ERROR";
+            if (string.IsNullOrWhiteSpace(responseJson)) return "ERROR";
+            try { return HasFailure(JToken.Parse(responseJson)) ? "ERROR" : "INFO"; }
+            catch (JsonReaderException) { return "ERROR"; }
+        }
+
+        private static bool IsFailureState(string? state) => state?.Trim().ToUpperInvariant() is
+            "FAILED" or "ERROR" or "REJECTED" or "TIMEDOUT" or "UNKNOWN";
+
+        private static bool HasFailure(JToken token)
+        {
+            if (token is JObject obj)
+                foreach (var property in obj.Properties())
+                {
+                    if ((property.Name.Equals("error", StringComparison.OrdinalIgnoreCase) || property.Name.Equals("errors", StringComparison.OrdinalIgnoreCase)) &&
+                        (property.Value is JContainer container && container.HasValues ||
+                         property.Value.Type == JTokenType.String && !string.IsNullOrWhiteSpace(property.Value.Value<string>()) ||
+                         property.Value.Type == JTokenType.Boolean && property.Value.Value<bool>())) return true;
+                    if ((property.Name.Equals("success", StringComparison.OrdinalIgnoreCase) || property.Name.Equals("isSuccess", StringComparison.OrdinalIgnoreCase)) &&
+                        property.Value.Type == JTokenType.Boolean && !property.Value.Value<bool>()) return true;
+                    if ((property.Name.Equals("state", StringComparison.OrdinalIgnoreCase) || property.Name.Equals("status", StringComparison.OrdinalIgnoreCase) || property.Name.Equals("invoiceStatus", StringComparison.OrdinalIgnoreCase)) &&
+                        property.Value.Type == JTokenType.String && IsFailureState(property.Value.Value<string>())) return true;
+                    if (HasFailure(property.Value)) return true;
+                }
+            if (token is JArray array) foreach (var item in array) if (HasFailure(item)) return true;
+            return false;
         }
 
         /// <summary>

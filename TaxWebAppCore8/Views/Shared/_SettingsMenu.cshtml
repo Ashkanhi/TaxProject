@@ -1,0 +1,36 @@
+@{
+    var service = TaxServiceAndApp.BI.BMain.SrvInfo?.ServiceType?.Trim();
+    var structureTarget = string.Equals(service, "Omid", System.StringComparison.OrdinalIgnoreCase) ? "setup"
+        : string.Equals(service, "NewTax", System.StringComparison.OrdinalIgnoreCase) ? "newtax-setup" : null;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var unlockTarget = controller == "SystemTools" ? Context.Request.Query["target"].ToString() : "";
+    var currentTarget = ViewData["Target"]?.ToString() ?? unlockTarget;
+    var sendingActive = controller == "CustomerSettings" || currentTarget == "customer";
+    var structureActive = controller is "OmidSetup" or "NewTaxSetup"
+        || (structureTarget != null && currentTarget == structureTarget);
+    var settingsActive = sendingActive || structureActive;
+}
+<li id="menu-settings" class="treeview @(settingsActive ? "active menu-open" : "")">
+    <a href="#">
+        <i class="fa fa-sliders" aria-hidden="true"></i>
+        <span>تنظیمات</span>
+        <span class="pull-left-container"><i class="fa fa-angle-right pull-left"></i></span>
+    </a>
+    <ul class="treeview-menu">
+        <li id="menu-customer-settings" class="@(sendingActive ? "active" : "")">
+            <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="customer">
+                <i class="fa fa-circle-o" aria-hidden="true"></i>
+                <span>تنظیمات ارسال</span>
+            </a>
+        </li>
+        @if (structureTarget != null)
+        {
+            <li id="@(structureTarget == "setup" ? "menu-omid-setup" : "menu-newtax-setup")" class="@(structureActive ? "active" : "")">
+                <a asp-controller="SystemTools" asp-action="Unlock" asp-route-target="@structureTarget">
+                    <i class="fa fa-check-square-o" aria-hidden="true"></i>
+                    <span>صحت ساختار</span>
+                </a>
+            </li>
+        }
+    </ul>
+</li>

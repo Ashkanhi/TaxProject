@@ -14,31 +14,31 @@ internal sealed class TaxConfigurationStore(string connectionString)
         var legacyPath = Path.Combine(directory, "CustomerInformation.local.xml");
         if (!File.Exists(legacyPath)) legacyPath = Path.Combine(directory, "CustomerInformation.xml");
 
-        Dictionary<string, string>? legacyValues = null;
         if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException(
+                "Configure ConnectionStrings:TaxConfiguration in appsettings.json. This single SQL connection is used for settings, invoices and logs; database connection values in SQL/XML are ignored.");
+
+        SqlConnectionStringBuilder configuredConnection;
+        try { configuredConnection = new SqlConnectionStringBuilder(connectionString); }
+        catch (ArgumentException)
         {
-            legacyValues = ReadLegacy(legacyPath);
-            connectionString = new SqlConnectionStringBuilder
-            {
-                DataSource = legacyValues.GetValueOrDefault("DataBaseServer", ""),
-                InitialCatalog = legacyValues.GetValueOrDefault("DbName", ""),
-                UserID = legacyValues.GetValueOrDefault("UserId", ""),
-                Password = legacyValues.GetValueOrDefault("UserPass", ""),
-                ConnectTimeout = XmlConvert.ToInt32(legacyValues.GetValueOrDefault("ConnectionTimeOut", "0")),
-                TrustServerCertificate = true
-            }.ConnectionString;
+            throw new InvalidOperationException("ConnectionStrings:TaxConfiguration in appsettings.json is not a valid SQL Server connection string.");
         }
+        if (string.IsNullOrWhiteSpace(configuredConnection.DataSource) ||
+            string.IsNullOrWhiteSpace(configuredConnection.InitialCatalog) || configuredConnection.ConnectTimeout == 0)
+            throw new InvalidOperationException(
+                "ConnectionStrings:TaxConfiguration must specify Server, Database and a finite Connection Timeout (for example 30 seconds).");
 
         var store = new TaxConfigurationStore(connectionString);
-        store.Initialize(() => legacyValues ?? ReadLegacy(legacyPath));
-        return new CustomerSettingsStore(store.ReadAll, store.TrySave, store.ReadForActiveService);
+        store.Initialize(() => ReadLegacy(legacyPath));
+        return new CustomerSettingsStore(store.ReadAll, store.TrySave, store.ReadForActiveService, connectionString);
     }
 
     private static Dictionary<string, string> ReadLegacy(string path)
     {
         if (!File.Exists(path))
             throw new InvalidOperationException(
-                "Supply ConnectionStrings:TaxConfiguration and populate dbo.TaxConfiguration, or provide CustomerInformation.xml for migration.");
+                "dbo.TaxConfiguration is empty. Populate its service/customer settings or provide CustomerInformation.xml for the initial import. The SQL connection must be configured in appsettings.json.");
 
         using var reader = XmlReader.Create(path, new XmlReaderSettings
         {
@@ -94,7 +94,8 @@ internal sealed class TaxConfigurationStore(string connectionString)
         var keys = ReadKeys(connection, transaction);
         if (keys.Count == 0)
         {
-            var values = readLegacy();
+            var values = readLegacy().Where(entry => !CustomerSettingsStore.IsDatabaseConnectionSetting(entry.Key))
+                .ToDictionary(entry => entry.Key, entry => entry.Value);
             var settings = CustomerSettingsStore.ToServerInfo(values);
             if (!CustomerSettingsStore.Services.Keys.Contains(settings.ServiceType?.Trim(), StringComparer.OrdinalIgnoreCase))
                 throw new InvalidDataException("CustomerInformation must include a valid ServiceType to initialize dbo.TaxConfiguration.");

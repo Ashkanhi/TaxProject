@@ -1,0 +1,14 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Procedure": "Usp_IndependentRima_ReadPreparedInvoice",
+  "Version": "1.0.1",
+  "InvoiceNumber": "12-1-5000003",
+  "PreviewRows": 1,
+  "InvalidSendBlocked": true,
+  "PreparedRowsUnchanged": true,
+  "BaranProcedureUnchanged": true,
+  "FrozenAtUnchanged": true,
+  "PreparationExecuted": false,
+  "ExternalApiCalled": false,
+  "Backup": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\invalid-preview-backup-20261230-154347"
+}

@@ -1,0 +1,51 @@
+﻿{
+    "Server":  "DESKTOP-S0EBT2U\\RWP_2022",
+    "Source":  "RWP_Sale_DB_Bakhshi",
+    "Target":  "RWP_Sale_DB_Bakhshi_Rima_Structure",
+    "Compared":  {
+                     "Objects":  {
+                                     "SourceCount":  1595,
+                                     "TargetCount":  1595,
+                                     "Equal":  true
+                                 },
+                     "Columns":  {
+                                     "SourceCount":  5748,
+                                     "TargetCount":  5748,
+                                     "Equal":  false
+                                 },
+                     "Indexes":  {
+                                     "SourceCount":  838,
+                                     "TargetCount":  840,
+                                     "Equal":  false
+                                 },
+                     "ForeignKeys":  {
+                                         "SourceCount":  745,
+                                         "TargetCount":  745,
+                                         "Equal":  true
+                                     },
+                     "Modules":  {
+                                     "SourceCount":  249,
+                                     "TargetCount":  249,
+                                     "Equal":  true
+                                 },
+                     "Defaults":  {
+                                      "SourceCount":  12,
+                                      "TargetCount":  12,
+                                      "Equal":  true
+                                  },
+                     "Checks":  {
+                                    "SourceCount":  1,
+                                    "TargetCount":  1,
+                                    "Equal":  true
+                                },
+                     "Assemblies":  {
+                                        "SourceCount":  1,
+                                        "TargetCount":  1,
+                                        "Equal":  true
+                                    }
+                 },
+    "SourceSchemaUnchanged":  true,
+    "TargetTotalRows":  0,
+    "ApplicationConfigurationUnchanged":  true,
+    "VerifiedAt":  "2026-12-20T14:22:56.8013588Z"
+}

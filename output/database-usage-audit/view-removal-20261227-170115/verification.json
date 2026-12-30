@@ -1,0 +1,18 @@
+{
+  "original_catalog_unchanged": true,
+  "independent_removed_views": [
+    "UV_TaxInfo",
+    "Uv_TaxInvoice"
+  ],
+  "other_object_definitions_unchanged": true,
+  "indexes_unchanged": true,
+  "remaining_views": [
+    "UV_TaxInfo_BulkSale",
+    "UV_TaxSaleInvocie",
+    "UV_TissInfo",
+    "Uv_TissInvoice",
+    "vw_TaxGovermentInvoiceHeaderForShow",
+    "vwTaxHistory",
+    "vwTaxSendHistory"
+  ]
+}

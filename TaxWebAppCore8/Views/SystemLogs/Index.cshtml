@@ -1,132 +1,117 @@
-﻿@model TaxWebAppCore8.Models.SystemLogsPageModel
-
+@model TaxWebAppCore8.Models.SystemLogsPageModel
 @{
     ViewData["Title"] = "لاگ‌های سیستم";
+    string Preview(string text)
+    {
+        var line = text.Split('\n', 2)[0].TrimEnd('\r');
+        var separator = line.IndexOf(" - ", StringComparison.Ordinal);
+        if (separator >= 0) line = line[(separator + 3)..];
+        else if ((separator = line.IndexOf(" | ", StringComparison.Ordinal)) >= 0) line = line[(separator + 3)..];
+        return line.Length > 200 ? line[..200] + "…" : line;
+    }
 }
+<link rel="stylesheet" href="~/Content/SystemLogs.css" asp-append-version="true" />
+<section class="content system-logs" dir="rtl">
+    <header class="logs-heading">
+        <div class="logs-heading-title">
+            <span class="logs-heading-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+            <div><h1>لاگ‌های سیستم</h1><p>رویدادها و پاسخ سرویس‌ها را بررسی کنید.</p></div>
+        </div>
+        <span class="logs-current-mode"><span class="logs-status-dot" aria-hidden="true"></span>ثبت: @(Model.RegistrationMode == "ErrorsOnly" ? "فقط خطاها" : "همه لاگ‌ها")</span>
+    </header>
 
-<section class="content-header">
-    <h1>لاگ‌های سیستم</h1>
-</section>
+    @if (TempData["SystemLogsSaved"] is string saved)
+    {
+        <div class="logs-feedback logs-feedback--success" role="status"><i class="fa fa-check-circle" aria-hidden="true"></i>@saved</div>
+    }
+    @if (TempData["SystemLogsError"] is string error)
+    {
+        <div class="logs-feedback logs-feedback--error" role="alert"><i class="fa fa-exclamation-circle" aria-hidden="true"></i>@error</div>
+    }
+    <div asp-validation-summary="All" class="logs-validation" role="alert"></div>
 
-<section class="content">
-    <div class="box box-primary">
-        <div class="box-body">
-            <form asp-controller="SystemLogs" asp-action="Index" method="get">
+    <div class="logs-toolbar">
+        <form class="logs-filter-form" asp-controller="SystemLogs" asp-action="Index" method="get">
+            <div class="logs-field logs-field--file">
                 <label for="fileName">فایل لاگ</label>
-
-                <select id="fileName" name="fileName" class="form-control">
-                    <option value=""
-                            selected="@(string.IsNullOrEmpty(Model.SelectedFileName))">
-                        همهٔ فایل‌ها
-                    </option>
-
+                <select id="fileName" name="fileName" class="logs-select">
+                    <option value="" selected="@(string.IsNullOrEmpty(Model.SelectedFileName))">همه فایل‌ها</option>
                     @foreach (var file in Model.Files)
                     {
-                        <option value="@file.FileName"
-                                selected="@(Model.SelectedFileName == file.FileName)">
-                            @file.FileName —
-                            @file.LastWriteTime.ToString("yyyy/MM/dd HH:mm:ss")
-                        </option>
+                        <option value="@file.FileName" selected="@(Model.SelectedFileName == file.FileName)">@file.FileName — @file.LastWriteTime.ToString("yyyy/MM/dd HH:mm")</option>
                     }
                 </select>
+            </div>
+            <div class="logs-field">
+                <label for="level">نوع رویداد</label>
+                <select id="level" name="level" class="logs-select">
+                    <option value="" selected="@(Model.SelectedLevel == "")">همه نوع‌ها</option>
+                    <option value="Information" selected="@(Model.SelectedLevel == "Information")">Information — اطلاعات</option>
+                    <option value="Error" selected="@(Model.SelectedLevel == "Error")">Error — خطا</option>
+                    <option value="Warning" selected="@(Model.SelectedLevel == "Warning")">Warning — هشدار</option>
+                    <option value="Debug" selected="@(Model.SelectedLevel == "Debug")">Debug — جزئیات فنی</option>
+                    <option value="Unknown" selected="@(Model.SelectedLevel == "Unknown")">Unknown — بدون نوع</option>
+                </select>
+            </div>
+            <button type="submit" class="logs-button logs-button--refresh"><i class="fa fa-refresh" aria-hidden="true"></i>بازخوانی</button>
+        </form>
 
-                <button type="submit"
-                        class="btn btn-primary"
-                        style="margin-top:10px">
-                    نمایش / بازخوانی
-                </button>
-            </form>
+        <form class="logs-registration-form" asp-controller="SystemLogs" asp-action="SaveSettings" method="post">
+            <input type="hidden" name="version" value="@Model.SettingsVersion" />
+            <input type="hidden" name="fileName" value="@Model.SelectedFileName" />
+            <input type="hidden" name="level" value="@Model.SelectedLevel" />
+            <div class="logs-field">
+                <label for="registrationMode"><i class="fa fa-sliders" aria-hidden="true"></i>سطح ثبت لاگ</label>
+                <select id="registrationMode" name="mode" class="logs-select" disabled="@(!Model.SettingsAvailable)">
+                    <option value="All" selected="@(Model.RegistrationMode == "All")">همه لاگ‌ها</option>
+                    <option value="ErrorsOnly" selected="@(Model.RegistrationMode == "ErrorsOnly")">فقط خطاها (Error)</option>
+                </select>
+            </div>
+            <button type="submit" class="logs-button logs-button--save" disabled="@(!Model.SettingsAvailable)"><i class="fa fa-check" aria-hidden="true"></i>ذخیره</button>
+        </form>
+        <p class="logs-toolbar-note"><i class="fa fa-info-circle" aria-hidden="true"></i>ذخیره سطح ثبت فوراً اعمال می‌شود؛ لاگ‌های قبلی و سوابق صورتحساب‌ها حفظ می‌شوند.</p>
+    </div>
 
-            <p style="margin-top:15px">
-                آخرین @Model.Entries.Count رخداد، از جدید به قدیم
-            </p>
+    <div class="logs-results-heading">
+        <div><h2>رویدادها</h2><span class="logs-count">@Model.Entries.Count رخداد</span></div>
+        <div class="logs-results-actions">
+            <span class="logs-sort-note">جدیدترین ابتدا</span>
+            @if (Model.Entries.Count > 0)
+            {
+                <button type="button" class="logs-expand-all" data-expand-logs aria-expanded="false"><i class="fa fa-expand" aria-hidden="true"></i><span>بازکردن همه</span></button>
+            }
         </div>
     </div>
 
     @if (Model.Entries.Count == 0)
     {
-        <div class="alert alert-info">
-            لاگی برای نمایش پیدا نشد.
-        </div>
+        <div class="logs-empty"><i class="fa fa-inbox" aria-hidden="true"></i><strong>رویدادی برای نمایش نیست</strong><p>فیلترها را تغییر دهید یا دوباره بازخوانی کنید.</p></div>
     }
     else
     {
-        @foreach (var entry in Model.Entries)
-        {
-            <div class="box box-default">
-                <div class="box-header">
-                    <strong class="js-log-time">
-                        @entry.Timestamp.ToString("yyyy/MM/dd HH:mm:ss.fff")
-                    </strong>
-                    —
-                    <span class="js-log-file">@entry.FileName</span>
-
-                    <button type="button"
-                            class="btn btn-default btn-sm"
-                            style="float:left"
-                            title="کپی کل این رخداد"
-                            aria-label="کپی کل این رخداد"
-                            onclick="copySystemLog(this)">
-                        <i class="fa fa-copy"></i>
-                    </button>
-                </div>
-
-                <div class="box-body">
-                    <pre class="js-log-text"
-                         style="white-space:pre-wrap; direction:ltr; text-align:left;">@entry.Text</pre>
-                </div>
-            </div>
-        }
+        <div class="logs-list">
+            @foreach (var entry in Model.Entries)
+            {
+                var tone = entry.Level switch { "Error" => "error", "Information" => "info", "Warning" => "warning", _ => "neutral" };
+                var preview = Preview(entry.Text);
+                <details class="logs-entry logs-entry--@tone">
+                    <summary class="logs-entry-summary">
+                        <span class="logs-level logs-level--@tone js-log-level">@entry.Level</span>
+                        <time class="logs-entry-time js-log-time" datetime="@entry.Timestamp.ToString("yyyy-MM-ddTHH:mm:ss.fff")" dir="ltr">@entry.Timestamp.ToString("yyyy/MM/dd HH:mm:ss.fff")</time>
+                        <span class="logs-entry-file js-log-file" dir="ltr" title="@entry.FileName"><i class="fa fa-file-o" aria-hidden="true"></i>@entry.FileName</span>
+                        <span class="logs-entry-preview" dir="auto" title="@preview">@preview</span>
+                        <i class="fa fa-angle-down logs-entry-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="logs-entry-body">
+                        <div class="logs-detail-toolbar"><span>جزئیات رخداد</span><div><span class="logs-copy-status" role="status" aria-live="polite"></span><button type="button" class="logs-copy" data-copy-log aria-label="کپی کل این رخداد"><i class="fa fa-copy" aria-hidden="true"></i><span>کپی</span></button></div></div>
+                        <pre class="js-log-text" tabindex="0" aria-label="متن کامل رخداد">@entry.Text</pre>
+                    </div>
+                </details>
+            }
+        </div>
+        <p class="logs-footer-note">با بازکردن هر رخداد، متن کامل آن را ببینید. نتایج از انتهای فایل‌ها خوانده می‌شوند.</p>
     }
 </section>
-
 @section js_UAGManagment {
-    <script>
-        async function copySystemLog(button) {
-            // کادر مربوط به همان دکمه‌ای را پیدا می‌کنیم که کاربر کلیک کرده است.
-            const box = button.closest(".box");
-
-            const time = box.querySelector(".js-log-time").textContent.trim();
-            const fileName = box.querySelector(".js-log-file").textContent.trim();
-            const logText = box.querySelector(".js-log-text").textContent;
-
-            // تمام اطلاعات قابل‌مشاهدهٔ رخداد را برای کپی آماده می‌کنیم.
-            const textToCopy = time + " — " + fileName + "\n" + logText;
-
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    // روش اصلی در localhost و مرورگرهای جدید.
-                    await navigator.clipboard.writeText(textToCopy);
-                } else {
-                    // روش جایگزین برای مرورگرهایی که Clipboard API ندارند.
-                    const temporaryInput = document.createElement("textarea");
-                    temporaryInput.value = textToCopy;
-                    temporaryInput.style.position = "fixed";
-                    temporaryInput.style.opacity = "0";
-
-                    document.body.appendChild(temporaryInput);
-                    temporaryInput.select();
-
-                    const copied = document.execCommand("copy");
-                    temporaryInput.remove();
-
-                    if (!copied) {
-                        throw new Error("کپی انجام نشد.");
-                    }
-                }
-
-                // علامت تیک، موفقیت کپی را برای دو ثانیه نشان می‌دهد.
-                const icon = button.querySelector("i");
-                icon.className = "fa fa-check";
-                button.title = "کپی شد";
-
-                setTimeout(function () {
-                    icon.className = "fa fa-copy";
-                    button.title = "کپی کل این رخداد";
-                }, 2000);
-            } catch (error) {
-                alert("کپی لاگ انجام نشد. دسترسی کلیپ‌بورد مرورگر را بررسی کنید.");
-            }
-        }
-    </script>
+    <script src="~/Content/MyJS/SystemLogs.js" asp-append-version="true"></script>
 }

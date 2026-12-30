@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>&#x67E;&#x631;&#x62A;&#x627;&#x644; &#x645;&#x648;&#x62F;&#x6CC;&#x627;&#x646; &#x628;&#x627;&#x631;&#x627;&#x646;</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Bootstrap 3.3.7 -->
+    <link rel="stylesheet" href="/Content/dist/css/bootstrap-theme.css">
+
+    <!-- Bootstrap rtl -->
+    <link rel="stylesheet" href="/Content/dist/css/rtl.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/Content/bower_components/font-awesome/css/font-awesome.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="/Content/bower_components/Ionicons/css/ionicons.min.css">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="/Content/bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css">
+    <link rel="stylesheet" href="/Content/dist/css/AdminLTE.css">
+    <link rel="stylesheet" href="/css/bootstrap-multiselect.css">
+    <link rel="stylesheet" href="/css/select2.min.css">
+
+    <link rel="stylesheet" href="/Content/dist/css/skins/_all-skins.min.css">
+    <link href="/Content/MdBootstrapPersianDateTimePicker/jquery.Bootstrap-PersianDateTimePicker.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <script src="/Content/MdBootstrapPersianDateTimePicker/jalaali.js"></script>
+
+    <link href="/Scripts/pnotify/dist/pnotify.css" rel="stylesheet" />
+    <link href="/Scripts/pnotify/dist/pnotify.buttons.css" rel="stylesheet" />
+    <link href="/Scripts/pnotify/dist/pnotify.nonblock.css" rel="stylesheet" />
+
+    <style type="text/css">
+        /*.item {
+                    margin: 0;
+                }
+                .no-gap {
+                    margin: 0;
+                }*/
+        body {
+            font-size: 16px; /* Default font size */
+            background-color: darkgrey; /* پنل کمی روشن‌تر از قبل */
+        }
+
+       .content-wrapper {
+            font-size: 16px; /* Default font size */
+            background-color: lightgray; /* پنل کمی روشن‌تر از قبل */
+        }
+
+        .x_panel, .myContainer {
+            background-color: lightgray; /* پنل کمی روشن‌تر از قبل */
+            border: 1px solid #3e4f5c;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        button {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        i {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .button {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        table {
+            font-family: 'Segoe UI', Tahoma;
+            font-size: 16px;
+        }
+
+        .row_selected {
+            background-color: cornflowerblue !important;
+            color: black;
+            font-weight: bold;
+        }
+
+        .autocomplete {
+            position: relative;
+            display: inline-block;
+        }
+
+        .autocomplete-items {
+            position: absolute;
+            border: 1px solid #d4d4d4;
+            border-bottom: none;
+            border-top: none;
+            z-index: 99;
+            /*position the autocomplete items to be the same width as the container:*/
+            top: 100%;
+            left: 0;
+            right: 0;
+        }
+
+            .autocomplete-items div {
+                padding: 10px;
+                cursor: pointer;
+                background-color: #fff;
+                border-bottom: 1px solid #d4d4d4;
+            }
+
+                /*when hovering an item:*/
+                .autocomplete-items div:hover {
+                    background-color: #e9e9e9;
+                }
+
+        /*when navigating through the items using the arrow keys:*/
+        .autocomplete-active {
+            background-color: DodgerBlue !important;
+            color: #ffffff;
+        }
+
+        .modal-fullscreen {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            top: 0;
+            left: 0;
+        }
+
+        .min {
+            width: 250px;
+            height: 35px;
+            overflow: hidden !important;
+            padding: 0px !important;
+            margin: 0px;
+            position: absolute !important;
+        }
+
+            .min .modal-dialog, .min .modal-content {
+                height: 100%;
+                width: 100%;
+                margin: 0px !important;
+                padding: 0px !important;
+            }
+
+            .min .modal-header {
+                height: 100%;
+                width: 100%;
+                margin: 0px !important;
+                padding: 3px 5px !important;
+            }
+
+        .display-none {
+            display: none;
+        }
+
+        .modal {
+            overflow-y: auto;
+        }
+
+            .modal.show {
+                z-index: 1050;
+            }
+
+        .modal-backdrop {
+            z-index: 1030;
+        }
+
+            .modal-backdrop.show {
+                z-index: 1040;
+            }
+
+        .content-wrapper {
+            max-height: 80vh; /* Set a maximum height for the content wrapper */
+            overflow-y: auto; /* Allow vertical scrolling if content exceeds max height */
+            padding: 20px; /* Optional: Add some padding */
+        }
+
+        .table {
+            width: 100%; /* Ensure the table takes the full width */
+            table-layout: auto; /* Adjust table layout */
+        }
+
+
+        .mt {
+            margin-top: 20px;
+        }
+
+        .main-header .navbar .company-contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 24px;
+            padding: 7px 16px;
+            border: 1px solid rgba(255, 255, 255, .42);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 20px;
+            box-shadow: none;
+        }
+
+        .main-header .navbar .company-contact-link:hover,
+        .main-header .navbar .company-contact-link:focus {
+            background: rgba(255, 255, 255, .22);
+            border-color: rgba(255, 255, 255, .7);
+            color: #fff;
+            text-decoration: none;
+        }
+
+    </style>
+        <style>
+            /* نوار بالایی امید را با نوار کناری هماهنگ و سرمه‌ای می‌کنیم. */
+            body.skin-blue {
+                background-color: #fff;
+            }
+
+            body.skin-blue .wrapper {
+                min-height: 100vh;
+                height: auto;
+                overflow-y: visible;
+                background: #fff;
+            }
+
+            .skin-blue .content-wrapper {
+                max-height: none;
+                min-height: calc(100vh - 120px);
+                overflow-y: visible;
+                background-color: #eef2f5;
+            }
+
+            .skin-blue .main-header .navbar {
+                background-color: #30465a;
+            }
+
+            .skin-blue .main-header .navbar .sidebar-toggle:hover,
+            .skin-blue .main-header .navbar .sidebar-toggle:focus {
+                background-color: #26394b;
+            }
+
+            .skin-blue .main-header .logo {
+                background-color: #263746;
+            }
+
+            .skin-blue .main-header .logo:hover {
+                background-color: #202f3c;
+            }
+
+            .skin-blue .main-header .logo .logo-lg {
+                visibility: hidden;
+            }
+
+            .skin-blue .main-header .navbar .omid-navbar-title {
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 50px;
+                display: flex;
+                align-items: center;
+                color: #fff;
+                font-size: 17px;
+                font-weight: 700;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+
+            .skin-blue .main-footer {
+                background-color: #30465a;
+                border-top-color: #26394b;
+                color: #fff;
+                min-height: 50px;
+            }
+
+            .skin-blue .main-footer a,
+            .skin-blue .main-footer a:hover {
+                color: #fff;
+            }
+
+            .skin-blue .main-footer .footer-version {
+                float: right;
+                direction: ltr;
+                color: #d8e0e6;
+                font-size: 11px;
+                line-height: 20px;
+            }
+        </style>
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="wrapper">
+
+        <header class="main-header">
+            <a href="/Content/index2.html" class="logo">
+                <span class="logo-mini">پنل</span>
+                <span class="logo-lg"><b>&#x67E;&#x631;&#x62A;&#x627;&#x644; &#x645;&#x648;&#x62F;&#x6CC;&#x627;&#x646; &#x628;&#x627;&#x631;&#x627;&#x646;</b></span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+                    <span class="omid-navbar-title">پرتال مودیان باران</span>
+                <a href="https://arghamnegargroup.com/" target="_blank" rel="noopener noreferrer" class="company-contact-link hidden-xs">
+                    <i class="fa fa-headphones" aria-hidden="true"></i>
+                    <span>ارتباط با شرکت</span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu" id="NoteClick"
+                            onclick="MDL_EntityComment.MDL_EntityComment_ShowAdmin();">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img src="/Content/dist/img/sticky3.png" class="user-image" alt="User Image">
+                                <span class="hidden-xs">یادداشت ها</span>
+                            </a>
+                        </li>
+
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img src="/Content/dist/img/avatar5.png" class="user-image" alt="User Image">
+                                <span class="hidden-xs">نام کاربر</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img src="/Content/dist/img/avatar5.png" class="img-circle" alt="User Image">
+
+                                    <p>
+                                        نام کاربر
+                                        <small>سمت</small>
+                                    </p>
+                                </li>
+                                <li class="user-body">
+                                    <div class="row">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">صفحه من</a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">فروش</a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">وضعیت ارسالی</a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-right">
+                                        <a href="#" class="btn btn-default btn-flat">پروفایل</a>
+                                    </div>
+                                    <div class="pull-left">
+                                        <a href="#" class="btn btn-default btn-flat">خروج</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <div class="user-panel">
+                    <div class="pull-right image">
+                        <img src="/Content/dist/img/user-placeholder.svg" class="img-circle" alt="تصویر پیش‌فرض کاربر">
+                    </div>
+                    <div class="pull-right info">
+                        <p>نام کاربر</p>
+                        <a href="#"><i class="fa fa-circle text-success"></i> آنلاین</a>
+                    </div>
+                </div>
+                <ul class="sidebar-menu" data-widget="tree">
+                    <li class="header">منو</li>
+
+                        <li id="menu-invoice">
+                            <a href="/SendInvoice">
+                                <i class="fa fa-file-text-o"></i>
+                                <span>پنل ارسال صورتحساب</span>
+                            </a>
+                        </li>
+                        <li id="menu-inquiry">
+                            <a href="/RimaCalculate/Inquiry">
+                                <i class="fa fa-search"></i>
+                                <span>پنل استعلام صورتحساب</span>
+                            </a>
+                        </li>
+                            <li id="menu-rima-cancellation">
+                                <a href="/RimaCancellation">
+                                    <i class="fa fa-ban"></i>
+                                    <span>ابطال صورتحساب</span>
+                                </a>
+                            </li>
+                        <li class="header">گزارشات</li>
+                        <li id="menu-omid-dashboard">
+                            <a href="/RimaCalculate/Dashboard">
+                                <i class="fa fa-bar-chart" aria-hidden="true"></i>
+                                <span> وضعیت صورت حساب</span>
+                            </a>
+                        </li>
+
+                    <li class="header">ابزارهای سیستم</li>
+                        <li id="menu-system-logs">
+                            <a href="/SystemLogs">
+                                <i class="fa fa-file-text-o"></i>
+                                <span>لاگ‌های سیستم</span>
+                            </a>
+                        </li>
+
+                    <li id="menu-settings" class="treeview ">
+    <a href="#">
+        <i class="fa fa-sliders" aria-hidden="true"></i>
+        <span>تنظیمات</span>
+        <span class="pull-left-container"><i class="fa fa-angle-right pull-left"></i></span>
+    </a>
+    <ul class="treeview-menu">
+        <li id="menu-customer-settings" class="">
+            <a href="/SystemTools/Unlock?target=customer">
+                <i class="fa fa-circle-o" aria-hidden="true"></i>
+                <span>تنظیمات ارسال</span>
+            </a>
+        </li>
+    </ul>
+</li>
+
+                    <li id="menu-tax-item-import" class="">
+                        <a href="/TaxItemImport">
+                            <i class="fa fa-upload" aria-hidden="true"></i>
+                            <span>ورود شناسه مالیاتی کالا</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <style>
+
+ 
+    #butensDiv .btn {
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 8px 12px;
+        margin: 4px;
+        color: #ffffff;
+        transition: 0.2s;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: inline-flex;
+        align-items: center;
+    }
+
+        #butensDiv .btn i {
+            margin-left: 5px;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+    .custom-search {
+        background-color: #3498db; /* آبی */
+    }
+
+        .custom-search:hover {
+            background-color: #2980b9;
+        }
+
+    .custom-select-all {
+        background-color: #7f8c8d; /* خاکستری خنثی */
+    }
+
+        .custom-select-all:hover {
+            background-color: #606b6b;
+        }
+
+    .custom-send-group {
+        background-color: #27ae60; /* سبز ارسال */
+    }
+
+        .custom-send-group:hover {
+            background-color: #1e8449;
+        }
+
+    .custom-excel {
+        background-color: #16a085; /* سبزآبی برای اکسل */
+    }
+
+        .custom-excel:hover {
+            background-color: #128770;
+        }
+
+    .custom-check-connection {
+        background-color: #e67e22; /* نارنجی برای تست */
+    }
+
+
+    .content-header {
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+        padding-bottom: 4px;
+        color: #2c3e50;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .page-subtitle {
+        font-size: 16px;
+        color: #7f8c8d;
+        font-weight: normal;
+    }
+
+    /* اگر کل صفحه راست‌ چین است */
+    .text-right {
+        text-align: right;
+    }
+
+
+
+    /* ردیف انتخاب‌شده توسط کاربر */
+    table.dataTable tr.selected tr.row_selected {
+        background-color: #cce5ff !important;
+        color: #004085 !important;
+        font-weight: bold;
+    }
+
+    /* آیکون '+' با رنگ ملایم */
+    td.details-control i {
+        color: #555;
+        font-size: 16px;
+    }
+
+    td.details-control:hover i {
+        color: #007bff;
+        cursor: pointer;
+    }
+
+
+
+
+
+
+        .custom-check-connection:hover {
+            background-color: #cf711f;
+        }
+    .custom-blue-notification {
+        background-color: #3498db !important;
+        border-color: #2980b9 !important;
+        left: 20px !important; /* Adjust the distance from the left edge */
+        top: 150px !important; /* Adjust the vertical positioning */
+        right: auto !important;
+    }
+
+        .custom-blue-notification h4,
+        .custom-blue-notification div {
+            color: #ffffff !important;
+        }
+
+
+    /* فونت کلی جدول */
+    table.dataTable {
+        font-family: "IRANSans", "Vazir", "Tahoma", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        border: 1px solid #aaa;
+        background-color: #fefefe;
+    }
+
+        /* عنوان ستون‌ها */
+        table.dataTable thead th {
+            font-size: 16px;
+            font-weight: 700;
+            background-color: #dcdcdc;
+            color: #1a1a1a;
+            text-align: center;
+            border-bottom: 2px solid #999;
+            padding: 12px 8px;
+        }
+
+        /* سطرهای بدنه */
+        table.dataTable tbody td {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            text-align: center;
+            padding: 10px;
+            line-height: 1.8;
+            border-bottom: 1px solid #ccc;
+            vertical-align: middle;
+        }
+
+        /* سطرها در حالت عادی و hover */
+        table.dataTable tbody tr {
+            background-color: #fff;
+            transition: background-color 0.3s ease;
+        }
+
+            table.dataTable tbody tr:hover {
+                background-color: #f2f2f2;
+            }
+
+        /* سطر انتخاب‌شده */
+        table.dataTable tr.selected {
+            background-color: #cbe2ff !important;
+            color: #0d2a4d !important;
+            font-weight: 700;
+        }
+
+    /* وضعیت‌ها با رنگ ویژه */
+    .row-error {
+        background-color: #fa5555 !important;
+        color: #9f0000 !important;
+        font-weight: 700;
+    }
+
+    .row-success {
+        background-color: #70ff85 !important;
+        color: #12733f !important;
+        font-weight: 700;
+    }
+
+    .row-warning {
+        background-color: #fcbc0a !important;
+        color: #fcbc0a !important;
+        font-weight: 700;
+    }
+
+    /* آیکون‌های expandable */
+    td.details-control i {
+        color: #333;
+        font-size: 17px;
+    }
+
+    td.details-control:hover i {
+        color: #007bff;
+        cursor: pointer;
+    }
+
+
+
+    .x_panel, .myContainer {
+        background-color: darkgrey; /* پنل کمی روشن‌تر از قبل */
+        border: 1px solid #3e4f5c;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px;
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+
+    .custom-blue-notification {
+        background-color: #3498db !important;
+        border-color: #2980b9 !important;
+        left: 20px !important; /* Adjust the distance from the left edge */
+        top: 200px !important; /* Adjust the vertical positioning */
+        right: auto !important;
+    }
+
+        .custom-blue-notification h4,
+        .custom-blue-notification div {
+            color: #ffffff !important;
+        }
+
+    .custom-select {
+        color: black; /* رنگ متن غیر انتخاب شده */
+        font-weight: bold; /* پر رنگ کردن متن */
+    }
+
+        /* رنگ متن گزینه‌ها */
+        .custom-select option {
+            color: black; /* رنگ متن گزینه‌ها */
+            font-weight: bold; /* پر رنگ کردن متن گزینه‌ها */
+        }
+
+        /* برای تغییر رنگ متن گزینه‌های انتخاب شده */
+        .custom-select:focus {
+            color: green; /* رنگ متن باکس در حالت فوکوس */
+        }
+
+        /* اگر بخواهید رنگ متن انتخاب شده را به مشکی تغییر دهید */
+        .custom-select option:checked {
+            color: green; /* رنگ متن گزینه‌های انتخاب شده */
+        }
+
+    .select2-container .select2-selection--multiple .select2-selection__choice {
+        background-color: green; /* رنگ پس‌زمینه انتخاب شده */
+        color: white; /* رنگ متن انتخاب شده */
+        font-weight: bold; /* پررنگ کردن متن انتخاب شده */
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: green; /* رنگ پس‌زمینه انتخاب شده */
+        color: white; /* رنگ متن انتخاب شده */
+        font-weight: bold; /* پررنگ کردن متن انتخاب شده */
+    }
+</style>
+    <link rel="stylesheet" href="/Content/OmidTheme.css?v=Q2ORurKpBUcj2SjMkfaKz_PK6KnSncL94BkOQd2pKoc" />
+<div id="omidSendPage" class="col-md-12 col-sm-12 col-xs-12" style="direction:rtl;">
+
+
+    <div class="" style="direction:rtl;width:100% !important;">
+        <div class="x_panel" style="width:100%">
+                <div class="omid-card-heading">
+                    <span class="omid-card-heading-icon" aria-hidden="true">
+                        <i class="fa fa-paper-plane-o"></i>
+                    </span>
+                    <h1>پنل ارسال صورتحساب</h1>
+                </div>
+            <div class="card-body">
+                <form id="frmSearch">
+                    <div class="row form-group" style="margin:0;">
+
+                        <div class="col-md-3 col-sm-4 col-xs-12 form-group">
+                            <label class="control-label col-md-3 col-sm-12 col-xs-12 col-lg-3 col-xl-3" for="txtFromDate">
+                                از تاریخ
+                            </label>
+                            <div class="col-md-9 col-sm-12 col-xs-12 col-lg-9 col-xl-9">
+                                <div class="input-group">
+                                    <div class="input-group-addon" data-mddatetimepicker="true" data-trigger="click" data-targetselector="#txtFromDate" data-groupid="group1"
+                                         data-fromdate="true" data-enabletimepicker="true" data-placement="left">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </div>
+                                    <input type="text" class="form-control" id="txtFromDate" value="1405/10/01 00:00:00" dir="ltr" placeholder="تاریخ و ساعت شروع" data-mddatetimepicker="true" data-trigger="click"
+                                           data-targetselector="#txtFromDate" data-groupid="group1" data-fromdate="true" data-enabletimepicker="true" data-placement="bottom" />
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-4 col-xs-12 form-group">
+                            <label class="control-label col-md-3 col-sm-12 col-xs-12 col-lg-3 col-xl-3" for="txtToDate">
+                                تا تاریخ
+                            </label>
+                            <div class="col-md-9 col-sm-12 col-xs-12 col-lg-9 col-xl-9">
+                                <div class="input-group">
+                                    <div class="input-group-addon" data-mddatetimepicker="true" data-trigger="click" data-targetselector="#txtToDate" data-groupid="group1"
+                                         data-todate="true" data-enabletimepicker="true" data-placement="left">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </div>
+                                    <input type="text" class="form-control" id="txtToDate" value="1405/10/09 10:07:57" dir="ltr" placeholder="تاریخ و ساعت پایان" data-mddatetimepicker="true" data-trigger="click"
+                                           data-targetselector="#txtToDate" data-groupid="group1" data-todate="true" data-enabletimepicker="true" data-placement="bottom" />
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-4 col-xs-12 form-group">
+                            <label class="control-label col-md-3 col-sm-12 col-xs-12 col-lg-3 col-xl-3" for="cmdStat">
+                                وضعیت
+                            </label>
+                            <div class="col-md-9 col-sm-12 col-xs-12 col-lg-9 col-xl-9">
+                                <select id="cmdStat" class="form-control select">
+                                    <option value="1" selected>ارسال نشده</option>
+                                    <option value="2">ارسال شده(وضعیت نامشخص)</option>
+                                    <option value="3">ارسال شده با خطا</option>
+                                    <option value="4">ارسال موفق</option>
+                                    <option value="-1">همه</option>
+                                </select>
+                                <select id="cmbErrorTypes" class="form-control select">
+                                    <option>همه</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-4 col-xs-12 form-group">
+                                <div class="omid-store-field" dir="rtl">
+    <div class="omid-store-label"><label for="cmbStores">فروشگاه</label><button type="button" class="omid-store-clear" hidden>پاک‌کردن انتخاب</button></div>
+    <select id="cmbStores" multiple class="form-control" dir="rtl" aria-label="انتخاب فروشگاه‌ها" aria-describedby="omidStoreHint"></select>
+    <div class="omid-store-footer">
+        <span id="omidStoreHint" role="status" hidden></span>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class=" row">
+                <div class="form-group" id="butensDiv" style="float:right;">
+                    <button type="button" id="btnSearch" class="btn custom-search">
+                        <i class="fa fa-search"></i> جستجو
+                    </button>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8AAAAAAAAAAAAAAAAAAAAAD_en055P6qOzGpeSNOHuC0Fqvg9peWJy-b1jHD9jeGoL1q5EZfERdyRhnxyy1dvQ8ywl3jwWB43osc_yfwEqi1Kw" />                        <button type="button" id="btnIndependentLoad" class="btn custom-search" data-url="/RimaCalculate/LoadInvoices">
+                            <i class="fa fa-download" aria-hidden="true"></i> آماده‌سازی صورتحساب‌ها
+                        </button>
+                        <span id="independentLoadStatus" role="status" aria-live="polite"></span>
+
+                    <button type="button" id="btnSelectAll" class="btn custom-select-all">
+                        <i class="fa fa-check-square-o"></i> انتخاب همه
+                    </button>
+
+                        <button type="button" id="btnSendGroupForTax" class="btn custom-send-group">
+                            <i class="fa fa-paper-plane"></i> &#x627;&#x631;&#x633;&#x627;&#x644; &#x635;&#x648;&#x631;&#x62A;&#x62D;&#x633;&#x627;&#x628;
+                        </button>
+
+
+                    <button type="button" id="btnExportExcel" class="btn custom-excel">
+                        <i class="fa fa-file-excel-o"></i> خروجی اکسل
+                    </button>
+
+                    <button type="button" id="btnExportExcelSummary" class="btn custom-excel">
+                        <i class="fa fa-file-excel-o"></i> خروجی اکسل خلاصه
+                    </button>
+
+                    <button type="button" id="btnExportExcelInq" class="btn custom-excel">
+                        <i class="fa fa-file-excel-o"></i> خروجی اکسل با استعلام
+                    </button>
+
+                    <button type="button" id="btnCheckConnection" class="btn custom-check-connection">
+                        <i class="fa fa-check-square"></i> تست ارتباط
+                    </button>
+                </div>
+
+                <div class="row" id="waiting" style="text-align:center;display:none"><span style="color:red;">عملیات ممکن است طول بکشد لطفا صبر کنید</span></div>
+            </div>
+        </div>
+
+        <div class="x_panel">
+            <div class="panel-body" id="MDL_REPPersonlyF_mdlGroupingActionOnCards_TblPersonsDiv"
+                 style="">
+                <div class="col-md-12" style="">
+                    <div class="x_content">
+                            <div class="omid-table-toolbar">
+                                <h2><i class="fa fa-list-alt" aria-hidden="true"></i> صورتحساب‌ها</h2>
+                                <div class="omid-table-search">
+                                    <label for="omidInvoiceSearch">جستجو در نتایج</label>
+                                    <div><i class="fa fa-search" aria-hidden="true"></i><input id="omidInvoiceSearch" type="search" placeholder="شماره فاکتور، مشتری یا شعبه…" /></div>
+                                </div>
+                            </div>
+                        <div class="table-responsive">
+                            <table id="tblDoNotSend" class="table table-striped table-bordered table-sm jambo_table  dt-responsive " style="width: 100%">
+
+                                <thead>
+                                    <tr>
+                                        <th>sendStat</th>
+                                        <th>sendStat</th>
+                                        <th>Index</th>
+                                        <th>Index</th>
+                                        <th>invoiceId</th>
+                                        <th>RealInvoiceNumber</th>
+                                        <th>persianCreateDate</th>
+                                        <th>persianCreateDate</th>
+                                        <th>customerName</th>
+                                        <th>customerName</th>
+                                        <th>customerName</th>
+                                        <th>customerName</th>
+                                        <th>invoiceDescription</th>
+                                        <th>totalPrice</th>
+                                        <th>totalDiscount</th>
+                                        <th>netPrice</th>
+                                        <th>totalTax</th>
+                                            <th>Operations</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+        </div>
+        <footer class="main-footer text-left">
+            <strong>&copy; 2019-2025 <a href="https://arghamnegargroup.com/">Argham Negar Group</a></strong>
+            <span class="footer-version" aria-label="نسخهٔ نرم‌افزار">Version 5.0.0.4</span>
+        </footer>
+
+        <aside class="control-sidebar control-sidebar-dark">
+            <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
+                <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
+                <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
+            </ul>
+
+
+        </aside>
+
+        <div class="control-sidebar-bg"></div>
+    </div>
+    <div>
+        
+<div id="MDL_EntityComments" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="MDL_EC_EntityCommentsLabel">یادداشت</h4>
+            </div>
+            <div class="modal-body">
+                <form id="MDL_EC_frm">
+                    <div class="x_panel row">
+                        <div class="form-group">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12" for="MDL_EC_Subject">
+                                عنوان <span class="required">*</span>
+                            </label>
+
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <input id="MDL_EC_Subject" type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12" for="MDL_EC_Comment">
+                                تاریخ <span class="required">*</span>
+                            </label>
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="input-group">
+                                    <div class="input-group-addon" data-mddatetimepicker="true" data-trigger="click" data-targetselector="#MDL_EC_EventDate" data-groupid="group1"
+                                         data-fromdate="true" data-enabletimepicker="false" data-placement="top">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </div>
+                                    <input type="text" class="form-control" id="MDL_EC_EventDate" placeholder="تاریخ موضوع" data-mddatetimepicker="true" data-trigger="click"
+                                           data-targetselector="#MDL_EC_EventDate" data-groupid="group1" data-fromdate="true" data-enabletimepicker="false" data-placement="bottom" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12" for="MDL_EC_Comment">
+                                متن <span class="required">*</span>
+                            </label>
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <textarea id="MDL_EC_Comment" required="required" name="textarea"
+                                          class="form-control col-md-12 col-xs-12"></textarea>
+                            </div>
+                        </div>
+                        <div class="x_content">
+                            <div class="text-left col-md-3">
+                                <br />
+                                <button id="MDL_EC_AddCommentBtn"
+                                        class="btn btn-success" type="button" style="width: 100%;">
+                                    <i class="fa fa-save" style="color:
+    black; font-size: 16px; font-weight: bold">   ذخیره </i>
+
+
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+
+                        <div class="x_content">
+                            <label class="control-label col-md-12 col-sm-12 col-xs-12" for="MDL_EC_tblCGRLastComment">
+                                یادداشت ها
+                            </label>
+                            <div class="col-md-12">
+                                <table id="MDL_EC_tblCommentList" class="table table-striped table-bordered jambo_table dt-responsive" data-searching="false" data-paging="true" data-info="false" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>fid</th>
+                                            <th>index</th>
+                                            <th>person</th>
+                                            <th>subject</th>
+                                            <th>date</th>
+                                            <th>operation</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-dismiss="modal">بستن</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    </div>
+    <script src="/Content/bower_components/jquery/dist/jquery.min.js"></script>
+    <script src="/Content/Tools/MDL_APIListAddress.js"></script>
+
+    <script src="/Content/bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/Content/PersianDateTimePicker/persian-date.min.js"></script>
+    <script src="/Content/PersianDateTimePicker/persian-datepicker.min.js"></script>
+    <script src="/Content/MdBootstrapPersianDateTimePicker/jquery.Bootstrap-PersianDateTimePicker.js"></script>
+    <script src="/Content/bower_components/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="/Content/bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script src="/Content/bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="/Content/bower_components/fastclick/lib/fastclick.js"></script>
+    <script src="/Content/dist/js/adminlte.min.js"></script>
+    <script src="/Content/dist/js/demo.js"></script>
+    <script src="/Content/MyJS/custom.js"></script>
+    <script src="/Content/MyJS/MDL_EC_EntityComments.js"></script>
+    <script src="/css/bootstrap-multiselect.min.js"></script>
+    <script src="/css/select2.min.js"></script>
+
+    <script src="/Content/MyJS/lodash.min.js"></script>
+    <script src="/Content/MyJS/dataTables.select.min.js"></script>
+
+    <script src="/scripts/pnotify/dist/pnotify.js"></script>
+    <script src="/scripts/pnotify/dist/pnotify.buttons.js"></script>
+
+    <script src="/scripts/signalr.min.js"></script>
+
+    
+    <script src="/Content/MyJS/TaxOperationStatus.js?v=Bh6IihiSe1pn3nrrhTB8fcaWg2ERtV3YbN5kA12VyE4"></script>
+
+        <script src="/Content/MyJS/OmidStoreFilter.js?v=XJJBKs0sb661Lj-0OR4zt-xqxGBrtMRYlC2HH-9zPOM"></script>
+        <script src="/Content/MyJS/SendInvoice.js?v=QK4LOFMXF7j7x4863Eg8ZMpqms_1ev8_WGGoLO0Cqjg"></script>
+        <script src="/Content/MyJS/IndependentRimaWorkflow.js?v=HjZclSbdPqaCb0lcTpoy5uKKTG4TYo_DUeq2BT4GdB0"></script>
+
+</body>
+</html>

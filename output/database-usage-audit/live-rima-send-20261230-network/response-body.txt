@@ -1,0 +1,1 @@
+{"isSuccess":true,"messages":[],"data":[{"isSuccess":false,"messages":["برای ارسال صورتحساب خارج از مهلت 15 روزه سازمان، قاعده ارسال صورتحساب ماده ۹ باید مقدار ۱ باشد"],"data":null}]}

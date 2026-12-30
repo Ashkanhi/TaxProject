@@ -1,0 +1,9 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Procedure": "dbo.Usp_TaxCartable_DetailInfo",
+  "DetailRows": 1,
+  "UnitValues": [
+    1627
+  ],
+  "InvoicesSent": 0
+}

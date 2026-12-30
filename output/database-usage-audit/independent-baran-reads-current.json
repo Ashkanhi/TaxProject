@@ -1,0 +1,314 @@
+[
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "CustomerView",
+    "SourceType": "V",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "Department",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "Item",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "ItemCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "ItemDepartmentAssignmentView",
+    "SourceType": "V",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "SaleInvoiceLineItem",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "SaleInvoiceLineItemReference",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetInvoiceHeaderForSend",
+    "SourceObject": "StockDocument",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "TaxGovermentGetListInvoiceHeaderForShow",
+    "SourceObject": "ConvertToGregorianDate",
+    "SourceType": "FN",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "CustomerView",
+    "SourceType": "V",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "Department",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "Item",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "ItemCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "ItemDepartmentAssignmentView",
+    "SourceType": "V",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "SaleInvoiceLineItem",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxCartable_DetailInfo",
+    "SourceObject": "StockDocument",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxInnoGenerator",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_TaxInnoGenerator",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_UniqueTaxidGenerator",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Detail",
+    "SourceObject": "Department",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Detail",
+    "SourceObject": "ItemDepartmentAssignment",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Detail",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Detail",
+    "SourceObject": "SaleInvoiceLineItem",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "CustomerView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "Item",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "ItemCustomField",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_CalcTaxpayer_Header",
+    "SourceObject": "SaleInvoiceLineItemReference",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Uv_IndependentRima_LegacyCartable",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "سازگاری سوابق قدیمی"
+  },
+  {
+    "Owner": "Uv_IndependentRima_LegacyCartable",
+    "SourceObject": "SaleInvoiceCustomField",
+    "SourceType": "U",
+    "Stage": "سازگاری سوابق قدیمی"
+  },
+  {
+    "Owner": "Uv_IndependentRima_Stores",
+    "SourceObject": "Store",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "CustomerView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "EmployeeView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "Item",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "ItemCustomField",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "ItemDepartmentAssignmentView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "SaleInvoiceTaxReference",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "StockDocument",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "StockDocumentLineItem",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "SupplierView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxInfo_BulkSale",
+    "SourceObject": "ThirdPartyView",
+    "SourceType": "V",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "UV_TaxSaleInvocie",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آبجکت نگه‌داشته‌شده؛ خارج از مسیر اصلی آمادهٔ جدید"
+  },
+  {
+    "Owner": "Usp_UpdateTaxCartable (dynamic SQL)",
+    "SourceObject": "SaleInvoice",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Usp_UpdateTaxCartable (dynamic SQL)",
+    "SourceObject": "SaleInvoiceLineItem",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Usp_UpdateTaxCartable (dynamic SQL)",
+    "SourceObject": "StockDocument",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "Usp_UpdateTaxCartable (dynamic SQL)",
+    "SourceObject": "StockDocumentLineItem",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  },
+  {
+    "Owner": "DBBridge.GetStore (C#)",
+    "SourceObject": "Store",
+    "SourceType": "U",
+    "Stage": "آماده‌سازی / اطلاعات عمومی"
+  }
+]

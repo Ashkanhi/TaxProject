@@ -1,0 +1,35 @@
+{
+  "Passed": true,
+  "ReadOnly": true,
+  "PreparationExecuted": false,
+  "ExternalApiCalled": false,
+  "Database": "Taxpayers_\u0650DB",
+  "Total": 570929,
+  "Filtered": 570929,
+  "PageSize": 25,
+  "FirstPageMilliseconds": 1864.9789,
+  "NextPageMilliseconds": 1705.9895,
+  "SearchMilliseconds": 4278.9292,
+  "Checks": [
+    {
+      "Name": "Live SQL page size",
+      "Passed": true,
+      "Detail": "570929 eligible invoices, only 25 returned per request; first 1865 ms, next 1706 ms."
+    },
+    {
+      "Name": "Live SQL pages distinct",
+      "Passed": true,
+      "Detail": "Stable date and unique ID ordering."
+    },
+    {
+      "Name": "Live global search",
+      "Passed": true,
+      "Detail": "1 matching invoices; 4279 ms."
+    },
+    {
+      "Name": "Live list reads preserve state",
+      "Passed": true,
+      "Detail": "No preparation, send, inquiry or data changes."
+    }
+  ]
+}

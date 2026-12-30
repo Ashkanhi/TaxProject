@@ -34,13 +34,37 @@ BMain.ServerResourcesPath = Path.Combine(
     AppContext.BaseDirectory,
     "Resources");
 
-// راه‌اندازی منطق فعلی برنامه و بررسی اشیای موردنیاز دیتابیس.
+// اتصال اصلی تنظیمات و مودیان؛ حالت مستقل یک اتصال خواندن جدا برای فروش دارد.
 var customerSettings = TaxConfigurationStore.Open(
     builder.Configuration.GetConnectionString("TaxConfiguration"),
     BMain.ServerResourcesPath);
 builder.Services.AddSingleton(customerSettings);
-_ = new BMain(customerSettings.LoadServerInfo());
-DatabaseStartupInitializer.EnsureRequiredObjects(BMain.SrvInfo.DBConn);
+builder.Services.AddSingleton<DatabaseInstallationService>();
+var databaseReadiness = new DatabaseReadiness();
+builder.Services.AddSingleton(databaseReadiness);
+builder.Services.AddSingleton<CustomerServiceRuntime>();
+var systemLogSettings = new SystemLogSettingsStore(customerSettings);
+_ = systemLogSettings.Read();
+builder.Services.AddSingleton(systemLogSettings);
+builder.Services.AddSingleton(new SystemLogReader(Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ArghamFinanceCompany", "Logs")));
+var customer = customerSettings.LoadServerInfo();
+BMain.SrvInfo = customer;
+try
+{
+    IndependentRimaDatabase.ConfigureSelectedService(customer, builder.Configuration);
+    IndependentRimaDatabase.ValidateLayout(customer);
+    _ = new BMain(customer);
+}
+catch (Exception ex) when (ServiceTypes.IsIndependentRimaCalculate(customer.ServiceType) &&
+    (ex is InvalidOperationException or System.Data.SqlClient.SqlException))
+{
+    // Keep settings/install instructions available; financial routes and the
+    // nightly invoice job remain blocked until a successful restart.
+    databaseReadiness.Message = "آماده‌سازی دیتابیس مستقل کامل نیست. نام باران و چک‌لیست نصب را در تنظیمات بررسی کنید؛ پس از تکمیل نصب، برنامه را راه‌اندازی مجدد کنید.";
+}
+if (databaseReadiness.Ready)
+    DatabaseStartupInitializer.EnsureRequiredObjects(BMain.SrvInfo.DBConn, BMain.SrvInfo.ServiceType);
 
 // ثبت کنترلرها و Viewها و فعال‌سازی کامپایل Razor در زمان اجرا.
 // نام خصوصیات در پاسخ JSON بدون تغییر باقی می‌ماند.
@@ -65,7 +89,7 @@ builder.Services.Configure<SmtpSettings>(
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 // ارسال، استعلام و تست ارتباط امید همگی از تنظیمات همین مشتری استفاده می‌کنند.
-builder.Services.AddCustomerOmidConfiguration(BMain.SrvInfo);
+builder.Services.AddCustomerOmidConfiguration(BMain.SrvInfo, () => BMain.SrvInfo);
 
 // A separate client tests the unsaved form without changing the active invoice client.
 builder.Services.AddHttpClient(OmidSettingsConnectionTest.ClientName)
@@ -85,8 +109,7 @@ builder.Services
     });
 
 // اجرای استعلام امید مستقل از درخواست مرورگر و بدون ارسال مجدد صورتحساب.
-builder.Services.AddSingleton<OmidInquiryQueue>();
-builder.Services.AddHostedService<OmidInquiryWorker>();
+builder.Services.AddOmidInquiryProcessing(BMain.SrvInfo);
 
 // ثبت کارهای زمان‌بندی‌شده برنامه.
 builder.Services.AddQuartz(q =>
@@ -108,6 +131,8 @@ builder.Services.AddQuartz(q =>
     // این ساعت مطابق عبارت Cron موجود در کد قبلی است.
     var nightlyJobKey = new JobKey("NightlyJob");
 
+    if (databaseReadiness.Ready)
+    {
     q.AddJob<NightlyJob>(opts =>
         opts.WithIdentity(nightlyJobKey));
 
@@ -115,6 +140,7 @@ builder.Services.AddQuartz(q =>
         .ForJob(nightlyJobKey)
         .WithIdentity("NightlyJob-trigger")
         .WithCronSchedule("0 0 6 * * ?"));
+    }
 });
 
 // اجرای Quartz همراه برنامه.
@@ -150,6 +176,16 @@ app.UseStaticFiles();
 
 // تعیین مسیر درخواست قبل از اجرای احراز هویت و مجوزها.
 app.UseRouting();
+app.Use(async (context, next) =>
+{
+    // SignalR connections remain open and only carry notifications; do not hold a runtime lease for them.
+    if (context.Request.Path.StartsWithSegments("/RequestsHub")) { await next(context); return; }
+    var savingSettings = HttpMethods.IsPost(context.Request.Method) &&
+        string.Equals(context.GetRouteValue("controller")?.ToString(), "CustomerSettings", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(context.GetRouteValue("action")?.ToString(), "Index", StringComparison.OrdinalIgnoreCase);
+    using var lease = await ServiceRuntimeGate.Shared.EnterAsync(savingSettings, context.RequestAborted);
+    await next(context);
+});
 app.UseRateLimiter();
 
 // اجرای احراز هویت و بررسی مجوز دسترسی.
@@ -158,6 +194,26 @@ app.UseAuthorization();
 
 // فعال‌سازی Session پیش از اجرای کنترلرها.
 app.UseSession();
+
+app.Use(async (context, next) =>
+{
+    if (!databaseReadiness.Ready)
+    {
+        var controller = context.GetRouteValue("controller")?.ToString();
+        if (controller is not ("CustomerSettings" or "SystemTools" or "SystemLogs" or "TaxItemImport") &&
+            !(controller == "Home" && context.GetRouteValue("action")?.ToString() == "Error"))
+        {
+            if (HttpMethods.IsGet(context.Request.Method)) context.Response.Redirect("/CustomerSettings");
+            else
+            {
+                context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                await context.Response.WriteAsJsonAsync(new { Message = databaseReadiness.Message });
+            }
+            return;
+        }
+    }
+    await next(context);
+});
 
 // نگاشت کنترلرهایی که مسیر را با Attribute تعریف کرده‌اند.
 app.MapControllers();

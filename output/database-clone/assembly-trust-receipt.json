@@ -1,0 +1,6 @@
+{
+  "Description": "Rain.SQL: exact existing RWP_Sale_DB_Bakhshi assembly for schema-only Rima database",
+  "AssemblyHash": "5FAA34CEEEEDFF740CAED108C7146D5753DB19D0D2B5D72F09994C0CAA77CA0144ECF51128944EA7AD8B9643CEA38D9B6E0E0D91506C8FB5EFF00C5EE2213A52",
+  "ApprovedAction": "Allow only the existing Rain.SQL binary",
+  "AppliedAt": "2026-12-20T14:14:04.7957510Z"
+}

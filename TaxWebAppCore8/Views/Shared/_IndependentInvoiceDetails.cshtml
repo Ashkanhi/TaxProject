@@ -1,0 +1,36 @@
+<dialog id="independentInvoiceDetails" class="independent-invoice-dialog" dir="rtl" aria-labelledby="independentInvoiceTitle">
+    <header class="independent-invoice-heading">
+        <div>
+            <span class="independent-invoice-eyebrow">مشاهدهٔ صورتحساب</span>
+            <h2 id="independentInvoiceTitle">جزئیات صورتحساب</h2>
+        </div>
+        <button type="button" class="independent-invoice-close" data-close-invoice aria-label="بستن جزئیات">×</button>
+    </header>
+    <div class="independent-invoice-body">
+        <dl class="independent-invoice-meta">
+            <div><dt>شماره فاکتور</dt><dd data-invoice-field="RealInvoiceNumber"></dd></div>
+            <div><dt>تاریخ ثبت</dt><dd data-invoice-field="PersianCreateDate"></dd></div>
+            <div><dt>مشتری</dt><dd data-invoice-field="CustomerName"></dd></div>
+            <div><dt>شعبه</dt><dd data-invoice-field="StoreName"></dd></div>
+            <div><dt>وضعیت ارسال</dt><dd data-invoice-field="SendStatStr"></dd></div>
+            <div><dt>شرح</dt><dd data-invoice-field="InvoiceDescription"></dd></div>
+        </dl>
+        <p id="independentInvoiceCaption" class="independent-invoice-caption" hidden></p>
+        <div class="independent-invoice-totals">
+            <div><span>مبلغ قبل از تخفیف</span><strong data-invoice-money="TotalPrice"></strong></div>
+            <div><span>تخفیف</span><strong data-invoice-money="TotalDiscount"></strong></div>
+            <div><span>مالیات</span><strong data-invoice-money="TotalTax"></strong></div>
+            <div class="independent-invoice-payable"><span>مبلغ قابل پرداخت</span><strong data-invoice-money="NetPrice"></strong></div>
+        </div>
+        <div class="independent-invoice-items-heading"><h3>اقلام صورتحساب</h3><span id="independentInvoiceItemCount"></span></div>
+        <p id="independentInvoiceDetailsStatus" role="status" aria-live="polite"></p>
+        <div class="independent-invoice-items-scroll">
+            <table class="table independent-invoice-items">
+                <thead><tr><th>ردیف</th><th>شناسهٔ مالیاتی کالا</th><th>نام کالا</th><th>بررسی کالا</th><th>واحد</th><th>مقدار</th><th>قیمت واحد</th><th>قبل از تخفیف</th><th>تخفیف</th><th>پس از تخفیف</th><th>مالیات</th><th>قابل پرداخت</th></tr></thead>
+                <tbody id="independentInvoiceItemRows"></tbody>
+            </table>
+        </div>
+        <small class="independent-invoice-currency">تمام مبالغ به ریال است.</small>
+    </div>
+    <footer class="independent-invoice-footer"><button type="button" class="btn btn-default" data-close-invoice>بستن</button></footer>
+</dialog>

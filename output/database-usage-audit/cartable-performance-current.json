@@ -1,0 +1,683 @@
+﻿{
+    "CheckedAtUtc":  "2026-12-30T07:44:04.8818825Z",
+    "Database":  "Taxpayers_ِDB",
+    "ReadOnly":  true,
+    "Active":  [
+
+               ],
+    "ProcedureStats":  [
+                           {
+                               "ProcedureName":  "Usp_UpdateTaxCartable",
+                               "execution_count":  1,
+                               "LastElapsedMs":  266967,
+                               "LastCpuMs":  180691,
+                               "last_logical_reads":  26186248,
+                               "last_logical_writes":  339780,
+                               "MaxElapsedMs":  266967,
+                               "last_execution_time":  "2026-12-30T11:08:54.7230000"
+                           }
+                       ],
+    "Tables":  [
+                   {
+                       "name":  "TaxpayerInvoiceDetail",
+                       "ApproximateRows":  1164755
+                   },
+                   {
+                       "name":  "TaxpayerInvoiceHeader",
+                       "ApproximateRows":  570948
+                   }
+               ],
+    "ReaderColumns":  [
+                          {
+                              "column_ordinal":  1,
+                              "name":  "BookerStoreID",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  2,
+                              "name":  "BookerWorkstationID",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  3,
+                              "name":  "InvoiceID",
+                              "system_type_name":  "uniqueidentifier",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  4,
+                              "name":  "BaranTypeId",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  5,
+                              "name":  "ItemID",
+                              "system_type_name":  "uniqueidentifier",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  6,
+                              "name":  "bid",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  7,
+                              "name":  "bpc",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  8,
+                              "name":  "bbc",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  9,
+                              "name":  "bpn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  10,
+                              "name":  "ft",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  11,
+                              "name":  "scln",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  12,
+                              "name":  "scc",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  13,
+                              "name":  "crn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  14,
+                              "name":  "cdcn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  15,
+                              "name":  "cdcd",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  16,
+                              "name":  "billid",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  17,
+                              "name":  "todam",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  18,
+                              "name":  "tonw",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  19,
+                              "name":  "torv",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  20,
+                              "name":  "tocv",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  21,
+                              "name":  "setm",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  22,
+                              "name":  "insp",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  23,
+                              "name":  "tvop",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  24,
+                              "name":  "taxid",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  25,
+                              "name":  "indatim",
+                              "system_type_name":  "bigint",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  26,
+                              "name":  "inty",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  27,
+                              "name":  "inno",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  28,
+                              "name":  "irtaxid",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  29,
+                              "name":  "inp",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  30,
+                              "name":  "ins",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  31,
+                              "name":  "tins",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  32,
+                              "name":  "tinb",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  33,
+                              "name":  "tob",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  34,
+                              "name":  "Tax17",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  35,
+                              "name":  "Indati2m",
+                              "system_type_name":  "bigint",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  36,
+                              "name":  "sstid",
+                              "system_type_name":  "nvarchar(100)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  37,
+                              "name":  "sstt",
+                              "system_type_name":  "nvarchar(255)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  38,
+                              "name":  "mu",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  39,
+                              "name":  "am",
+                              "system_type_name":  "decimal(38,6)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  40,
+                              "name":  "nw",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  41,
+                              "name":  "fee",
+                              "system_type_name":  "decimal(38,9)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  42,
+                              "name":  "cfee",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  43,
+                              "name":  "cut",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  44,
+                              "name":  "exr",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  45,
+                              "name":  "ssrv",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  46,
+                              "name":  "sscv",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  47,
+                              "name":  "prdis",
+                              "system_type_name":  "decimal(38,6)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  48,
+                              "name":  "dis",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  49,
+                              "name":  "adis",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  50,
+                              "name":  "vra",
+                              "system_type_name":  "decimal(19,3)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  51,
+                              "name":  "vam",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  52,
+                              "name":  "odt",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  53,
+                              "name":  "odr",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  54,
+                              "name":  "odam",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  55,
+                              "name":  "olt",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  56,
+                              "name":  "olr",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  57,
+                              "name":  "sbc",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  58,
+                              "name":  "olam",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  59,
+                              "name":  "consfee",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  60,
+                              "name":  "spro",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  61,
+                              "name":  "bros",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  62,
+                              "name":  "tcpbs",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  63,
+                              "name":  "cop",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  64,
+                              "name":  "vop",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  65,
+                              "name":  "bsrn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  66,
+                              "name":  "tsstam",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  67,
+                              "name":  "iinn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  68,
+                              "name":  "acn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  69,
+                              "name":  "trmn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  70,
+                              "name":  "pmt",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  71,
+                              "name":  "trn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  72,
+                              "name":  "pcn",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  73,
+                              "name":  "pid",
+                              "system_type_name":  "nvarchar(200)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  74,
+                              "name":  "pdt",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  75,
+                              "name":  "pv",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  76,
+                              "name":  "InvoiceTypeID",
+                              "system_type_name":  "int",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  77,
+                              "name":  "InvoiceDate",
+                              "system_type_name":  "datetime",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  78,
+                              "name":  "CustomerName",
+                              "system_type_name":  "nvarchar(302)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  79,
+                              "name":  "BusinessDate",
+                              "system_type_name":  "date",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  80,
+                              "name":  "InvoiceNumber",
+                              "system_type_name":  "nvarchar(50)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  81,
+                              "name":  "tprdis",
+                              "system_type_name":  "decimal(38,6)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  82,
+                              "name":  "tdis",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  83,
+                              "name":  "tadis",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  84,
+                              "name":  "tvam",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  85,
+                              "name":  "tbill",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  86,
+                              "name":  "cap",
+                              "system_type_name":  "decimal(38,0)",
+                              "error_number":  null,
+                              "error_message":  null
+                          },
+                          {
+                              "column_ordinal":  87,
+                              "name":  "Ver",
+                              "system_type_name":  "varchar(7)",
+                              "error_number":  null,
+                              "error_message":  null
+                          }
+                      ],
+    "HeavyStatements":  [
+                            {
+                                "execution_count":  1,
+                                "LastElapsedMs":  134029,
+                                "LastCpuMs":  74938,
+                                "last_logical_reads":  414013,
+                                "last_logical_writes":  116168,
+                                "StatementText":  "SELECT CAST(R.[BookerStoreID] AS int) AS [StoreId],\r\n       CAST(R.[BookerWorkstationID] AS int) AS [WorkstationId],\r\n       CAST(R.[InvoiceID] AS uniqueidentifier) AS [InvoiceId],\r\n       CAST(R.[bid] AS nvarchar(200)) AS [BuyerIdentityCode],\r\n       CAST(R.[bpc] AS nvarchar(200)) AS [BuyerPostalCode],\r\n       CAST(R.[bbc] AS nvarchar(200)) AS [BuyerBranchCode],\r\n       CAST(R.[bpn] AS nvarchar(200)) AS [BuyerPassportNumber],\r\n       CAST(R.[ft] AS int) AS [FlightType],\r\n       CAST(R.[scln] AS nvarchar(200)) AS [SellerCustomsLicenseNumber],\r\n       CAST(R.[scc] AS nvarchar(200)) AS [SellerCustomsCode],\r\n       CAST(R.[crn] AS nvarchar(200)) AS [ContractRegistrationNumber],\r\n       CAST(R.[cdcn] AS nvarchar(200)) AS [CustomsDeclarationNumber],\r\n       CAST(R.[cdcd] AS int) AS [CustomsDeclarationDate],\r\n       CAST(R.[billid] AS nvarchar(200)) AS [BillIdentifier],\r\n       CAST(R.[todam] AS int) AS [TotalOtherDutyAmount],\r\n       CAST(R.[tonw] AS int) AS [TotalNetWeight],\r\n       CAST(R.[torv] AS int) AS [TotalRialValue],\r\n       CAST(R.[tocv] AS int) AS [TotalCurrencyValue],\r\n       CAST(R.[setm] AS int) AS [SettlementMethod],\r\n       CAST(R.[insp] AS int) AS [CreditPaymentAmount],\r\n       CAST(R.[tvop] AS int) AS [TotalVatPaymentAmount],\r\n       CAST(R.[taxid] AS nvarchar(200)) AS [SourceTaxIdentifier],\r\n       CAST(R.[indatim] AS nvarchar(4000)) AS [SourceIssuedAtText],\r\n       CAST(R.[inty] AS int) AS [InvoiceType],\r\n       CAST(R.[inno] AS nvarchar(200)) AS [TaxInvoiceSerial],\r\n       CAST(R.[irtaxid] AS nvarchar(200)) AS [ReferencedTaxIdentifier],\r\n       CAST(R.[inp] AS int) AS [InvoicePattern],\r\n       CAST(R.[ins] AS int) AS [InvoiceSubject],\r\n       CAST(R.[tins] AS nvarchar(200)) AS [SourceSellerTaxNumber],\r\n       CAST(R.[tinb] AS nvarchar(200)) AS [BuyerTaxNumber],\r\n       CAST(R.[tob] AS int) AS [BuyerType],\r\n       CAST(R.[Tax17] AS int) AS [LegalArticle17Tax],\r\n       CAST(R.[Indati2m] AS int) AS [SourceSecondaryIssuedAt],\r\n       CAST(R.[sbc] AS nvarchar(200)) AS [SellerBranchCode],\r\n       CAST(R.[iinn] AS nvarchar(200)) AS [PaymentSwitchNumber],\r\n       CAST(R.[acn] AS nvarchar(200)) AS [PaymentAcceptorNumber],\r\n       CAST(R.[trmn] AS nvarchar(200)) AS [PaymentTerminalNumber],\r\n       CAST(R.[pmt] AS int) AS [PaymentMethod],\r\n       CAST(R.[trn] AS nvarchar(200)) AS [PaymentTrackingNumber],\r\n       CAST(R.[pcn] AS nvarchar(200)) AS [PaymentCardNumber],\r\n       CAST(R.[pid] AS nvarchar(200)) AS [PaymentPayerIdentifier],\r\n       CAST(R.[pdt] AS int) AS [PaymentDate],\r\n       CAST(R.[pv] AS int) AS [PaymentAmount],\r\n       CAST(R.[InvoiceTypeID] AS int) AS [SourceInvoiceTypeId],\r\n       CAST(R.[InvoiceDate] AS datetime) AS [InvoiceDate],\r\n       CAST(R.[CustomerName] AS nvarchar(302)) AS [CustomerName],\r\n       CAST(R.[BusinessDate] AS date) AS [BusinessDate],\r\n       CAST(R.[InvoiceNumber] AS nvarchar(50)) AS [InvoiceNumber],\r\n       CAST(R.[tprdis] AS decimal(38,6)) AS [TotalBeforeDiscount],\r\n       CAST(R.[tdis] AS decimal(38,0)) AS [TotalDiscount],\r\n       CAST(R.[tadis] AS decimal(38,0)) AS [TotalAfterDiscount],\r\n       CAST(R.[tvam] AS decimal(38,0)) AS [TotalTax],\r\n       CAST(R.[tbill] AS decimal(38,0)) AS [PayableAmount],\r\n       CAST(R.[cap] AS decimal(38,0)) AS [CashPaymentAmount],\r\n       CAST(R.[Ver] AS varchar(7)) AS [CalculationVersion],\r\n       CAST(R.[BaranTypeId] AS int) AS [SourceDocumentTypeId],\r\n       CAST(R.[ItemID] AS uniqueidentifier) AS [SourceItemId],\r\n       CAST(R.[sstid] AS nvarchar(100)) AS [CommodityCode],\r\n       CAST(R.[sstt] AS nvarchar(255)) AS [ItemName],\r\n       CAST(R.[mu] AS int) AS [TaxUnitCode],\r\n       CAST(R.[am] AS decimal(38,6)) AS [Quantity],\r\n       CAST(R.[nw] AS int) AS [NetWeight],\r\n       CAST(R.[fee] AS decimal(38,9)) AS [UnitPrice],\r\n       CAST(R.[cfee] AS int) AS [ForeignUnitPrice],\r\n       CAST(R.[cut] AS nvarchar(200)) AS [CurrencyCode],\r\n       CAST(R.[exr] AS int) AS [ExchangeRate],\r\n       CAST(R.[ssrv] AS int) AS [RialSalesValue],\r\n       CAST(R.[sscv] AS int) AS [ForeignSalesValue],\r\n       CAST(R.[prdis] AS decimal(38,6)) AS [LineBeforeDiscount],\r\n       CAST(R.[dis] AS decimal(38,0)) AS [LineDiscount],\r\n       CAST(R.[adis] AS decimal(38,0)) AS [LineAfterDiscount],\r\n       CAST(R.[vra] AS decimal(19,3)) AS [VatRate],\r\n       CAST(R.[vam] AS decimal(38,0)) AS [VatAmount],\r\n       CAST(R.[odt] AS nvarchar(200)) AS [OtherDutyTitle],\r\n       CAST(R.[odr] AS int) AS [OtherDutyRate],\r\n       CAST(R.[odam] AS int) AS [OtherDutyAmount],\r\n       CAST(R.[olt] AS nvarchar(200)) AS [OtherLegalTitle],\r\n       CAST(R.[olr] AS int) AS [OtherLegalRate],\r\n       CAST(R.[olam] AS int) AS [OtherLegalAmount],\r\n       CAST(R.[consfee] AS int) AS [ConstructionFee],\r\n       CAST(R.[spro] AS int) AS [SellerProfit],\r\n       CAST(R.[bros] AS int) AS [BrokerFee],\r\n       CAST(R.[tcpbs] AS int) AS [TotalConstructionProfitBrokerage],\r\n       CAST(R.[cop] AS int) AS [ContractorPayment],\r\n       CAST(R.[vop] AS int) AS [VatPayment],\r\n       CAST(R.[bsrn] AS nvarchar(200)) AS [SalesContractRegistration],\r\n       CAST(R.[tsstam] AS decimal(38,0)) AS [LinePayableAmount],S.Name AS StoreName\r\n INTO #Raw FROM dbo.Uv_CalcTaxpayer_Header R\r\n INNER JOIN #Candidates C ON C.InvoiceId=R.InvoiceID\r\n LEFT JOIN dbo.Uv_IndependentRima_Stores S ON S.StoreID=R.BookerStoreID\r\n OPTION(RECOMPILE)"
+                            },
+                            {
+                                "execution_count":  1,
+                                "LastElapsedMs":  54217,
+                                "LastCpuMs":  38577,
+                                "last_logical_reads":  14327373,
+                                "last_logical_writes":  0,
+                                "StatementText":  "INSERT #Changed SELECT S.InvoiceId,CASE WHEN H.InvoiceId IS NULL THEN 1 ELSE 0 END FROM #Headers S LEFT JOIN dbo.TaxpayerInvoiceHeader H ON H.InvoiceId=S.InvoiceId\r\n WHERE H.InvoiceId IS NULL OR EXISTS(SELECT S.[StoreId],S.[WorkstationId],S.[BuyerIdentityCode],S.[BuyerPostalCode],S.[BuyerBranchCode],S.[BuyerPassportNumber],S.[FlightType],S.[SellerCustomsLicenseNumber],S.[SellerCustomsCode],S.[ContractRegistrationNumber],S.[CustomsDeclarationNumber],S.[CustomsDeclarationDate],S.[BillIdentifier],S.[TotalOtherDutyAmount],S.[TotalNetWeight],S.[TotalRialValue],S.[TotalCurrencyValue],S.[SettlementMethod],S.[CreditPaymentAmount],S.[TotalVatPaymentAmount],S.[SourceTaxIdentifier],S.[SourceIssuedAtText],S.[InvoiceType],S.[TaxInvoiceSerial],S.[ReferencedTaxIdentifier],S.[InvoicePattern],S.[InvoiceSubject],S.[SourceSellerTaxNumber],S.[BuyerTaxNumber],S.[BuyerType],S.[LegalArticle17Tax],S.[SourceSecondaryIssuedAt],S.[SellerBranchCode],S.[PaymentSwitchNumber],S.[PaymentAcceptorNumber],S.[PaymentTerminalNumber],S.[PaymentMethod],S.[PaymentTrackingNumber],S.[PaymentCardNumber],S.[PaymentPayerIdentifier],S.[PaymentDate],S.[PaymentAmount],S.[SourceInvoiceTypeId],S.[InvoiceDate],S.[CustomerName],S.[BusinessDate],S.[InvoiceNumber],S.[TotalBeforeDiscount],S.[TotalDiscount],S.[TotalAfterDiscount],S.[TotalTax],S.[PayableAmount],S.[CashPaymentAmount],S.[CalculationVersion],S.[StoreName],S.[PreparationStatus],S.[PreparationError] EXCEPT SELECT H.[StoreId],H.[WorkstationId],H.[BuyerIdentityCode],H.[BuyerPostalCode],H.[BuyerBranchCode],H.[BuyerPassportNumber],H.[FlightType],H.[SellerCustomsLicenseNumber],H.[SellerCustomsCode],H.[ContractRegistrationNumber],H.[CustomsDeclarationNumber],H.[CustomsDeclarationDate],H.[BillIdentifier],H.[TotalOtherDutyAmount],H.[TotalNetWeight],H.[TotalRialValue],H.[TotalCurrencyValue],H.[SettlementMethod],H.[CreditPaymentAmount],H.[TotalVatPaymentAmount],H.[SourceTaxIdentifier],H.[SourceIssuedAtText],H.[InvoiceType],H.[TaxInvoiceSerial],H.[ReferencedTaxIdentifier],H.[InvoicePattern],H.[InvoiceSubject],H.[SourceSellerTaxNumber],H.[BuyerTaxNumber],H.[BuyerType],H.[LegalArticle17Tax],H.[SourceSecondaryIssuedAt],H.[SellerBranchCode],H.[PaymentSwitchNumber],H.[PaymentAcceptorNumber],H.[PaymentTerminalNumber],H.[PaymentMethod],H.[PaymentTrackingNumber],H.[PaymentCardNumber],H.[PaymentPayerIdentifier],H.[PaymentDate],H.[PaymentAmount],H.[SourceInvoiceTypeId],H.[InvoiceDate],H.[CustomerName],H.[BusinessDate],H.[InvoiceNumber],H.[TotalBeforeDiscount],H.[TotalDiscount],H.[TotalAfterDiscount],H.[TotalTax],H.[PayableAmount],H.[CashPaymentAmount],H.[CalculationVersion],H.[StoreName],H.[PreparationStatus],H.[PreparationError])\r\n OR EXISTS(SELECT D.[LineNumber],D.[SourceDocumentTypeId],D.[SourceItemId],D.[CommodityCode],D.[ItemName],D.[TaxUnitCode],D.[Quantity],D.[NetWeight],D.[UnitPrice],D.[ForeignUnitPrice],D.[CurrencyCode],D.[ExchangeRate],D.[RialSalesValue],D.[ForeignSalesValue],D.[LineBeforeDiscount],D.[LineDiscount],D.[LineAfterDiscount],D.[VatRate],D.[VatAmount],D.[OtherDutyTitle],D.[OtherDutyRate],D.[OtherDutyAmount],D.[OtherLegalTitle],D.[OtherLegalRate],D.[OtherLegalAmount],D.[ConstructionFee],D.[SellerProfit],D.[BrokerFee],D.[TotalConstructionProfitBrokerage],D.[ContractorPayment],D.[VatPayment],D.[SalesContractRegistration],D.[LinePayableAmount] FROM #Details D WHERE D.InvoiceId=S.InvoiceId EXCEPT SELECT P.[LineNumber],P.[SourceDocumentTypeId],P.[SourceItemId],P.[CommodityCode],P.[ItemName],P.[TaxUnitCode],P.[Quantity],P.[NetWeight],P.[UnitPrice],P.[ForeignUnitPrice],P.[CurrencyCode],P.[ExchangeRate],P.[RialSalesValue],P.[ForeignSalesValue],P.[LineBeforeDiscount],P.[LineDiscount],P.[LineAfterDiscount],P.[VatRate],P.[VatAmount],P.[OtherDutyTitle],P.[OtherDutyRate],P.[OtherDutyAmount],P.[OtherLegalTitle],P.[OtherLegalRate],P.[OtherLegalAmount],P.[ConstructionFee],P.[SellerProfit],P.[BrokerFee],P.[TotalConstructionProfitBrokerage],P.[ContractorPayment],P.[VatPayment],P.[SalesContractRegistration],P.[LinePayableAmount] FROM dbo.TaxpayerInvoiceDetail P WHERE P.InvoiceId=S.InvoiceId)\r\n OR EXISTS(SELECT P.[LineNumber],P.[SourceDocumentTypeId],P.[SourceItemId],P.[CommodityCode],P.[ItemName],P.[TaxUnitCode],P.[Quantity],P.[NetWeight],P.[UnitPrice],P.[ForeignUnitPrice],P.[CurrencyCode],P.[ExchangeRate],P.[RialSalesValue],P.[ForeignSalesValue],P.[LineBeforeDiscount],P.[LineDiscount],P.[LineAfterDiscount],P.[VatRate],P.[VatAmount],P.[OtherDutyTitle],P.[OtherDutyRate],P.[OtherDutyAmount],P.[OtherLegalTitle],P.[OtherLegalRate],P.[OtherLegalAmount],P.[ConstructionFee],P.[SellerProfit],P.[BrokerFee],P.[TotalConstructionProfitBrokerage],P.[ContractorPayment],P.[VatPayment],P.[SalesContractRegistration],P.[LinePayableAmount] FROM dbo.TaxpayerInvoiceDetail P WHERE P.InvoiceId=S.InvoiceId EXCEPT SELECT D.[LineNumber],D.[SourceDocumentTypeId],D.[SourceItemId],D.[CommodityCode],D.[ItemName],D.[TaxUnitCode],D.[Quantity],D.[NetWeight],D.[UnitPrice],D.[ForeignUnitPrice],D.[CurrencyCode],D.[ExchangeRate],D.[RialSalesValue],D.[ForeignSalesValue],D.[LineBeforeDiscount],D.[LineDiscount],D.[LineAfterDiscount],D.[VatRate],D.[VatAmount],D.[OtherDutyTitle],D.[OtherDutyRate],D.[OtherDutyAmount],D.[OtherLegalTitle],D.[OtherLegalRate],D.[OtherLegalAmount],D.[ConstructionFee],D.[SellerProfit],D.[BrokerFee],D.[TotalConstructionProfitBrokerage],D.[ContractorPayment],D.[VatPayment],D.[SalesContractRegistration],D.[LinePayableAmount] FROM #Details D WHERE D.InvoiceId=S.InvoiceId)"
+                            },
+                            {
+                                "execution_count":  1,
+                                "LastElapsedMs":  15702,
+                                "LastCpuMs":  15110,
+                                "last_logical_reads":  9923615,
+                                "last_logical_writes":  17558,
+                                "StatementText":  "UPDATE H SET PreparationStatus=N\u0027Invalid\u0027,PreparationError=CONCAT(\r\n  CASE WHEN (SELECT COUNT(*) FROM #HeaderVariants V WHERE V.InvoiceId=H.InvoiceId)\u003e1 THEN N\u0027اطلاعات سربرگ بین اقلام یکسان نیست. \u0027 ELSE N\u0027\u0027 END,\r\n  CASE WHEN TRY_CONVERT(bigint,REPLACE(H.TaxInvoiceSerial,N\u0027-\u0027,N\u0027\u0027)) IS NULL OR TRY_CONVERT(bigint,REPLACE(H.TaxInvoiceSerial,N\u0027-\u0027,N\u0027\u0027))\u003c=0 THEN N\u0027شمارهٔ مالیاتی معتبر نیست. \u0027 ELSE N\u0027\u0027 END,\r\n  CASE WHEN H.InvoiceDate IS NULL OR H.StoreId IS NULL OR H.WorkstationId IS NULL THEN N\u0027مشخصات سربرگ ناقص است. \u0027 ELSE N\u0027\u0027 END,\r\n  CASE WHEN C.ExpectedLines\u003c\u003e(SELECT COUNT_BIG(*) FROM #Details D WHERE D.InvoiceId=H.InvoiceId) THEN N\u0027تعداد اقلام محاسبه‌شده با فروش یکسان نیست. \u0027 ELSE N\u0027\u0027 END,\r\n  CASE WHEN EXISTS(SELECT 1 FROM #Details D WHERE D.InvoiceId=H.InvoiceId AND (NULLIF(LTRIM(RTRIM(D.CommodityCode)),N\u0027\u0027) IS NULL OR D.Quantity IS NULL OR D.UnitPrice IS NULL OR (C.SourceKind=\u0027sale\u0027 AND D.TaxUnitCode IS NULL))) THEN N\u0027شناسهٔ کالا، واحد یا مبلغ اقلام ناقص است. \u0027 ELSE N\u0027\u0027 END)\r\n FROM #Headers H JOIN #Candidates C ON C.InvoiceId=H.InvoiceId\r\n WHERE H.PreparationStatus=N\u0027Ready\u0027 AND (\r\n (SELECT COUNT(*) FROM #HeaderVariants V WHERE V.InvoiceId=H.InvoiceId)\u003e1\r\n OR TRY_CONVERT(bigint,REPLACE(H.TaxInvoiceSerial,N\u0027-\u0027,N\u0027\u0027)) IS NULL OR TRY_CONVERT(bigint,REPLACE(H.TaxInvoiceSerial,N\u0027-\u0027,N\u0027\u0027))\u003c=0\r\n OR H.InvoiceDate IS NULL OR H.StoreId IS NULL OR H.WorkstationId IS NULL\r\n OR C.ExpectedLines\u003c\u003e(SELECT COUNT_BIG(*) FROM #Details D WHERE D.InvoiceId=H.InvoiceId)\r\n OR EXISTS(SELECT 1 FROM #Details D WHERE D.InvoiceId=H.InvoiceId AND (NULLIF(LTRIM(RTRIM(D.CommodityCode)),N\u0027\u0027) IS NULL OR D.Quantity IS NULL OR D.UnitPrice IS NULL OR (C.SourceKind=\u0027sale\u0027 AND D.TaxUnitCode IS NULL))))"
+                            },
+                            {
+                                "execution_count":  1,
+                                "LastElapsedMs":  6856,
+                                "LastCpuMs":  9644,
+                                "last_logical_reads":  153581,
+                                "last_logical_writes":  45650,
+                                "StatementText":  "SELECT InvoiceId,ROW_NUMBER() OVER(PARTITION BY InvoiceId ORDER BY SourceItemId,UnitPrice,Quantity,LineDiscount,VatAmount) AS LineNumber,[SourceDocumentTypeId],[SourceItemId],[CommodityCode],[ItemName],[TaxUnitCode],[Quantity],[NetWeight],[UnitPrice],[ForeignUnitPrice],[CurrencyCode],[ExchangeRate],[RialSalesValue],[ForeignSalesValue],[LineBeforeDiscount],[LineDiscount],[LineAfterDiscount],[VatRate],[VatAmount],[OtherDutyTitle],[OtherDutyRate],[OtherDutyAmount],[OtherLegalTitle],[OtherLegalRate],[OtherLegalAmount],[ConstructionFee],[SellerProfit],[BrokerFee],[TotalConstructionProfitBrokerage],[ContractorPayment],[VatPayment],[SalesContractRegistration],[LinePayableAmount]\r\n INTO #Details FROM #Raw"
+                            },
+                            {
+                                "execution_count":  1,
+                                "LastElapsedMs":  5226,
+                                "LastCpuMs":  10700,
+                                "last_logical_reads":  144943,
+                                "last_logical_writes":  29230,
+                                "StatementText":  "SELECT DISTINCT [StoreId],[WorkstationId],[InvoiceId],[BuyerIdentityCode],[BuyerPostalCode],[BuyerBranchCode],[BuyerPassportNumber],[FlightType],[SellerCustomsLicenseNumber],[SellerCustomsCode],[ContractRegistrationNumber],[CustomsDeclarationNumber],[CustomsDeclarationDate],[BillIdentifier],[TotalOtherDutyAmount],[TotalNetWeight],[TotalRialValue],[TotalCurrencyValue],[SettlementMethod],[CreditPaymentAmount],[TotalVatPaymentAmount],[SourceTaxIdentifier],[SourceIssuedAtText],[InvoiceType],[TaxInvoiceSerial],[ReferencedTaxIdentifier],[InvoicePattern],[InvoiceSubject],[SourceSellerTaxNumber],[BuyerTaxNumber],[BuyerType],[LegalArticle17Tax],[SourceSecondaryIssuedAt],[SellerBranchCode],[PaymentSwitchNumber],[PaymentAcceptorNumber],[PaymentTerminalNumber],[PaymentMethod],[PaymentTrackingNumber],[PaymentCardNumber],[PaymentPayerIdentifier],[PaymentDate],[PaymentAmount],[SourceInvoiceTypeId],[InvoiceDate],[CustomerName],[BusinessDate],[InvoiceNumber],[TotalBeforeDiscount],[TotalDiscount],[TotalAfterDiscount],[TotalTax],[PayableAmount],[CashPaymentAmount],[CalculationVersion],[StoreName] INTO #HeaderVariants FROM #Raw"
+                            }
+                        ]
+}

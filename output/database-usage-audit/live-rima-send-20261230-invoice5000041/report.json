@@ -1,0 +1,102 @@
+{
+  "StartedAtUtc": "2026-12-30T06:37:34.0460919Z",
+  "Database": "Taxpayers_ِDB",
+  "SourceDatabase": "RWP_Sale_DB_Bakhshi",
+  "Invoice": [
+    {
+      "InvoiceId": "ccb685bc-5f8d-4ce3-af06-722d4df815f4",
+      "InvoiceNumber": "1-1-5000041",
+      "TaxInvoiceSerial": "1000573279",
+      "StoreId": 1,
+      "WorkstationId": 1,
+      "InvoiceDate": "2026-08-29T11:24:12.117",
+      "PayableAmount": 33900,
+      "PreparationStatus": "Ready",
+      "FrozenAt": null
+    }
+  ],
+  "BeforeTarget": {
+    "State": [],
+    "Logs": [],
+    "Receipts": []
+  },
+  "BeforeSource": {
+    "State": [
+      {
+        "fSendState": 1,
+        "ReferenceNumber": null,
+        "fTaxID": "",
+        "fLastSendDate": null
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "ApiEndpoint": "https://api.rima.tax/v0/Invoice/Send",
+  "ExplicitLiveSendRequested": true,
+  "Display": {
+    "PageHttpStatus": 200,
+    "ListHttpStatus": 200,
+    "InvoiceNumberVisible": true,
+    "PreparedButtonVisible": true
+  },
+  "SendResult": {
+    "Success": false,
+    "Count": 0,
+    "Message": "عملیات پایان یافت؛ 0 فاکتور موفق و 1 فاکتور ناموفق بود.\r\nارتباط با سرویس ریما برای ارسال فاکتورها برقرار نشد. لطفاً اتصال شبکه و دسترسی سرویس بررسی شود."
+  },
+  "Network": [
+    {
+      "Event": "System.Net.Http.HttpRequestOut.Start",
+      "Uri": "https://api.rima.tax/v0/Invoice/Send",
+      "Method": "POST",
+      "AtUtc": "2026-12-30T06:38:06.6431342Z"
+    },
+    {
+      "Event": "System.Net.Http.Exception",
+      "ExceptionType": "System.Net.Http.HttpRequestException",
+      "Message": "The SSL connection could not be established, see inner exception.",
+      "Inner": "Authentication failed, see inner exception.",
+      "AtUtc": "2026-12-30T06:38:06.7737332Z"
+    }
+  ],
+  "Exceptions": [
+    {
+      "Type": "System.Net.Http.HttpRequestException",
+      "Message": "The SSL connection could not be established, see inner exception.",
+      "Inner": "Authentication failed, see inner exception.",
+      "Details": "System.Net.Http.HttpRequestException: The SSL connection could not be established, see inner exception.\r\n ---> System.Security.Authentication.AuthenticationException: Authentication failed, see inner exception.\r\n ---> System.ComponentModel.Win32Exception (0x8009030E): No credentials are available in the security package\r\n   at System.Net.SSPIWrapper.AcquireCredentialsHandle(ISSPIInterface secModule, String package, CredentialUse intent, SCH_CREDENTIALS* scc)\r\n   at System.Net.Security.SslStreamPal.AcquireCredentialsHandle(CredentialUse credUsage, SCH_CREDENTIALS* secureCredential)\r\n   at System.Net.Security.SslStreamPal.AcquireCredentialsHandleSchCredentials(SslAuthenticationOptions authOptions)\r\n   at System.Net.Security.SslStreamPal.AcquireCredentialsHandle(SslAuthenticationOptions sslAuthenticationOptions, Boolean newCredentialsRequested)\r\n   --- End of inner exception stack trace ---\r\n   at System.Net.Security.SslStreamPal.AcquireCredentialsHandle(SslAuthenticationOptions sslAuthenticationOptions, Boolean newCredentialsRequested)\r\n   at System.Net.Security.SslStream.AcquireCredentialsHandle(SslAuthenticationOptions sslAuthenticationOptions, Boolean newCredentialsRequested)\r\n   at System.Net.Security.SslStream.AcquireClientCredentials(Byte[]& thumbPrint, Boolean newCredentialsRequested)\r\n   at System.Net.Security.SslStream.GenerateToken(ReadOnlySpan`1 inputBuffer, Byte[]& output)\r\n   at System.Net.Security.SslStream.NextMessage(ReadOnlySpan`1 incomingBuffer, ProtocolToken& token)\r\n   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)\r\n   at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)\r\n   --- End of inner exception stack trace ---\r\n   at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)\r\n   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\r\n   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\r\n   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)\r\n   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)\r\n   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)\r\n   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)\r\n   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)\r\n   at TaxServiceAndApp.Models.RimaServiceCalculateMethod.SendInvoiceBatchAsync(Dictionary`2 invoiceBatchData, Dictionary`2 invoiceMetadata, OperationProgress progress, String operationId) in E:\\TaxGovermentService\\TaxGovermentService\\TaxWebAppCore8\\BI\\RimaServiceCalculateMethod.cs:line 2358"
+    }
+  ],
+  "AfterTarget": {
+    "State": [],
+    "Logs": [],
+    "Receipts": []
+  },
+  "AfterSource": {
+    "State": [
+      {
+        "fSendState": 1,
+        "ReferenceNumber": null,
+        "fTaxID": "",
+        "fLastSendDate": null
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "SourceOperationalRowsUnchanged": true,
+  "AfterList": {
+    "InUnsentList": true,
+    "CurrentState": 1,
+    "ReferenceNumber": null
+  },
+  "PreparedAfter": [
+    {
+      "FrozenAt": "2026-12-30T06:38:06.5831",
+      "PreparationStatus": "Ready",
+      "PreparationVersion": 1
+    }
+  ],
+  "FinishedAtUtc": "2026-12-30T06:38:06.857114Z"
+}

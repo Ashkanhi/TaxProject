@@ -33,6 +33,8 @@
     }
 
     function canInquire(invoice) {
+        if (isRimaCalculate && typeof invoice.CanInquire === "boolean")
+            return !isInquiring(invoice) && invoice.CanInquire;
         return !isInquiring(invoice) && (!isRimaCalculate || invoice.State === "Pending");
     }
 
@@ -203,7 +205,8 @@
             .filter(Boolean));
 
         visibleInvoices = invoices.filter(function (invoice) {
-            if (wantedState && invoice.State !== wantedState) return false;
+            if (wantedState === "InquiryError") { if (!invoice.InquiryFailed) return false; }
+            else if (wantedState && invoice.State !== wantedState) return false;
             if (wantedStores.size > 0 &&
                 !wantedStores.has(String(invoice.StoreId))) return false;
             return true;
@@ -351,7 +354,8 @@
                         if (!result || result.InquiryFailed || result.State === "Failed") failed++;
                     }
                     processed += batch.length;
-                    renderRows();
+                    if (batch.some(item => typeof item.CanInquire === "boolean")) applyLocalFilters();
+                    else renderRows();
                 } else {
                     for (const item of batch) item.InquiryPhase = "Queued";
                 }

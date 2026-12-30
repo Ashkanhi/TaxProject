@@ -1,0 +1,15 @@
+{
+  "CompletedAtUtc": "2026-12-29T13:23:01.6144550Z",
+  "TargetDatabase": "Taxpayers_ِDB",
+  "Table": "dbo.TaxUnitMapping",
+  "Rows": 102,
+  "LinkedMappings": 10,
+  "UpdatedModules": [
+    "Uv_CalcTaxpayer_Header",
+    "Usp_TaxCartable_DetailInfo",
+    "Usp_IndependentRima_LoadInvoices"
+  ],
+  "SourceSchemaUnchanged": true,
+  "SourceMappingDataUnchanged": true,
+  "OtherTargetTableRowCountsUnchanged": true
+}

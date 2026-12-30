@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Reference only. Merge these fields into your existing customer configuration; keep database and license fields. -->
+<!-- Reference only. Merge service fields into the initial customer XML; keep license fields. Configure the SQL connection only in appsettings.json. -->
 <DTOServerInfo>
   <ServiceType>NewTax</ServiceType>
   <NEWTAX_API_URL>https://tp.tax.gov.ir/req/api/</NEWTAX_API_URL>

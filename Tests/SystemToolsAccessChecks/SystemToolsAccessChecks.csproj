@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../CustomerSettingsFixture.cs" Link="CustomerSettingsFixture.cs" />
@@ -12,11 +13,13 @@
     <Using Include="Microsoft.Extensions.Configuration" />
     <Compile Include="../../TaxWebAppCore8/BI/SystemToolsAccess.cs" Link="SystemToolsAccess.cs" />
     <Compile Include="../../TaxWebAppCore8/BI/CustomerSettingsStore.cs" Link="CustomerSettingsStore.cs" />
-    <Compile Include="../../TaxWebAppCore8/BI/SettingsDatabaseConnection.cs" Link="SettingsDatabaseConnection.cs" />
+    <Compile Include="../../TaxWebAppCore8/BI/ServiceTypes.cs" Link="ServiceTypes.cs" />
+    <Compile Include="../../TaxWebAppCore8/BI/TaxConfigurationStore.cs" Link="TaxConfigurationStore.cs" />
     <Compile Include="../../TaxWebAppCore8/Models/SharedDTO/DTOServerInfo.cs" Link="DTOServerInfo.cs" />
     <Compile Include="../../TaxWebAppCore8/Controllers/SystemToolsController.cs" Link="SystemToolsController.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="../../TaxWebAppCore8/bin/Debug/net8.0/runtimes/win-x64/native/sni.dll" Link="sni.dll" CopyToOutputDirectory="PreserveNewest" />
     <Reference Include="System.Data.SqlClient">
       <HintPath>../../TaxWebAppCore8/bin/Debug/net8.0/runtimes/win/lib/netcoreapp2.1/System.Data.SqlClient.dll</HintPath>
     </Reference>

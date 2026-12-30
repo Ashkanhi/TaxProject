@@ -1,0 +1,30 @@
+[
+  {
+    "Category": "Modules",
+    "Key": "dbo.-Usp_RunSiteInfoUpdate",
+    "Field": "Definition",
+    "Source": "Text differs",
+    "Target": "Text differs"
+  },
+  {
+    "Category": "Modules",
+    "Key": "dbo.TaxGovermentGetInvoiceDetailForSendold",
+    "Field": "Definition",
+    "Source": "Text differs",
+    "Target": "Text differs"
+  },
+  {
+    "Category": "Modules",
+    "Key": "dbo.UV_TaxInfoOld",
+    "Field": "Definition",
+    "Source": "Text differs",
+    "Target": "Text differs"
+  },
+  {
+    "Category": "Modules",
+    "Key": "dbo.Uv_TaxInvoiceOld",
+    "Field": "Definition",
+    "Source": "Text differs",
+    "Target": "Text differs"
+  }
+]

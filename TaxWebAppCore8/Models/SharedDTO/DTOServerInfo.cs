@@ -10,6 +10,27 @@ namespace TaxServiceAndApp.Models.SharedDTO
     [DataContract]
     public class DTOServerInfo
     {
+        private string? databaseConnectionString;
+        private string? salesDatabaseConnectionString;
+
+        internal void SetDatabaseConnection(string connectionString)
+        {
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new InvalidOperationException("ConnectionStrings:TaxConfiguration must be configured in appsettings.json.");
+            databaseConnectionString = connectionString;
+        }
+
+        internal void SetSalesDatabaseConnection(string connectionString)
+        {
+            salesDatabaseConnectionString = connectionString;
+        }
+
+        [IgnoreDataMember]
+        [System.Text.Json.Serialization.JsonIgnore]
+        [System.Xml.Serialization.XmlIgnore]
+        public string SalesDBConn => TaxWebAppCore8.BI.ServiceTypes.IsIndependentRimaCalculate(ServiceType)
+            ? salesDatabaseConnectionString ?? throw new InvalidOperationException("ConnectionStrings:Sales is required for IndependentRimaCalculate.")
+            : DBConn;
 
         [DataMember]
         public string CustomerName { get; set; }
@@ -42,6 +63,7 @@ namespace TaxServiceAndApp.Models.SharedDTO
         {
             get
             {
+                if (databaseConnectionString != null) return databaseConnectionString;
                 try
                 {
                     string con = string.
@@ -60,6 +82,16 @@ namespace TaxServiceAndApp.Models.SharedDTO
         {
             get
             {
+                if (databaseConnectionString != null)
+                {
+                    var connection = new System.Data.Common.DbConnectionStringBuilder
+                    {
+                        ConnectionString = databaseConnectionString,
+                        ["MultipleActiveResultSets"] = true,
+                        ["Application Name"] = "EntityFramework"
+                    };
+                    return connection.ConnectionString;
+                }
                 try
                 {
                     string con = string.
@@ -77,6 +109,7 @@ namespace TaxServiceAndApp.Models.SharedDTO
         [DataMember] public string UserPass { get; set; }
         [DataMember] public string UserId { get; set; }
         [DataMember] public string DbName { get; set; }
+        [DataMember] public string? SalesDatabaseName { get; set; }
         /// <summary>
         /// Based On Second
         /// </summary>

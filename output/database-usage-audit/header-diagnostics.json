@@ -1,0 +1,992 @@
+[
+  [
+    {
+      "Ordinal": 1,
+      "Name": "BookerStoreID",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 2,
+      "Name": "BookerWorkstationID",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 3,
+      "Name": "InvoiceID",
+      "TypeName": "uniqueidentifier",
+      "MaxLength": 16,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 4,
+      "Name": "BaranTypeId",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 5,
+      "Name": "ItemID",
+      "TypeName": "uniqueidentifier",
+      "MaxLength": 16,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 6,
+      "Name": "bid",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 7,
+      "Name": "bpc",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 8,
+      "Name": "bbc",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 9,
+      "Name": "bpn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 10,
+      "Name": "ft",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 11,
+      "Name": "scln",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 12,
+      "Name": "scc",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 13,
+      "Name": "crn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 14,
+      "Name": "cdcn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 15,
+      "Name": "cdcd",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 16,
+      "Name": "billid",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 17,
+      "Name": "todam",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 18,
+      "Name": "tonw",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 19,
+      "Name": "torv",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 20,
+      "Name": "tocv",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 21,
+      "Name": "setm",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 22,
+      "Name": "insp",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 23,
+      "Name": "tvop",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 24,
+      "Name": "taxid",
+      "TypeName": "varchar",
+      "MaxLength": 1,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 25,
+      "Name": "indatim",
+      "TypeName": "nvarchar",
+      "MaxLength": 8000,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 26,
+      "Name": "inty",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 27,
+      "Name": "inno",
+      "TypeName": "bigint",
+      "MaxLength": 8,
+      "Precision": 19,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 28,
+      "Name": "irtaxid",
+      "TypeName": "nvarchar",
+      "MaxLength": 2,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 29,
+      "Name": "inp",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": null
+    },
+    {
+      "Ordinal": 30,
+      "Name": "ins",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 31,
+      "Name": "tins",
+      "TypeName": "varchar",
+      "MaxLength": 11,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 32,
+      "Name": "tinb",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 33,
+      "Name": "tob",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 34,
+      "Name": "Tax17",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 35,
+      "Name": "Indati2m",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 36,
+      "Name": "sstid",
+      "TypeName": "nvarchar",
+      "MaxLength": 200,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 37,
+      "Name": "sstt",
+      "TypeName": "nvarchar",
+      "MaxLength": 510,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 38,
+      "Name": "mu",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 39,
+      "Name": "am",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 6,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 40,
+      "Name": "nw",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 41,
+      "Name": "fee",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 9,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 42,
+      "Name": "cfee",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 43,
+      "Name": "cut",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 44,
+      "Name": "exr",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 45,
+      "Name": "ssrv",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 46,
+      "Name": "sscv",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 47,
+      "Name": "prdis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 6,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 48,
+      "Name": "dis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 49,
+      "Name": "adis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 50,
+      "Name": "vra",
+      "TypeName": "decimal",
+      "MaxLength": 9,
+      "Precision": 19,
+      "Scale": 3,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 51,
+      "Name": "vam",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 52,
+      "Name": "odt",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 53,
+      "Name": "odr",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 54,
+      "Name": "odam",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 55,
+      "Name": "olt",
+      "TypeName": "varchar",
+      "MaxLength": 1,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 56,
+      "Name": "olr",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 57,
+      "Name": "sbc",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 58,
+      "Name": "olam",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 59,
+      "Name": "consfee",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 60,
+      "Name": "spro",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 61,
+      "Name": "bros",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 62,
+      "Name": "tcpbs",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 63,
+      "Name": "cop",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 64,
+      "Name": "vop",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 65,
+      "Name": "bsrn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 66,
+      "Name": "tsstam",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 67,
+      "Name": "iinn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 68,
+      "Name": "acn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 69,
+      "Name": "trmn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 70,
+      "Name": "pmt",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 71,
+      "Name": "trn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 72,
+      "Name": "pcn",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 73,
+      "Name": "pid",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 74,
+      "Name": "pdt",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 75,
+      "Name": "pv",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 76,
+      "Name": "InvoiceTypeID",
+      "TypeName": "int",
+      "MaxLength": 4,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 77,
+      "Name": "InvoiceDate",
+      "TypeName": "datetime",
+      "MaxLength": 8,
+      "Precision": 23,
+      "Scale": 3,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 78,
+      "Name": "CustomerName",
+      "TypeName": "nvarchar",
+      "MaxLength": 604,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 79,
+      "Name": "BusinessDate",
+      "TypeName": "date",
+      "MaxLength": 3,
+      "Precision": 10,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 80,
+      "Name": "InvoiceNumber",
+      "TypeName": "nvarchar",
+      "MaxLength": 100,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    },
+    {
+      "Ordinal": 81,
+      "Name": "tprdis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 6,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 82,
+      "Name": "tdis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 83,
+      "Name": "tadis",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 84,
+      "Name": "tvam",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 85,
+      "Name": "tbill",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 86,
+      "Name": "cap",
+      "TypeName": "decimal",
+      "MaxLength": 17,
+      "Precision": 38,
+      "Scale": 0,
+      "Nullable": true,
+      "Collation": null
+    },
+    {
+      "Ordinal": 87,
+      "Name": "Ver",
+      "TypeName": "varchar",
+      "MaxLength": 7,
+      "Precision": 0,
+      "Scale": 0,
+      "Nullable": false,
+      "Collation": "SQL_Latin1_General_CP1_CI_AS"
+    }
+  ],
+  [
+    {
+      "TableName": "SaleInvoiceCustomField",
+      "IndexName": "PK_SaleInvoiceCustomField",
+      "IsUnique": true,
+      "ColumnName": "BookerStoreID",
+      "KeyOrdinal": 1
+    },
+    {
+      "TableName": "SaleInvoiceCustomField",
+      "IndexName": "PK_SaleInvoiceCustomField",
+      "IsUnique": true,
+      "ColumnName": "BookerWorkstationID",
+      "KeyOrdinal": 2
+    },
+    {
+      "TableName": "SaleInvoiceCustomField",
+      "IndexName": "PK_SaleInvoiceCustomField",
+      "IsUnique": true,
+      "ColumnName": "InvoiceID",
+      "KeyOrdinal": 3
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "IX_SaleInvoiceLineItemReference",
+      "IsUnique": false,
+      "ColumnName": "ReferStoreID",
+      "KeyOrdinal": 1
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "IX_SaleInvoiceLineItemReference",
+      "IsUnique": false,
+      "ColumnName": "ReferWorkstationID",
+      "KeyOrdinal": 2
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "IX_SaleInvoiceLineItemReference",
+      "IsUnique": false,
+      "ColumnName": "ReferInvoiceID",
+      "KeyOrdinal": 3
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "IX_SaleInvoiceLineItemReference",
+      "IsUnique": false,
+      "ColumnName": "ReferLineItemID",
+      "KeyOrdinal": 4
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "PK_SaleInvoiceLineItemReference",
+      "IsUnique": true,
+      "ColumnName": "BookerStoreID",
+      "KeyOrdinal": 1
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "PK_SaleInvoiceLineItemReference",
+      "IsUnique": true,
+      "ColumnName": "BookerWorkstationID",
+      "KeyOrdinal": 2
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "PK_SaleInvoiceLineItemReference",
+      "IsUnique": true,
+      "ColumnName": "InvoiceID",
+      "KeyOrdinal": 3
+    },
+    {
+      "TableName": "SaleInvoiceLineItemReference",
+      "IndexName": "PK_SaleInvoiceLineItemReference",
+      "IsUnique": true,
+      "ColumnName": "LineItemID",
+      "KeyOrdinal": 4
+    }
+  ],
+  [
+    {
+      "IndependentMappingRows": 0,
+      "SourceMappingRows": 102,
+      "MultipleReferenceGroups": 0
+    }
+  ],
+  [
+    {
+      "InputDate": "2026-12-27T00:15:30",
+      "OldText": "2026-12-27T12:15:30Z",
+      "CorrectedText": "2026-12-27T00:15:30Z"
+    },
+    {
+      "InputDate": "2026-12-27T11:15:30",
+      "OldText": "2026-12-27T11:15:30Z",
+      "CorrectedText": "2026-12-27T11:15:30Z"
+    },
+    {
+      "InputDate": "2026-12-27T12:15:30",
+      "OldText": "2026-12-27T12:15:30Z",
+      "CorrectedText": "2026-12-27T12:15:30Z"
+    },
+    {
+      "InputDate": "2026-12-27T17:15:30",
+      "OldText": "2026-12-27T05:15:30Z",
+      "CorrectedText": "2026-12-27T17:15:30Z"
+    },
+    {
+      "InputDate": null,
+      "OldText": "TZ",
+      "CorrectedText": "TZ"
+    }
+  ],
+  [
+    {
+      "ActualHeaderRows": 8980
+    }
+  ]
+]

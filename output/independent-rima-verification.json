@@ -1,0 +1,18 @@
+{
+  "ServiceType": "IndependentRimaCalculate",
+  "MainBuild": "passed",
+  "IndependentDatabaseChecks": 26,
+  "IndependentChecks": "passed",
+  "ClassicServiceRouting": "preserved and verified",
+  "CustomerSettingsChecks": "passed",
+  "ActiveConfigurationUnchanged": true,
+  "ProductionServiceActivated": false,
+  "ProductionDataMigrated": false,
+  "ProductionDatabaseSchemaChanged": false,
+  "DatabaseConnections": {
+    "TaxConfiguration": "taxpayers settings and operational data",
+    "Sales": "sales database read access"
+  },
+  "FixtureDatabasesRemoved": true,
+  "CheckedAt": "2026-12-27T11:27:11.9930577Z"
+}

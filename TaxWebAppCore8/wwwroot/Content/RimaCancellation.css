@@ -1,0 +1,10 @@
+#rimaCancellationPage .box { border-radius: 10px; }
+#rimaCancellationPage .box-title { font-size: 22px; }
+#rimaCancellationPage #cancelMessage { margin: 16px 0; white-space: pre-wrap; }
+#rimaCancellationPage td, #rimaCancellationPage th { vertical-align: middle; text-align: right; }
+#rimaCancellationPage td:last-child { min-width: 180px; }
+#rimaCancellationPage .btn { margin: 3px; }
+#rimaCancellationPage .tax-id { direction: ltr; text-align: left; font-family: monospace; overflow-wrap: anywhere; }
+#rimaCancellationPage pre { direction: ltr; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; }
+#rimaCancellationPage article { border-bottom: 1px solid #ddd; padding-bottom: 16px; margin-bottom: 16px; }
+#rimaCancellationPage [hidden] { display: none !important; }

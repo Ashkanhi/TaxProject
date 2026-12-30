@@ -1,0 +1,25 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Modules": [
+    "Uv_CalcTaxpayer_Detail",
+    "UV_TaxInfo_BulkSale",
+    "Uv_CalcTaxpayer_Header",
+    "Usp_UpdateTaxCartable",
+    "Usp_IndependentRima_ReadPreparedInvoice"
+  ],
+  "ReadyFinancialSamples": 3,
+  "ReadyFinancialOutputsUnchanged": true,
+  "BaranDefinitionsUnchanged": true,
+  "PreparedRowsUnchanged": true,
+  "Example": [
+    {
+      "InvoiceId": "4176eae3-b4ae-4a3b-8f25-ffff846dcff7",
+      "InvoiceNumber": "11-29-3001910",
+      "SourceLines": 1,
+      "StoredLinesBefore": 0,
+      "NewCalculatedLines": 1
+    }
+  ],
+  "Backup": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\incomplete-items-backup-20261230-161204",
+  "ExternalApiCalled": false
+}

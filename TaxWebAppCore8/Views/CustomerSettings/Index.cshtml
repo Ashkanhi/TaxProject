@@ -4,21 +4,31 @@
     Layout = TaxWebAppCore8.Controllers.NewTaxController.IsNewTax ? "~/Views/Shared/_NewTaxLayout.cshtml" : "~/Views/Shared/_Layout.cshtml";
     ViewData["Title"] = "تنظیمات ارسال";
     var service = Model.Values.GetValueOrDefault("ServiceType", "");
+    var useRimaApiKey = ServiceTypes.IsRimaCalculate(service) &&
+        (Model.Values.GetValueOrDefault("RIMA_V0_API_KEY", "").Length > 0 || Model.ConfiguredSecrets.Contains("RIMA_V0_API_KEY"));
 }
 <link rel="stylesheet" href="~/Content/CustomerSettings.css" asp-append-version="true" />
 <section class="customer-settings" dir="rtl">
     <header class="settings-heading">
         <div class="settings-icon"><i class="fa fa-sliders" aria-hidden="true"></i></div>
-        <div><span>ابزارهای سیستم</span><h1>تنظیمات ارسال</h1><p>سرویس ارسال و اطلاعات اتصال را مدیریت کنید.</p></div>
+        <div><span>ابزارهای سیستم</span><h1>تنظیمات ارسال</h1><p>اطلاعات مشتری و سرویس ارسال را مدیریت کنید.</p></div>
     </header>
     @if (TempData["CustomerSettingsSaved"] is string saved)
     {
         <div class="alert alert-success" role="status">@saved</div>
     }
     <div asp-validation-summary="All" class="settings-errors" role="alert"></div>
+    @if (ViewData["InstallationPending"] is string pending)
+    {
+        <div class="settings-notice" role="alert">@pending</div>
+    }
     @if (ViewData["Unavailable"] is not true)
     {
-        <form id="customerSettingsForm" asp-controller="CustomerSettings" asp-action="Index" method="post" autocomplete="off" data-test-url="@Url.Action("TestDatabase", "CustomerSettings")" data-omid-test-url="@Url.Action("TestOmid", "CustomerSettings")">
+        <nav class="settings-tabs" role="tablist" aria-label="بخش‌های تنظیمات">
+            <button type="button" id="settingsEditTab" role="tab" aria-selected="true" aria-controls="customerSettingsForm">تنظیمات ارسال و باران</button>
+            <button type="button" id="settingsInstallTab" role="tab" aria-selected="false" aria-controls="databaseInstallation">چک‌لیست نصب دیتابیس</button>
+        </nav>
+        <form id="customerSettingsForm" role="tabpanel" aria-labelledby="settingsEditTab" asp-controller="CustomerSettings" asp-action="Index" method="post" autocomplete="off" data-omid-test-url="@Url.Action("TestOmid", "CustomerSettings")">
             <input type="hidden" name="Version" value="@Model.Version" />
             <div class="settings-service-picker">
                 <div><label for="setting-ServiceType">سرویس ارسال صورتحساب</label><p>با انتخاب هر سرویس، اطلاعات مربوط به آن نمایش داده می‌شود.</p></div>
@@ -26,93 +36,111 @@
                     <option value="">انتخاب نوع ارسال</option>
                     @foreach (var item in CustomerSettingsStore.Services)
                     {
-                        <option value="@item.Key" selected="@(service == item.Key)">@item.Value</option>
+                        <option value="@item.Key" selected="@(service == item.Key)" hidden="@(item.Key is not ("Omid" or "RimaCalculate" or ServiceTypes.IndependentRimaCalculate))">@(item.Key == ServiceTypes.IndependentRimaCalculate ? "ریما با دیتابیس مستقل" : item.Value)</option>
                     }
                 </select>
             </div>
-            <div class="settings-tabs" role="tablist" aria-label="بخش‌های تنظیمات">
-                <button id="sendingTab" type="button" role="tab" aria-selected="true" aria-controls="sendingPanel" data-settings-tab="sendingPanel"><i class="fa fa-paper-plane-o" aria-hidden="true"></i> اطلاعات ارسال</button>
-                <button id="databaseTab" type="button" role="tab" aria-selected="false" aria-controls="databasePanel" tabindex="-1" data-settings-tab="databasePanel"><i class="fa fa-database" aria-hidden="true"></i> تنظیمات دیتابیس</button>
-            </div>
-            <div class="settings-notice"><i class="fa fa-info-circle" aria-hidden="true"></i> تغییرات پس از ذخیره و راه‌اندازی مجدد برنامه اعمال می‌شوند.</div>
-            @foreach (var database in new[] { false, true })
-            {
-                <div id="@(database ? "databasePanel" : "sendingPanel")" role="tabpanel" aria-labelledby="@(database ? "databaseTab" : "sendingTab")" hidden="@database">
-                    @foreach (var group in CustomerSettingsStore.Fields.Where(f => f.Key != "ServiceType" && (f.Group == "اتصال دیتابیس") == database).GroupBy(f => f.Group))
-                    {
-                        var visible = group.Any(f => f.AppliesTo(service));
-                        <fieldset class="settings-card" data-settings-group hidden="@(!visible)">
-                            <legend>@group.Key</legend>
-                            <div class="settings-grid">
-                                @foreach (var field in group)
-                                {
-                                    var value = Model.Values.GetValueOrDefault(field.Key, "");
-                                    <div class="settings-field" data-services="@field.Services" hidden="@(!field.AppliesTo(service))">
-                                        <label for="setting-@field.Key" data-field-label="@field.Key">@field.Label</label>
-                                        <div class="@(field.Secret ? "settings-secret" : "settings-input")">
-                                            <input id="setting-@field.Key" name="Values[@field.Key]"
-                                                   type="@(field.Secret ? "password" : field.Key is "StoreId" or "ConnectionTimeOut" ? "number" : "text")"
-                                                   value="@value" maxlength="4096" disabled="@(!field.AppliesTo(service))"
-                                                   dir="@(field.Key == "CustomerName" ? "rtl" : "ltr")"
-                                                   autocomplete="@(field.Secret ? "new-password" : "off")"
-                                                   aria-describedby="hint-@field.Key" />
-                                            @if (field.Secret)
-                                            {
-                                                <button type="button" class="settings-reveal" data-reveal="setting-@field.Key" aria-label="نمایش @field.Label" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button>
-                                            }
-                                        </div>
-                                        <small id="hint-@field.Key">
-                                            @if (field.Secret)
-                                            {
-                                                <span>برای دیدن مقدار، روی چشم بزنید؛ خالی = حفظ مقدار ذخیره‌شده</span>
-                                            }
-                                            else if (field.Key == "TokenType")
-                                            {
-                                                <span>برای گواهی فایل: CertificateFile؛ مقدار توکن را مطابق تنظیمات سرویس وارد کنید.</span>
-                                            }
-                                            else if (field.Key == "NEWTAX_PRIVATE_KEY_PATH")
-                                            {
-                                                <span>فایل PEM با سرآیند BEGIN PRIVATE KEY؛ کلید عمومی متناظر باید در کارپوشه ثبت شده باشد. فایل گواهی لازم نیست.</span>
-                                            }
-                                            else if (field.Key == "NEWTAX_API_URL")
-                                            {
-                                                <span dir="ltr">https://tp.tax.gov.ir/req/api/</span>
-                                            }
-                                            else
-                                            {
-                                                <bdi>@field.Key</bdi>
-                                            }
-                                        </small>
+            <div class="settings-notice"><i class="fa fa-info-circle" aria-hidden="true"></i> انتخاب ریما با دیتابیس مستقل و بازگشت از آن، پس از ذخیره فوراً اعمال می‌شود. سایر حالت‌ها طبق روال قبلی پس از راه‌اندازی مجدد اعمال می‌شوند.</div>
+            <div id="sendingPanel">
+                @foreach (var group in CustomerSettingsStore.Fields.Where(f => f.Key != "ServiceType").GroupBy(f => f.Group))
+                {
+                    var visible = group.Any(f => f.AppliesTo(service));
+                    <fieldset class="settings-card" data-settings-group hidden="@(!visible)">
+                        <legend>@group.Key</legend>
+                        <div class="settings-grid">
+                            @foreach (var field in group)
+                            {
+                                var value = Model.Values.GetValueOrDefault(field.Key, "");
+                                var hideRimaLegacy = useRimaApiKey && (field.Key is "FILE_KEY_PRIVATE" or "CertificateName" or "PASSWORD");
+                                <div class="settings-field" data-services="@field.Services" hidden="@(!field.AppliesTo(service) || hideRimaLegacy)">
+                                    <label for="setting-@field.Key" data-field-label="@field.Key">@field.Label</label>
+                                    <div class="@(field.Secret ? "settings-secret" : "settings-input")">
+                                        <input id="setting-@field.Key" name="Values[@field.Key]"
+                                               type="@(field.Secret ? "password" : field.Key == "StoreId" ? "number" : "text")"
+                                               value="@value" maxlength="@(field.Key == "SalesDatabaseName" ? 128 : 4096)" disabled="@(!field.AppliesTo(service))"
+                                               data-configured="@(Model.ConfiguredSecrets.Contains(field.Key) ? "true" : null)"
+                                               dir="@(field.Key == "CustomerName" ? "rtl" : "ltr")"
+                                               autocomplete="@(field.Secret ? "new-password" : "off")"
+                                               aria-describedby="hint-@field.Key" />
+                                        @if (field.Secret)
+                                        {
+                                            <button type="button" class="settings-reveal" data-reveal="setting-@field.Key" aria-label="نمایش @field.Label" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button>
+                                        }
                                     </div>
-                                }
-                            </div>
-                        </fieldset>
-                    }
-                    @if (database)
-                    {
-                        <div class="settings-test">
-                            <div><strong>بررسی اتصال به دیتابیس</strong><p>تست با مقادیر همین فرم و بدون ذخیرهٔ تغییرات انجام می‌شود.</p></div>
-                            <button id="testDatabase" type="button" class="btn btn-default"><i class="fa fa-plug" aria-hidden="true"></i> تست اتصال</button>
-                            <div id="databaseTestResult" role="status" aria-live="polite" hidden></div>
+                                    <small id="hint-@field.Key">
+                                        @if (field.Secret)
+                                        {
+                                            <span>برای دیدن مقدار، روی چشم بزنید؛ خالی = حفظ مقدار ذخیره‌شده</span>
+                                        }
+                                        else if (field.Key == "SalesDatabaseName")
+                                        {
+                                            <span>فقط نام دیتابیس فروش روی همان SQL Server، مثلاً Baran_CompanyA. این نام در اسکریپت‌های نصب و اتصال فروش حالت مستقل استفاده می‌شود؛ ابتدا ذخیره کنید.</span>
+                                        }
+                                        else if (field.Key == "TokenType")
+                                        {
+                                            <span>برای گواهی فایل: CertificateFile؛ مقدار توکن را مطابق تنظیمات سرویس وارد کنید.</span>
+                                        }
+                                        else if (field.Key == "NEWTAX_PRIVATE_KEY_PATH")
+                                        {
+                                            <span>فایل PEM با سرآیند BEGIN PRIVATE KEY؛ کلید عمومی متناظر باید در کارپوشه ثبت شده باشد. فایل گواهی لازم نیست.</span>
+                                        }
+                                        else if (field.Key == "NEWTAX_API_URL")
+                                        {
+                                            <span dir="ltr">https://tp.tax.gov.ir/req/api/</span>
+                                        }
+                                        else
+                                        {
+                                            <bdi>@field.Key</bdi>
+                                        }
+                                    </small>
+                                </div>
+                            }
                         </div>
-                    }
-                    else
-                    {
-                        <div id="omidConnectionTest" class="settings-test" hidden="@(service != "Omid")">
-                            <div><strong>بررسی ارتباط و ورود به امید</strong><p>با کلیدها و اطلاعات فعلی همین فرم، بدون نیاز به ذخیره و بدون ارسال فاکتور، ورود آزمایش می‌شود.</p></div>
-                            <button id="testOmid" type="button" class="btn btn-default"><i class="fa fa-plug" aria-hidden="true"></i> تست ارتباط امید</button>
-                            <div id="omidTestResult" role="status" aria-live="polite" hidden></div>
-                        </div>
-                    }
+                    </fieldset>
+                }
+                <div id="omidConnectionTest" class="settings-test" hidden="@(service != "Omid")">
+                    <div><strong>بررسی ارتباط و ورود به امید</strong><p>با کلیدها و اطلاعات فعلی همین فرم، بدون نیاز به ذخیره و بدون ارسال فاکتور، ورود آزمایش می‌شود.</p></div>
+                    <button id="testOmid" type="button" class="btn btn-default"><i class="fa fa-plug" aria-hidden="true"></i> تست ارتباط امید</button>
+                    <div id="omidTestResult" role="status" aria-live="polite" hidden></div>
                 </div>
-            }
+            </div>
             <footer class="settings-actions">
-                <div><strong>ذخیره تنظیمات ارسال</strong><span>پس از ذخیره، برنامه را راه‌اندازی مجدد کنید.</span></div>
+                <div><strong>ذخیره تنظیمات ارسال</strong><span>حالت دیتابیس مستقل با ذخیرهٔ تنظیمات فعال می‌شود.</span></div>
                 <button class="btn btn-primary" type="submit"><i class="fa fa-save" aria-hidden="true"></i> ذخیره تغییرات</button>
             </footer>
         </form>
+        <section id="databaseInstallation" class="settings-installation" role="tabpanel" aria-labelledby="settingsInstallTab" hidden
+                 data-check-url="@Url.Action("CheckInstallation", "CustomerSettings")" data-script-url="@Url.Action("InstallationScript", "CustomerSettings")" data-install-url="@Url.Action("InstallEntity", "CustomerSettings")">
+            <div class="settings-card">
+                <h2>چک‌لیست نصب دیتابیس مودیان</h2>
+                <p>اسکریپت‌ها برای نام بارانِ ذخیره‌شده آماده می‌شوند. موجودیت‌های فروش فقط بررسی می‌شوند؛ جدول‌های فروش در مودیان ساخته یا کپی نمی‌شوند.</p>
+                <p>دکمهٔ نصب ابتدا وجود و ستون‌ها را بررسی می‌کند و فقط موارد مفقود و وابستگی‌های آن‌ها را می‌سازد. موجودیت‌های قبلی و داده‌هایشان تغییر نمی‌کنند؛ اختلاف ستون‌ها قرمز نمایش داده می‌شود.</p>
+                <p>اسکریپت دستی برای مشاهده و دانلود همچنان موجود است؛ به‌روزرسانی با اسکریپت دستی، از نصب خودکارِ فقط موارد مفقود جداست.</p>
+                <div class="installation-toolbar">
+                    <button id="installationRefresh" type="button" class="btn btn-default">بررسی وضعیت نصب</button>
+                    <button id="installationRequired" type="button" class="btn btn-primary" disabled>اسکریپت نصب موجودیت‌های لازم</button>
+                    <button id="installationAll" type="button" class="btn btn-default" disabled>اسکریپت همه موارد و سازگاری قدیمی</button>
+                </div>
+                <div id="installationStatus" class="settings-notice" role="status" aria-live="polite">برای بررسی وضعیت، دکمهٔ بررسی را بزنید.</div>
+                <div class="installation-toolbar installation-filters">
+                    <label>جست‌وجوی موجودیت <input id="installationSearch" type="search" dir="ltr" placeholder="Uv_CalcTaxpayer_Header" /></label>
+                    <label>نمایش <select id="installationFilter"><option value="all">همه موارد</option><option value="required">موارد لازم</option><option value="missing">نیازمند نصب یا بررسی</option><option value="local">موجودیت‌های مودیان</option><option value="sales">وابستگی‌های باران</option></select></label>
+                </div>
+                <div class="installation-table-wrap">
+                    <table class="installation-table"><thead><tr><th>موجودیت</th><th>نوع / محل</th><th>وضعیت</th><th>ستون موجود / مورد انتظار</th><th>نسخه نصب‌شده / نسخه برنامه</th><th>توضیح</th><th>نصب و اسکریپت</th></tr></thead><tbody id="installationRows"></tbody></table>
+                </div>
+            </div>
+            <div id="installationScriptPanel" class="settings-card" hidden>
+                <h3 id="installationScriptTitle">اسکریپت نصب</h3>
+                <p>مبدأ و مقصد بالای اسکریپت را بررسی و فایل را در SQL Server مقصد اجرا کنید. پس از نصب، بررسی وضعیت را دوباره بزنید.</p>
+                <textarea id="installationSql" dir="ltr" readonly rows="18" spellcheck="false" aria-label="اسکریپت SQL نصب"></textarea>
+                <div class="installation-toolbar"><button id="installationCopy" type="button" class="btn btn-default">کپی اسکریپت</button><a id="installationDownload" class="btn btn-primary">دانلود فایل SQL</a></div>
+                <div id="installationScriptMessage" role="status"></div>
+            </div>
+        </section>
     }
 </section>
 @section js_UAGManagment {
     <script src="~/Content/MyJS/CustomerSettings.js" asp-append-version="true"></script>
+    <script src="~/Content/MyJS/DatabaseInstallation.js" asp-append-version="true"></script>
 }

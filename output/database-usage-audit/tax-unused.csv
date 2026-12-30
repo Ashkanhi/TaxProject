@@ -1,0 +1,16 @@
+﻿آبجکت,نوع,نتیجه بررسی,محل موجود,شاهد
+dbo.Rima_TaxConfiguration,جدول,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.TaxGovermentGetInvoiceDetailForSendold,SP,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi,
+dbo.TaxGovermentInoiceHeaderLog,جدول,فقط اسکریپت ساخت؛ بدون فراخوانی اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,GenerateModel.sql:42 | Deployment/sql/reference/GenerateModel.sql:42 | GenerateModel.sql
+dbo.TaxGovermentInvoiceDetailLog,جدول,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.TaxGovermentInvoiceHeaderLog,جدول,فقط مدل / نگاشت / DbSet؛ بدون استفاده اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,TaxWebAppCore8/Models/SharedDTO/TaxGovermentInvoiceHeaderLog.cs:9 (TaxGovermentInvoiceHeaderLog) | TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:782 (DbSet<TaxGovermentInvoiceHeaderLog>)
+dbo.TaxIDImport,جدول,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.Usp_TaxInnoGenerator,SP,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.Usp_UniqueTaxidGenerator,SP,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.Usp_UpdateTaxCartable,SP,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,
+dbo.UV_TaxInfo,ویو,فقط مدل / نگاشت / DbSet؛ بدون استفاده اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:770 (DbSet<UV_TaxInfo>)
+dbo.UV_TaxInfoOld,ویو,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi,
+dbo.Uv_TaxInvoice,ویو,فقط مدل / نگاشت / DbSet؛ بدون استفاده اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:772 (DbSet<Uv_TaxInvoice>)
+dbo.Uv_TaxInvoiceOld,ویو,ارجاعی در سورس اجرایی پیدا نشد,RWP_Sale_DB_Bakhshi,
+dbo.UV_TaxSaleInvocie,ویو,فقط مدل / نگاشت / DbSet؛ بدون استفاده اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:773 (DbSet<UV_TaxSaleInvocie>)
+dbo.vwTaxSendHistory,ویو,فقط مدل / نگاشت / DbSet؛ بدون استفاده اجرایی,RWP_Sale_DB_Bakhshi | Taxpayers_ِDB,TaxWebAppCore8/Models/SharedDTO/BaranDB/vwTaxSendHistory.cs:9 (vwTaxSendHistory) | TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:764 (DbSet<vwTaxSendHistory>)

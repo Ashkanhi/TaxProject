@@ -1,0 +1,17 @@
+{
+  "SettingsDatabase": "Taxpayers_ِDB",
+  "Method": "POST",
+  "Endpoint": "Invoice/Inquiry",
+  "RequestedInvoiceCount": 0,
+  "InvoiceSent": false,
+  "HttpStatus": null,
+  "SuccessfulResponse": false,
+  "ApiReportedSuccess": null,
+  "FailureTypes": [
+    "MethodInvocationException",
+    "HttpRequestException",
+    "AuthenticationException",
+    "Win32Exception"
+  ],
+  "SocketError": null
+}

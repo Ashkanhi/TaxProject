@@ -1,0 +1,1238 @@
+[
+  {
+    "Path": "ClsTools\\ClsTools.csproj",
+    "Hash": "68CC735FB2C9E83294F4BF58865A14DE80E44EA84936AB271EB67FACCD368BD6"
+  },
+  {
+    "Path": "ClsTools\\Logger.cs",
+    "Hash": "650144088DC15AA66AE579B2D817DDF1FDED9A7799D8702C3AF2E3823C4CCB12"
+  },
+  {
+    "Path": "ClsTools\\NPSEnum.cs",
+    "Hash": "20DE2E50B25B92EEBECF6090F9292329E73DBD8296B9C963FD43E04F2215E91D"
+  },
+  {
+    "Path": "ClsTools\\NPSTools.cs",
+    "Hash": "10E95E92BB3967674AA78B50CB0C75C207E86727D34E6927721115AC9DD0D049"
+  },
+  {
+    "Path": "TaxWebAppCore8\\appsettings.Development.json",
+    "Hash": "73F95F9E0CEB205FC1C4DC50C07697FCFA29D7087868C2AEF1D504CB38C771EC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\appsettings.Example.json",
+    "Hash": "1BA4504431AD10412C5B9B8CECFC90521DB12260B27676689CD830E7B1B3F573"
+  },
+  {
+    "Path": "TaxWebAppCore8\\appsettings.json",
+    "Hash": "A33BD3666A12A4643C44BAEAECA0B2445374A0E048A11725555EA998FDE2B102"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\BGeneral.cs",
+    "Hash": "A5318AB37915DF6E854805CEE67E6B1009E5DF1864D35AF477EFDE4BC304D016"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\BMain.cs",
+    "Hash": "57DE4A14031AFC14A2A1C15CE6D2FED43E12ED6D3097DECBEBFF318A9F6B1518"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\BTaxMain.cs",
+    "Hash": "FB2DBCE6B33C5D5586943D49FA11BC3B2B1B80FF3E2816D199F10730620288A2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\CustomerSettingsStore.cs",
+    "Hash": "DA2FD159B256A5501713E7BA39568D402D61C4FC467B0C286AE3EC5717B8A532"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Email\\EmailSender.cs",
+    "Hash": "ADC97473A35D94F308655B589871F0B08FAFC12BB14B691A150123590B1C1057"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Email\\MonthlyEmailJob.cs",
+    "Hash": "72F36BEFF012A281710EC06A87FF665764B9A745C2588BA850CB9F728F9E1C48"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\ExtensionMethod\\Extentions.cs",
+    "Hash": "416857CC83CD7661752FB7A33B91CAF2DE9F25E69F3C88695AEA8D221B60CEB6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\MessagingService\\ChatHub.cs",
+    "Hash": "DD8ACCD7C70AE0C232C7999C58E99768555068F350C08396793205254B32DB32"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\MessagingService\\RequestsHub.cs",
+    "Hash": "0F54ECA44961180726FE11FA221FF314298483CE9E03894EBDA742BE3FBD9182"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxClient.cs",
+    "Hash": "7E78B00E64D3B34E5E110DC388A4D28A79E7F3C6200567FEC994D8B58A5E1A16"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxConfiguration.cs",
+    "Hash": "A0B3D3C09041DCA6EBCE160CE6640D81465FC0A7045453E31C13EBDFE87BA23B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxInvoiceMapper.cs",
+    "Hash": "764C114AE3C3FEAB0248E82FDC9EC9507A43A22491EC7E8E70D3A2A5A6E2280D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxPageFilter.cs",
+    "Hash": "8D78E6DA507E34CA89101DF935AEE044500DB8AE1DAB6F5BA333D1AFCBCA4310"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxService.cs",
+    "Hash": "48A3D739E6F185E860973468B3E9B3A32ECED6F0344B4F8686252E66DC18006A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxSetupCatalog.cs",
+    "Hash": "0B3D3B5EB07C47E9EF5A9669ECACEFE00871026EE61319ACE6C7294925AC7FC9"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxSetupService.cs",
+    "Hash": "D655FC77B0DC3822A5EFF25440FFDCA552E3AF140FDC6EC58D5F0D85A800B0AD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NewTax\\NewTaxStateStore.cs",
+    "Hash": "52FDDC42424B3EB984B22C9931CA3FFBE139294A373A00D188D92A92A68A3A83"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\NightlyJob.cs",
+    "Hash": "7D3B6B04F49089DC0CBCEA09A9EA69CD75C923511D00290918AB240E66EFDF0D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\ObjectMapper.cs",
+    "Hash": "C9740FED8E61A7E8D43265C1D1425CBB3C42B87E8B96ACC3B4A14770FAB5D60E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidApiClient.cs",
+    "Hash": "DAF264F6A0F3ACFC0C2AF17F57A7D86DEC57E8C6DA533F3E944DE448E242906B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidApiException.cs",
+    "Hash": "C79B3EF194E284F01035B2F6EA1C1E3CDA4B57E8C89FEF8C6AAAC9F9D2675A79"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidApiTraceLogger.cs",
+    "Hash": "08B09F681CA0CA5E3A72B932E1A4E1407B123E29225BAFB65216CDEB1C1C6525"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidConfig.cs",
+    "Hash": "973F1E174E3E34107C2502BF4FC41AA1BB544C69BD4BDDB21A90FC2CB7EEF3EA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidCryptoHelper.cs",
+    "Hash": "ABCD483287230694D35F4D185451E226C58BB0420F823A00CB5C41DCD49690D6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidCustomerConfiguration.cs",
+    "Hash": "CB31C76AAA3A0D6E52BC4169034B4903DE56A50AE10A4ACE824FFD28DEFAF637"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidDashboardService.cs",
+    "Hash": "0FBE45932F84B6A279AE88D2FEC748C7788E10FA548D7C55D70412AE70622B4F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidInquiryProcessingRegistration.cs",
+    "Hash": "E3094D0C08BB22FDE88D2B81271E76598C6C0A157DE4F1A10EA3AFFC467DD2E8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidInquiryQueue.cs",
+    "Hash": "877BF1FE66F9D8A8963CB394272731E9A15994280BD58533172CE774A79E35B9"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidInquiryResponseParser.cs",
+    "Hash": "00F8F447F558878F51FACEF6E37464193D6B71E6A34A81E531C7FCF09A40CDA5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidInquiryWorker.cs",
+    "Hash": "4EC37BB1394BD455EE5EB3F91D313746D4F0A7D6DAED6EEA32BBFFC3AD5E2591"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidInvoiceMapper.cs",
+    "Hash": "DCEEA0C77603CE0D17CCB6C18356143C6B4DFA2A10186307AE873A14B38C353D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSendInvoiceRequest.cs",
+    "Hash": "F01F74541DD043338DE5B4F8746D0DC437732AE331974A16B019B421FF375450"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSendResponseParser.cs",
+    "Hash": "185142572470A0D785A9507F4962CBCA12DD838B45950A2F73CAE091FD8062A6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSettingsConnectionTest.cs",
+    "Hash": "B5B159F2FAE17937433E5003BE911BDCFEBDAE2BA6DADDB7F69E2C157C87A57C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSetupCatalog.cs",
+    "Hash": "0EEAE2A7883B98DE45C863B21AADE2EADE9CA10D08AFFA513F752B8F6D77101B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSetupService.cs",
+    "Hash": "E3E97D161E4D482BEC0719331C2941C734F90BB1994ADB515C8493BE141F42F0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidSubmissionStore.cs",
+    "Hash": "311B0FAB5E75B542494B2CE1792B9771DCDCF433374D44E3D31CD18E2E87E688"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Omid\\OmidTaxService.cs",
+    "Hash": "CB4D5AFB43118FDF99DE8C6AB2836090D87CC7C9388AC8620D5BCDFEA0EA049A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\Query\\Consts.cs",
+    "Hash": "8C0ACC23FE49ECBA6EF86A4721E12318F780031EAD165977E78A34C2144BF9CA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\RimaBatchResponseParser.cs",
+    "Hash": "F307F22C3E33F47138C5EF972DBD827D43D88D040F0000E87B6F922D7D815E16"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\RimaService.cs",
+    "Hash": "2FF33AC4E11A792C86CCF9003569DCA22FBBAE0EFB8F1A43DF583DDE0CAF1CC7"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\RimaServiceCalculateMethod.cs",
+    "Hash": "C6D3A520F09191E0189BCE28EAC4A4CD751328C641239B044A0D8062E16BB5CD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\SystemLogReader.cs",
+    "Hash": "C2098358D59978DAD0D1E79513AB0DE79BC47532C466B464470F0C3750A25B31"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\SystemLogSettingsStore.cs",
+    "Hash": "B80F1F5D32C009FC80C5B60F3C56C53E79FDB6F15FF1D41C482C20B989664DD5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\SystemToolsAccess.cs",
+    "Hash": "9F3CB63E7649F04703FDFB8F55F51BA4841541055C8C06946AF101946486404B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\TaxConfigurationStore.cs",
+    "Hash": "87BF8F52339EF589227AC9655F6072667F563A0F13278064C567A4E478679CDA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\TaxService.cs",
+    "Hash": "F804EC9028EC80D953A86FE8896A6388AF6C08F9EC1CAA89C7E10C5639DBE5AC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\TaxService2.0.14.cs",
+    "Hash": "7536108862768F300EFBBFE3FC3E389D8BA7EACD1FB747E6AF77295797012949"
+  },
+  {
+    "Path": "TaxWebAppCore8\\BI\\TissService.cs",
+    "Hash": "972A63D8268BE8F72927FC624ED95AD7B20018ECF21178793B1C4F21D3B19F7E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\CustomerSettingsController.cs",
+    "Hash": "0CA42DB99502F5F4662CC7F795D3CCBDE5C706417BD6338F72699786FEF1CC10"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\GeneralController.cs",
+    "Hash": "2204E62A801C45D9A30DDD8276D99330368EE474411A52FBB2A90A1D7973BF2E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\HomeController.cs",
+    "Hash": "8AB392B997C06E06BF7D1B5E2B6CFC7265E2B8DB392868894E1D3B65D6D01BC0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\NewTaxController.cs",
+    "Hash": "0F36F0B0107422A9E1F5598A3E1D98613D93377F539C63178A5FA5D64FA24809"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\NewTaxSetupController.cs",
+    "Hash": "021E764D01461473C3C73D87F40081A28D924D3F3C7B9352EA5CA1DA6EA770CC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\OmidDashboardController.cs",
+    "Hash": "735ED7F121FECA2CE8B88524B19A50D2489A960F88BBE1570CEF2149B6D4B635"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\OmidInquiryController.cs",
+    "Hash": "27BF8283E6F869869A2F526B518C9AB6922133643054A3306DC6CEDD11724493"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\OmidSendInvoiceController.cs",
+    "Hash": "43F39EAA6447658F8C835C7553CECDBC7E6E53414D8E73A2AB21618E1D62F3D0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\OmidSetupController.cs",
+    "Hash": "8448EDC99D396026D140A9A254C884A346352AB8517E4975728B618FCC2B151A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\OmidTestController.cs",
+    "Hash": "E317A7264CF31869ED62065F8AFC9626F42B7BC20D771DDD2001163AD3A70AF1"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\RimaCalculateController.cs",
+    "Hash": "D806EC27E54B43E298B5C113AD148B2C70DE66EB27EB0A5F43A3A8A38927DE8F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\SendInvoiceController.cs",
+    "Hash": "0B815FD3615E56984F62F4FE30B798A4DEA42BA3CB7DC401793A27C6CDB8E057"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\SystemLogsController.cs",
+    "Hash": "06FD198C738F4A5BD6376D0406FADA2EA694485E63211ECCC756424E7A6FDD77"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Controllers\\SystemToolsController.cs",
+    "Hash": "393B8063DC85A0D9C23D577B2629E287938BE5BC7682C2AB0428D3DAF83DACEB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\DBContextMedels\\DatabaseStartupInitializer.cs",
+    "Hash": "C90ED39969F67B5BECE72400E0CBB8DA4CA829706F667CDE96E1EE0C4CE58995"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\DBContextMedels\\DBBridge.cs",
+    "Hash": "5A3B81A8A06680E5ED8FC2C8588DF0527D7289E78956A1C00D155D2568CF3DE7"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\DBContextMedels\\DTOTaxHistory.cs",
+    "Hash": "2A08CAB9BE4BEACA84027D5721D117C5DF2A58DC083A014BB87DB48C984D7E1E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\DBContextMedels\\Interface\\IContext.cs",
+    "Hash": "D957A7A0D0B31221FCA76A012A0677EF5B360796E62314CCC8BC3BB38A47EB9B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\DBContextMedels\\NPSGeneralContext.cs",
+    "Hash": "F3F9372FED16525ABE91197629E629E78124E3B3CA63D49EB3CFCA0037BC7294"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\ErrorViewModel.cs",
+    "Hash": "F858B50F39766BA01D216EDA598572898F6FFBE2C8206DE739F96AEB3337B983"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\Rima\\InvoiceDtoWrapper.cs",
+    "Hash": "8DA673CEE2D14A3298165C996E5D0FC4B05F9629984EB78EB5D70CDB19BE06C3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\SaleInvoiceInfo.cs",
+    "Hash": "71AACE35FDE7A3CDC414FE4ACEACD4087E8970761E268B4DE13B7469AC455288"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\SaleInvoiceView.cs",
+    "Hash": "D1A3626AD7051274105AA97DFD9A331213C9799BC92B6D5446E8E66AC12A9ED0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\Store.cs",
+    "Hash": "8E0C06E70CD3D3A338CA99AD0F3CEFDFA9C7DFD072AAB75F805C54C828510122"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\tSendInvoiceTaxTissLog.cs",
+    "Hash": "07D3C0E1793FE5C154FFDFE09DB4B0C2AA8D85FED5DC1564F5A7D99B1CBD9D43"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\tTaxHistoryStateParallel.cs",
+    "Hash": "FFD79D11D30BBC5C6297F18E872AEC569B87F87692C6800FCFF6FFBCB05EE85C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\tTisTaxErrorType.cs",
+    "Hash": "2A25F23BB3B16FA337E8A8619A6631C01D4568EFA99D3461D412871A6DA88685"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\UV_TaxInfo_BulkSale.cs",
+    "Hash": "8B96B6C55B27F150AC683B2D5DF3379840CC22DB0BEA3BBD8103858A9A9CBBAD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\UV_TaxInfo.cs",
+    "Hash": "08EB0F9663DFAF09FA958B9F576BDD2B28EE9A302D26C43847A177D73EF3CE95"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\Uv_TaxInvoice.cs",
+    "Hash": "4CFBC6EF95DE943DA2A91326C49F4D7C24532B76EEF6CAC7472F549261CABE47"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\UV_TaxSaleInvocie.cs",
+    "Hash": "3971569F287CB8031B249DE900B8B08E75AB45084CEF459FD147314C84532C42"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\UV_TissInfo.cs",
+    "Hash": "20AC379F50809DA236226C92D9470803A148196E5B96461885D1EF270D70DAD6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\unuse\\Uv_TissInvoice.cs",
+    "Hash": "23964521802FD95E0A2EF3E83760A3FB50C3A2D2F2ECDBEC82FECB68A5996A4B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\vwTaxHistory.cs",
+    "Hash": "DBF2CBAA149420979F3A65091BDD8BFCB1E3BFC8FFA6BAE3075519F669110796"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\BaranDB\\vwTaxSendHistory.cs",
+    "Hash": "FEAF222BE8DC13038D53AA8E1835D2E00F5D8F5A64867DCE3548BCA5346D9212"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\Comment.cs",
+    "Hash": "F5318F6E595A040EA27188D5CC196D8E2F2E79A943712E6CC1A5D04802548780"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\DTOInvoiceLimitParameter.cs",
+    "Hash": "CC23A584FA0DFDC5B77C9210BD05DC9FBB9017582424FFC41EACD92AD02972DC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\DTOResultModel.cs",
+    "Hash": "2B58493CF60A0A1D16F497FD35C5680D6A46F5FD0DADD232DADCFE66E255C91D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\DTOServerInfo.cs",
+    "Hash": "FD52BEE0E6AA9EAA3E9D7D8305A358082EB7DE473FB4BEFA1D10C4D381E01FE4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\DTOStore.cs",
+    "Hash": "7EEAF392790412384CF9194CF001A3C5590BF58E84180F926EA8EAA555F732F6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\SearchParameters.cs",
+    "Hash": "CE3D0699C5A9A6743E48A6A6AD20427CF164B4FC0CF56F02000D3EF682D3B9AA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\SendRequest.cs",
+    "Hash": "249CCEC578229ED48B1AC36482521ED910D2BCA285CD60104871A6B425E2D6C8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxGovermentInvoiceFinal.cs",
+    "Hash": "351FC1940AA76C55C61CEC34232792F1446BB64EAE41B8892FC6847EA3B799A6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxGovermentInvoiceHeaderLog.cs",
+    "Hash": "1EDC4EAE443643A5873B745E27EF40421FB810F4DA1A2B2C591FB8344BA54CC5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxGovermentInvoiceInfo.cs",
+    "Hash": "9E494F82FC4F28F06E6F780A58166EB59573DB60A71EBE0D0B822A6A20A8F979"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxGovermentSendLog.cs",
+    "Hash": "6669419A7555CB383E0D2FBCD36D5F07E50A3DAAF1B97BFFF63C12BB7C159735"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxGovermentSettingInfo.cs",
+    "Hash": "1BF57435EA347EDAAA2C7FF78E291A7B59B9C8BF0BB7098648216586D25CE9C2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxHistory.cs",
+    "Hash": "C61A1603264BCC52033AEBF1656BED5EFF3B29A556173D9CC100CAF4C622904C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TaxInvoiceHeaderSysDTO.cs",
+    "Hash": "84C6A2C6083C0FE4AF1EF3FF3A1F9B3A248E0E09F7750757153A87D63501B2CC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\tErrorsOfLog.cs",
+    "Hash": "8A256361334A46F09C804FF9F7138A6543119D5FC807B36F292F5ACE1D623D0A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TissInvoiceBodyDtoSysDTO.cs",
+    "Hash": "106D83B33FFD2EE0FF097CC5768B25A99B75799029C226F528D3E2BCBBC02AFA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\TissPaymentDto_H.cs",
+    "Hash": "7E0B977C5C7D4AB0F60D6034DCD8725E408C8F0DFD26DF8DF97AD7E00423D347"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SharedDTO\\vw_TaxGovermentInvoiceHeaderForShow.cs",
+    "Hash": "719BC8A65EF93A3ABED9C0E1D300DF241E3F6C206FDCD60239AA83FB139FBCAD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\SystemLogsPageModel.cs",
+    "Hash": "DAB1D9D62F117A891703A2DD53E23BA66A98413741486D666241C3BC79941200"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\BodyItemDtoExtend.cs",
+    "Hash": "05ED7DE1134FDA65B35AB71847DF4E6531A71BA10CE6732E697A0DE6203F6931"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\GeneralInvoiceDetailViewModel.cs",
+    "Hash": "A06D1F1D8364C4A21188AE89998B50230E36E8F265746A63E986A58182D3FAC6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\GeneralInvoiceHeaderViewModel.cs",
+    "Hash": "80C1D389195694DE3AC98D8DAE92F6900BAB3CC949DE7282AAFEA5610166C5D9"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\GeneralInvoiceViewModel.cs",
+    "Hash": "403DBEB1290DD7C2B5F03FDDC59C86515EDC6A90F6BAA0DBA3D20BBDD8EEA5A4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\Invoice.cs",
+    "Hash": "0866896F9D7E2B6B76E4797A67892978D86F66C7FE2141E027718FB9E0BBE8DB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TaxDTO\\TissInvoiceHeader.cs",
+    "Hash": "E09C6431419A4B02E3487AE368F92ACA80CB2F7DD3990C6C6D1B068762890922"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Models\\TISSDTO\\DTO_UV_TissInfo.cs",
+    "Hash": "D5E3ECF3785845103CAF7B9F27D429052C09030EC3A7227C3E24B6CC6CA30E5A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Program.cs",
+    "Hash": "4922F93D6B3280770CEF1FC4718CA4018B50B11B1FC4B2DC091727F2572C9D1F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Properties\\launchSettings.json",
+    "Hash": "C97AD6737E8B22190ED44453CC1A96A3FE5BCF6CEDEE56A6D98B072FC0A666A1"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Properties\\serviceDependencies.json",
+    "Hash": "FFBDB663B8F6F3393D0410D26E5A29CEAB01B257D8491325316BB796DE774723"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Properties\\serviceDependencies.local.json",
+    "Hash": "FFBDB663B8F6F3393D0410D26E5A29CEAB01B257D8491325316BB796DE774723"
+  },
+  {
+    "Path": "TaxWebAppCore8\\TaxWebAppCore8.csproj",
+    "Hash": "E152A3912A0046EA1443214C583E1BC7BB1DC628DA2EF4A42891B72175567568"
+  },
+  {
+    "Path": "TaxWebAppCore8\\TaxWebAppCore855.csproj",
+    "Hash": "15BCEA7ACAD65CA9F05BAB60BD27C4E2A8EBF5655920A62E977B71B57FA25359"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\_ViewImports.cshtml",
+    "Hash": "AB242EAFBD8C0DB8493E8279D10379B6D1FC8D1BFE9740B3FD1FE300A279D094"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\_ViewStart.cshtml",
+    "Hash": "8A2D586665FA1DBBCB5817CB2A86DC57E37933E14B7AE82A44829D2139BF98A0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\CustomerSettings\\Index.cshtml",
+    "Hash": "1057F62F08A2064B3E339A375C488E8861B5A552B5C8F576C2F69066CAC86C2C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\Index_old.cshtml",
+    "Hash": "2D8B93F14949F380C350563321CD8D7383E12FBFC6E3D70FBD0CB4C40E2E839C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\Index.cshtml",
+    "Hash": "44E8D1B25CAB624D73DD6F3E67A6838A5A864E7CFBB404A11471E57AACD7DA83"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\Index2.cshtml",
+    "Hash": "3653F2CF494B73FB1AB4EDC15249DFA9D33DE7F2820546994AC1FA6016144941"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\InquryMainPage_old.cshtml",
+    "Hash": "6C5CE2F094100484C02B3C37603B1F4721D4C81AA8D493251C0E5B4AF970F353"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\InquryMainPage.cshtml",
+    "Hash": "D9F264FB6D0FD90F95D030580F0FFF353F089EB3BBF139BC80F51310C5B05D61"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Home\\Privacy.cshtml",
+    "Hash": "0E00A4445B214863EA51C8985FAE1970B43E932712216FA047FAF3062BB23445"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\NewTax\\Dashboard.cshtml",
+    "Hash": "C3C3B0DF07010BA2C33E7D61D1EEA0CD3E43DD203A5931BD266D57D4BC2540AA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\NewTax\\Invoices.cshtml",
+    "Hash": "1F8A664D68F0393A13B72C67610BA93ABFFF0BA2A16444E54021D6574EFF81CB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\NewTaxSetup\\Index.cshtml",
+    "Hash": "7ECE459AB933581E17D61AD3675AD22998D5C2CA292C6A5D752829673DFA61B8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\OmidDashboard\\Index.cshtml",
+    "Hash": "32782FD6029A21004FF10E27C7F6C95C6621505A5F40F55730A32D7BE8D3E358"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\OmidInquiry\\Index.cshtml",
+    "Hash": "1BD04EA3668FC076A2B09954388AD09393AAFE6F0E7B4ABC97028C44EBAE406E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\OmidSetup\\Index.cshtml",
+    "Hash": "3553936D6534FC82C4E44B536D892A448401E6405A6DB38B9A8A50C5BE77E390"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\OmidTest\\Index.cshtml",
+    "Hash": "28C581641E5BB63EF36EF611EE7D9BB624941057A679AF5B11DBD9894204BB86"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\RimaCalculate\\Dashboard.cshtml",
+    "Hash": "FDA9C52F377DEB00B0953A555A373DB82B582AE2A0E0D84BFBDB66B959DDA8C8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_Layout.cshtml",
+    "Hash": "75404F94D5979D1263AE780A84C0A785882932263FB7A8FC6F43BB1B2EA6AC1B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_Layout1.cshtml",
+    "Hash": "50DB8F2C20FC2809B1A50CD8C89F5F0C4FF656E9E2D3A5D6602E345764013CEA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_Layout1.cshtml.css",
+    "Hash": "A50AD1AF0709E4A2CCA3FED34A257FAD983E2D8A8C344F2B417D6B0C8BA27532"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_NewTaxLayout.cshtml",
+    "Hash": "8150E5944496F3B323BEB20DC8342C199119ABD41DC7D277406737CBA3FB6D40"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_OmidStoreFilter.cshtml",
+    "Hash": "636D256B119B9A0849428B98A95C2767420B6FA1550F63FED503063CCB9B8E9D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+    "Hash": "9EF82FEE87759DFECF2638AF263085E669AA14A40C723D556D790D65A525BA11"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\Error.cshtml",
+    "Hash": "5DBF98B6B9394AD78206EDCE40CAB1D7A238AA69CFEFA41BAB0EBC6AA22488AA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\Partial\\MDL_EC_EntityComments.cshtml",
+    "Hash": "5E0286B39F26EFD33DD2404860C3BA545EE28F98A15689360DD7384678AF7275"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\Shared\\Partial\\MDL_LoadingProgress.cshtml",
+    "Hash": "2DF988CE6E2437A05D8082E69AE7BE254D8E5B6DC4D559DE265797995E77EF8D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\SystemLogs\\Index.cshtml",
+    "Hash": "6B3073BB12D254867901D0AF23329541D09DB9E4135969FFC1ECE5BB9A7E1204"
+  },
+  {
+    "Path": "TaxWebAppCore8\\Views\\SystemTools\\Unlock.cshtml",
+    "Hash": "8E9BC01CAEE9A68FD04C128DD6394287A260A3398F648A4FFBD7AB6A4B0EF3A8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-grid.css",
+    "Hash": "740D2C30C6AB1FA7FD9D79A81BC9F652D4CF81D30BF8540421069F7407649A36"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-grid.min.css",
+    "Hash": "EF08436834C21D75E7A272480F9589D0CD4817E1E3ED7EECFF4C1EAA6DC4E30F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-grid.rtl.css",
+    "Hash": "400DC8D301951207564DECE1D4BCBC46439439212EBACF3BAA4039F9A93CC7AC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-grid.rtl.min.css",
+    "Hash": "8B0F2C37BE919D559D9238C169CA341976B8980181160370AD291477B714E66D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-reboot.css",
+    "Hash": "DE3D850307386A5484F7BB1E5A3AE710CD2BC717044DAC18024AAB8AC09376A3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-reboot.min.css",
+    "Hash": "27657A197E7882BE419660CA00985D301FFBE085787CD42692FBA7CFFBBF808B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-reboot.rtl.css",
+    "Hash": "0882B01A80663271A894C902DBA221D7E385E9392BB58F34EB99A9B7C7EE6077"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-reboot.rtl.min.css",
+    "Hash": "48A1EE97539E56557D948841443BC44F80B8C9304F276AD66496295D4DB7414F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-utilities.css",
+    "Hash": "765BDEC45D5091DE4080D31934D79E2D384AB65C8AD22C19CDC9D551ABD3E1D8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-utilities.min.css",
+    "Hash": "294FBE577DB1B30E931F51AE2F4A3B4FD0892E25B2EA713677EA9792E2CFB252"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-utilities.rtl.css",
+    "Hash": "1336A4074A2FE973E86DDB7C43729D33ECFB47CFA03F7E5CF302A809AAE429A2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap-utilities.rtl.min.css",
+    "Hash": "EC663C98B84B22C83D5D3ECABAD74DA477D52A778019F97A612518D220F28FA7"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap.css",
+    "Hash": "22B464461C1D3B621C3F6FB5B678B6531AB0A704D0E1BD078DDD371B87473DB0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap.min.css",
+    "Hash": "C0BCF7898FDC3B87BABCA678CD19A8E3EF570E931C80A3AFBFFCC453738C951A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap.rtl.css",
+    "Hash": "57BFA5BCD80DA145CC697F382FCDA877EBD83BDCBD1CB2D54C5B35FE720E6B08"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\bootstrap.rtl.min.css",
+    "Hash": "F9B340A2516FB7A601D8B81774440984A414C384F45DBAC1C4B7F4947E0D603A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\CustomerSettings.css",
+    "Hash": "223DDA8F04487523FA52B94C078CAC73A416B523E8CDCB06248CEC5AF5804CE3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\AdminLTE.css",
+    "Hash": "10C2CAEF7866A04BCEAB00E2359B685EFC46C3FC5A0347944ED22C2C802D625C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\AdminLTE.min.css",
+    "Hash": "37D8B3DE8090062B64883428353E0FA34FD21D590A71F24DFA9C13A82CE733A3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-bootstrap-social.css",
+    "Hash": "F8E94F8401B46BB9AA21D0085C555FF91D3173DAF6D44FBEA2497B4C511FAEF4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-bootstrap-social.min.css",
+    "Hash": "8B48EF52EE85D26664AE6A310E721B5CC1F35E4D7A787B13C0F713C41DAE6BF4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-fullcalendar.css",
+    "Hash": "2E15600BE5E6BC4BBF1D4D547D86FF99F7628FC220E646A2F2A4FBE026E9B51F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-fullcalendar.min.css",
+    "Hash": "038BC2080A7333332E6B87B5739A5F323F0FEB420D929D2F827472E5219CB3CC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-select2.css",
+    "Hash": "7109A71BC381BD37249B013407C7A1EFF3CE88282EC652ACD8D9E7D54EA9C924"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-select2.min.css",
+    "Hash": "25DEF1EA05F3AC4EFCFD6876DC9A253CD5627D665A127E59084BD4EC57A12814"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-without-plugins.css",
+    "Hash": "9A4CD2AF18F3EB53EFEC98690F726C6B60FD8D2E658F9B8710F58F3EBB98478B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\alt\\AdminLTE-without-plugins.min.css",
+    "Hash": "E1B0D0848D565B5F754469AEE27B2200BAA0146904307FA68C589FDC15D74072"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\bootstrap-theme.css",
+    "Hash": "F2CE36BE4906D68A7CF48D7C0D0F74CE60497790028DE16473FFC8D1D6652988"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\jquery-ui.min.css",
+    "Hash": "C955BD4354F87184F8C3CC8EB81F425B4D9DC3E0AC1E890C47CCB5D46BD3B6CB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\persian-datepicker-0.4.5.min.css",
+    "Hash": "DB745856A7439167FB5DA5933683153AEFCC86439E1DB7DBE0E2163A0E17B7A6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\rtl.css",
+    "Hash": "73DE66810D0FFFCEF199CC723B4DDD7661210981C2D330D2478A0F112A3FBDC5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\_all-skins.css",
+    "Hash": "3AEC1F491F385AF28226E356AFA0793D208045016BD86ABC79298E1E32DB2515"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\_all-skins.min.css",
+    "Hash": "53678A05BEF0D78D89E8F4A4AEC817D5DDD4339ED382212B4E24FD803D57F220"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-black-light.css",
+    "Hash": "145525303E7EF2BEFE78BE0B367A2BB6B7AD43D376622956945AAE34F202C086"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-black-light.min.css",
+    "Hash": "5426BBD0870197BC2D9BC7BC36BE27B47BB71042D7CEC81FFEFED3246F63D5B4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-black.css",
+    "Hash": "21ADE0E79F99C6C0A123EB76A209AE4CFDAAB63EC4880C4E1862C70909737CD4"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-black.min.css",
+    "Hash": "F95E5880CFF18383F00D8539917D1BB409750BA023CDC598BEBA5A76F700220A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-blue-light.css",
+    "Hash": "6D061578203B6583014D17484F05F155763D925ADCD1E14FB6D93410A3533CA2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-blue-light.min.css",
+    "Hash": "AD50F127887C21625027243D4A8A3F3D126A1162DE1B31D942F6A3EA080FE23B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-blue.css",
+    "Hash": "1BE68C193F9E5B1B2EEFD9209A4CB9CACE3368C604148D36006B4A33F375A03D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-blue.min.css",
+    "Hash": "7438B818DFA126331542691B795A57927DFFAB042B2F7A16BD6F2E9004C268F7"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-green-light.css",
+    "Hash": "73191EE93E0F1B518C9BA4506FEB0AEAB8F319D505EC8015B29FFBBA5A3D44C3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-green-light.min.css",
+    "Hash": "88FF71E6CDB14B74D145D9ECD72C7C64188C2311A047502B57E8177F84DE2D02"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-green.css",
+    "Hash": "564CF052978D57FD3410820C363CDB76A8D93BB560E04ACAA0BC1A564F8A8C85"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-green.min.css",
+    "Hash": "950D55E0A1534D6CF9B0D9620F31D8C42208A228A91EAE5760441B74210F9659"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-purple-light.css",
+    "Hash": "5DAC3DE1163465E1C81F11276351B21BAC3616AF54AA930461C03FC4925CECFD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-purple-light.min.css",
+    "Hash": "58DB0CF31581E92CDF53A4E65F25A0A16FC8CD1D61D84499BCCCF31BA072D12B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-purple.css",
+    "Hash": "21D3B78FD4C49B73DA6D211B5D264ED77FEA0A4EB991B63D8ECF337496B0E52B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-purple.min.css",
+    "Hash": "F7C45E35B33DEC87D9E95D03AF9824F59FDBC0FEB918CF5515E5235AC0727915"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-red-light.css",
+    "Hash": "18ECF37C543D82E79D5FDB4B59C2BD1270A1A63F4B5915F010D7FD28A4947ED0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-red-light.min.css",
+    "Hash": "8040076312330762B79B71DA59ADB2DF303453B9B2F72158BEA4870773C396F9"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-red.css",
+    "Hash": "E90545D085DEC8BCB8B06525EC03D3DAABD43DCEB8381B16B51C104E78E85873"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-red.min.css",
+    "Hash": "05A8FBEA48426708E72C255B40047CE560AE8723C0AC3554E7CD10CDBBEC7C85"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-yellow-light.css",
+    "Hash": "C9036F1A6568AFA71BFF1C9AAF40AD7D422AFA817374B49D8A8BB9495046077A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-yellow-light.min.css",
+    "Hash": "E8235EE079775A8A8CDDD094317BEF7978FF195A60A7E63EA4E3EBC23F76F1EA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-yellow.css",
+    "Hash": "C50493B89177169F14B529772E7A8661B011250A0008CFB8D438BDB5EEAE5C84"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\css\\skins\\skin-yellow.min.css",
+    "Hash": "9F86F99046346D4745A1DCFE9D94AF9CF531AFD00D950BB2A74D7C7A10BA30DE"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\adminlte.js",
+    "Hash": "F6ED6B0F15D1DA09EB0374371043F1CE11DF53D0C16AA54B9CFA6712051AE7FD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\adminlte.min.js",
+    "Hash": "FCEAD9B56AE8EAB6489F8E39F59CF72FE151999AEFB39C2FA6B0A6FE345417C0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\demo.js",
+    "Hash": "B05497190A7C97F48E07E87CC2E68EED93F499CFCF61FB721C2ACB4EDE836D6B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\pages\\dashboard.js",
+    "Hash": "3585E5BC87554EBA9166A1C8194472DF83B1FD9599DF6B611BC8FC3938859FAF"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\pages\\dashboard2.js",
+    "Hash": "869805DE410F0EF8135439F45558F6A5EE9F54622E36B0566FC9ED028A64F9EC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\persian-date-0.1.8.min.js",
+    "Hash": "A47CC48E3EFCD2A9428E19B2C75F2E95C45E4F6ACF5ADF5785A069FE3A268E0F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\persian-date.js",
+    "Hash": "60D7BF99D5281C939324E991572F4BFBF9AB0DD8BE3B7BA89F53EEE2301B0715"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\dist\\js\\persian-datepicker-0.4.5.min.js",
+    "Hash": "5031007FDD341311B9AC50C3C606F6E9CC7C6BE37AF9FF811DC33448D5855689"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\fonts\\font-awesome-4.7.0\\css\\font-awesome.css",
+    "Hash": "36E0A7E08BEE65774168528938072C536437669C1B7458AC77976EC788E4439C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\fonts\\font-awesome-4.7.0\\css\\font-awesome.min.css",
+    "Hash": "799AEB25CC0373FDEE0E1B1DB7AD6C2F6A0E058DFADAA3379689F583213190BD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MdBootstrapPersianDateTimePicker\\jalaali.js",
+    "Hash": "10D7FC4572E063AC18E5FFEAEEC705DEDF7F4E3A566640784DB1179CB90669F2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MdBootstrapPersianDateTimePicker\\jquery.Bootstrap-PersianDateTimePicker.css",
+    "Hash": "883347AC2C8C447CD174F0CD4377ED8185737463CCFDB5CC5FD42FAB026F239C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MdBootstrapPersianDateTimePicker\\jquery.Bootstrap-PersianDateTimePicker.js",
+    "Hash": "D663E6D8685B3C2E7D8ECD51031C30AAB74AD2197CBE986AD3CC5760C6098EAB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\custom.js",
+    "Hash": "F302325B12CACAD6852B0EBEBC2D210034E677DCF599670A70C5369C6387A953"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\CustomerSettings.js",
+    "Hash": "88E2A4B38D332761B845D49D4FE6E5700ABAF5AE4A90A1E81202959F7F1B4B4E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\dataTables.select.min.js",
+    "Hash": "EB2D9E5F81E84E77AA14262C0097F90C842FDBF7851C3EB72AE65B36A7459A58"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\Inqury_old.js",
+    "Hash": "AD7400B6FE0BFB6EE5B95718FC8C3FD09CBCB0AEC3598649EB10F8BC3978A4EA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\Inqury.js",
+    "Hash": "AD7400B6FE0BFB6EE5B95718FC8C3FD09CBCB0AEC3598649EB10F8BC3978A4EA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\lodash.min.js",
+    "Hash": "AC55B89D7A29ACB6A118EC1726C4E8D6741B4049D725E87AC040CE8BFC82093A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\MDL_EC_EntityComments.js",
+    "Hash": "62DEC8B71E67F142E3D6A09D7AF32D6C2CEC056DB48A0C15409E5C14FC86ACB3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\NewTaxDashboard.js",
+    "Hash": "411FB4978A37F9A85FAEC597394267D7AD4949B593464AE179B4B80D2761F0E0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\NewTaxInvoices.js",
+    "Hash": "BA0F8F14F13567B84FC3CEEB02EEF1C25F82E1D5A168193BDB781B77FC5DCEAE"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\NewTaxSetup.js",
+    "Hash": "19C3FE94988BB251CD60A8301056716D3B815BF656C0D7844B82835698C6E02B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\OmidDashboard.js",
+    "Hash": "89C482F7237F31776340A48B377C6398287B10776EB06AA4EFDD665192ED76BF"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\OmidInquiry.js",
+    "Hash": "7126A0BC3FAF373854D8C8C931FD775070EEC8E33856995FAF484DBB9069E0A3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\OmidSendInvoice.js",
+    "Hash": "4A05AF492EAECFB5FB596BE69BC19190D48CCE22844E748969E803FE4E2194FD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\OmidSetup.js",
+    "Hash": "BA2893289859FDCAB4BA5A256E8B13E5636944FBA63F251386FE1D0B971C1F23"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\OmidStoreFilter.js",
+    "Hash": "5C92412ACD2C6FAEB52E3FB4391E33B7EC6AC4606BB4C458942D871FEF733CE3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\RimaCalculateDashboard.js",
+    "Hash": "185D6C3572743BA65608402EDF10297CFC2FD9C3FC831D4D1AF6C16E773609EF"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\SendInvoice_old.js",
+    "Hash": "D48064DA7A835D52EB253386E438FF22AED62487AD4E1E979241F4E165C15EC0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\SendInvoice.js",
+    "Hash": "40AE0B38531717B8FBC78F3ADC483C64CA6A9ACFF57AFF3F5861A82CED02AA38"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\SystemLogs.js",
+    "Hash": "77A31A6C0E01AFE511AA99C7D470391F6C4503590C305D8C7207E28EE6C097AA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\SystemToolsAccess.js",
+    "Hash": "007E947D2846C7471CB82B7822943ED5AD68CB41F92240CE0A604A5440C4B48E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\MyJS\\TaxOperationStatus.js",
+    "Hash": "061E888A18927B5A67DE7AEB85307C7DC696836111B55DD86CDE64035D95C84E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\NewTaxDashboard.css",
+    "Hash": "BE2F6206794059016AE3A0ED489D75C5176878B804C5505878D8AED728468B88"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\NewTaxTheme.css",
+    "Hash": "5CE24AD29A8E89B7EFB900BB0D3EF941F7FCCD114919F27260C0B00F81A8FA77"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\Notify\\animate.min.css",
+    "Hash": "CA49D833DE4C0026BBFBA747FF289C9854407F18D8CA8ABF98B7147DEE4525C8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\Notify\\bootstrap-notify.min.js",
+    "Hash": "B5F7366157C64F1D775BB4C74A37E6806463D55B832621F1E195B2C00C7A99BE"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\Notify\\w3.css",
+    "Hash": "4A7611BC677873A0F87FE21727BC3A2A43F57A5DED3B10CE33A0F371A2E6030F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\OmidDashboard.css",
+    "Hash": "04CA6B14C98E294112F52374D420FBE73E2CC9B54202CBC9755F6F160004C10C"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\OmidTheme.css",
+    "Hash": "436391BAB2A9054723D928CC91F68ACFF3CAE8A9D29DC2FDE0190E41DDA92A87"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\persian-date.min.js",
+    "Hash": "18FF658C13ACE205C105C36B7311B48D0A75A5DF53AF5085FA4DF259E7C0DFD8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\persian-datepicker.css",
+    "Hash": "0BA8E3077C9FB0309E56F12EFC45A8BEB524311B68C674013F364E1196578F65"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\persian-datepicker.js",
+    "Hash": "96E614DC8CD9FC48ED2D4D95488A7D966E0C5F4D04E23199C6DD152312AC1D20"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\persian-datepicker.min.css",
+    "Hash": "0D3F6190A8BD751DB9DC4EB4CF25CD08879AA2F48D90E400DF4F120A80FD83F5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\persian-datepicker.min.js",
+    "Hash": "86E9C28CB394C87FF5A5C6352C6D60ADA58A2A1E143D6B7C033AC2FD464ECE38"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\theme\\persian-datepicker-blue.min.css",
+    "Hash": "D67BA56564972A29FC5565C64BC0A840D66C450EADB2C64C7850DAC8CD73AE1F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\theme\\persian-datepicker-cheerup.min.css",
+    "Hash": "8D9B8D48F2F49135864D6055B75B24B92CCDC7182CAE3BBB04CA7437018D4CF5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\theme\\persian-datepicker-dark.min.css",
+    "Hash": "18CA690662E220708EF3ECF332DD5610CD10DA780EAB1E8F7C7FB8082BD43FC2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\PersianDateTimePicker\\theme\\persian-datepicker-redblack.min.css",
+    "Hash": "CA7200E06A68236235849AE22E2843ED19F749A084FDDF36C9FBD418FBC66FDF"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\Site.css",
+    "Hash": "AEC8DD6AF789A368D44AE37E11DCF193FD8D098BE03716A5DAF5E8C6DD0BD49B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\SystemLogs.css",
+    "Hash": "5FF621E01E9C9D4B9A61C7A30D941DB9D2624B013B811DE18A6967CE77487539"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\SystemToolsAccess.css",
+    "Hash": "F7FAF99F3D3BCC79612333410ED2E7CA6E0FD63A8752336475823DEFE6F86015"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Content\\Tools\\MDL_APIListAddress.js",
+    "Hash": "9645A9CB0AED8BA399325E50BE8B77B057135007F4010733588B54130368ADC7"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\bootstrap-multiselect.css",
+    "Hash": "1BD28097CE0B087C029F2211E74BF8D5A25EB996CA4F5AAD5F6EBA33B31C2EF3"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\bootstrap-multiselect.min.js",
+    "Hash": "B3920537405175E9E2BFC6134294ED2DB104577522A0D78A58BE75CACE475B86"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\bootstrap.bundle.min.js",
+    "Hash": "A721DE9E0A8E3AD37804ACFA77EE67435450290D40BC8353222ADBD40A3A6EF9"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\bootstrap.min.css",
+    "Hash": "CEBA072C5FB6AB83892E49770F6B1ADAC7C10DC2417292D83B75D2D5F2B2D84A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\select2.min.css",
+    "Hash": "3AF66D3FB2C36B0EE36F0B04E5C7D0F9549E0F774ACBF6EA482DBEF2A5B1CCA6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\select2.min.js",
+    "Hash": "78DFA7CE122D26BA5D02CA1DC7F18AF37EED34064D464E44EBD0D70B336E59D1"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\css\\site.css",
+    "Hash": "A401AFE227AD709364FC4C2C419E4137DF8AE0CB8D612D9AF70978270FAAF43D"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\js\\site.js",
+    "Hash": "8514327ED5E2BB594B5F63FD2F2F716B88072602DE475B86379A9E814A1BB46A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.bundle.js",
+    "Hash": "48861B2E0F0AC9BD765BC460C53EF3C0D01E50C7EB7E57755E929B73FD10D611"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.bundle.min.js",
+    "Hash": "9520018FA5D81F4E4DC9D06AFB576F90CBBABA209CFCC6CB60E1464647F7890B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.esm.js",
+    "Hash": "6EFA2DB2859BFB0E74DEA0327B58697319F8680C42AE39D4B9D4F7917759075E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.esm.min.js",
+    "Hash": "323C2818184B8EA6E06B0DDCC986818A08E71EC46B2DAF33CB0F6FAF4EF190A6"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.js",
+    "Hash": "4EA6DE9832C8E17C55A323A97DFBFE1532F9A0F9E74F46BFA962C9CB6FC035E8"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\bootstrap.min.js",
+    "Hash": "9BCD4D0F29DC6556EBEEFF44EAA0965F0C7F7308EE58394708CCE2F698CCA1B0"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\dataTables.select.js",
+    "Hash": "51B834311F5B1409A510E6A9D78FAA6D09AB66CA79131C340CB6B86BB39019FD"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\dataTables.select.min.js",
+    "Hash": "A3C0D670DC3DA1C4AC6358D51FAE718779DA970AD5AA3297BD0B152A881A861E"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\HubMainSysMessages.js",
+    "Hash": "BED2051A845755B4F19BDA39BC549B02964D869C5A279B773A69CCE2E8B37D9F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery-3.4.1.intellisense.js",
+    "Hash": "BD9525AE0CA46EAC4B611BA434106980F811B86F018B54EBF083CCA7AE5AAFDE"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery-3.4.1.js",
+    "Hash": "5A93A88493AA32AAB228BF4571C01207D3B42B0002409A454D404B4D8395BD55"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery-3.4.1.min.js",
+    "Hash": "0925E8AD7BD971391A8B1E98BE8E87A6971919EB5B60C196485941C3C1DF089A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery-3.4.1.slim.js",
+    "Hash": "0539537503BDFDF6AC701D5DADE92B0D591A29DF4F93007298C9473A21BEA8B2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery-3.4.1.slim.min.js",
+    "Hash": "A5AB2A00A0439854F8787A0DDA775DEA5377EF4905886505C938941D6854EE4F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery.dataTables.js",
+    "Hash": "73246C8456348484D4DFB8360ACC2EC567C024970D1FFE137B7C46B7DFA98D9B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\jquery.dataTables.min.js",
+    "Hash": "5CD85A075B4139214C1EEF7A052009A59389CDF6784992359F001B9F0AF2D946"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\modernizr-2.8.3.js",
+    "Hash": "7DFC3EF73C1284C7AFF3C5CDAC3812D212C8B899037D7860C8BA20A1DEFB9A7F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\.bower.json",
+    "Hash": "9EFA1E72242658FA73A2B874102DCBAE354D8576A01EAAD3069C067080CAA3A5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\bower.json",
+    "Hash": "830AAB94864B66158FD644AD44A5108B72E47591E3218019CC2022D3B132A583"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\composer.json",
+    "Hash": "203E160340A22546266F74679149AED7C70A410853CDCC2284F09A6B0BD3FEA2"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.animate.js",
+    "Hash": "E9295C5BF33B8BDE884C9C602137CCA946FBEBA7FBFA83CABA844DA3E8099088"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.brighttheme.css",
+    "Hash": "39136D1431012D867249746DF4C9864715BD0C0D61F1C135F00930706A9B0919"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.buttons.css",
+    "Hash": "60DF79BCC3C8BA04711BDFB1E754107195EAC5BF84B40AD3986A5788057F53CB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.buttons.js",
+    "Hash": "58B4D7D0741F28BE27C0BC5C5167CA92DC36BE5B624144F80C926976E11542DE"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.callbacks.js",
+    "Hash": "F11FD8F3F14C256C4FF526CBABF1A023ABD1695C82AF257871EA01F4D4581335"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.confirm.js",
+    "Hash": "AB7C670E6CBA3B3E2CAA6948E38B6FAEB802336EA537C9D1A2CCB19184A98D7A"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.css",
+    "Hash": "6E41F739A081505E18D57A431B30F45DB2ED3C9C034CF9501089A911C75B663B"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.desktop.js",
+    "Hash": "A40D62BDEB359DFA243EDDBC4AA03613C1492917C588A9A1C54A6F3D4B4990EC"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.history.css",
+    "Hash": "8156D0D1003DC12B3403D6B017BBE3D88F2FBB4147CB69E4D34FCDDD300199B5"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.history.js",
+    "Hash": "2FAACC36554BA2A4248DA058E8F23D34F792EABA385754CE996A9A531135B3BB"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.js",
+    "Hash": "4261B25B5FD8F6BA27CBAFA3700F34A91895E0A919136966D3372AD8040D0519"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.mobile.css",
+    "Hash": "8D798F2F543913D2036869A82852C26DA858582F33ACF0F0ABCA0D050973A323"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.mobile.js",
+    "Hash": "30E8512772702B17F6E4E27F1EC8BB588C5C06B70377533BAF7D6B01AC0A3A6F"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.nonblock.css",
+    "Hash": "A3A6ABDBDA892A04D94AA9AE21418265DA76ECDB2B1AA740647B6FC4D7DF57CA"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\dist\\pnotify.nonblock.js",
+    "Hash": "8FBFE5CB49245CC3FABC84840ADC376AC1557908FB17B33658AD1516BDE92061"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\libtests\\browserify\\index.js",
+    "Hash": "EB2EED08E279C8651C7455ED2166CBDCD1E41B38521BE6C85366AA82EECE1001"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\make.js",
+    "Hash": "5663E0872E6163D882FB29369EF70A794E35E61717B0B9280A27AF54B15AD162"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\pnotify\\package-lock.json",
+    "Hash": "1E90F75393A30593ED85E8CB53A74FF38B165A26D6D2530C01F6CC7835D6A766"
+  },
+  {
+    "Path": "TaxWebAppCore8\\wwwroot\\Scripts\\signalr.min.js",
+    "Hash": "E28A720A359B37CB015758D543F908730ED5BBE478DB09506BB6887F18313538"
+  }
+]

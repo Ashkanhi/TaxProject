@@ -1,0 +1,76 @@
+TaxWebAppCore8\Models\SharedDTO\TaxGovermentInvoiceHeaderLog.cs:9:    [Table("TaxGovermentInvoiceHeaderLog")]
+TaxWebAppCore8\Models\SharedDTO\TaxGovermentInvoiceHeaderLog.cs:10:    public partial class TaxGovermentInvoiceHeaderLog
+TaxWebAppCore8\Models\SharedDTO\BaranDB\vwTaxSendHistory.cs:9:    [Table("vwTaxSendHistory")]
+TaxWebAppCore8\Models\SharedDTO\BaranDB\vwTaxSendHistory.cs:10:    public partial class vwTaxSendHistory
+TaxWebAppCore8\Models\SharedDTO\BaranDB\unuse\UV_TaxSaleInvocie.cs:9:    public partial class UV_TaxSaleInvocie
+TaxWebAppCore8\Models\SharedDTO\BaranDB\unuse\Uv_TaxInvoice.cs:9:    public partial class Uv_TaxInvoice
+TaxWebAppCore8\Models\SharedDTO\BaranDB\unuse\UV_TaxInfo.cs:9:    public partial class UV_TaxInfo
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:66:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:70:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:74:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:78:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:82:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:86:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:90:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:94:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:98:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:102:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:106:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:110:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:114:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:118:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:122:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:126:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:130:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:134:            modelBuilder.Entity<UV_TaxInfo>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:206:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:210:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:214:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:218:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:222:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:226:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:230:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:234:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:238:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:242:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:246:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:250:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:254:            modelBuilder.Entity<Uv_TaxInvoice>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:258:            modelBuilder.Entity<UV_TaxSaleInvocie>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:262:            modelBuilder.Entity<UV_TaxSaleInvocie>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:410:            modelBuilder.Entity<vwTaxSendHistory>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:414:            modelBuilder.Entity<vwTaxSendHistory>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:418:            modelBuilder.Entity<vwTaxSendHistory>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:422:            modelBuilder.Entity<vwTaxSendHistory>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:447:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:451:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:455:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:459:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:463:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:467:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:471:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:475:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:479:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:483:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:487:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:491:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:495:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:499:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:503:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:507:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:511:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:515:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:519:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:523:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:527:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:531:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:535:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:539:            modelBuilder.Entity<TaxGovermentInvoiceHeaderLog>()
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:556:            //AlterTableIfNecessary<TaxGovermentInvoiceHeaderLog>();
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:561:            //CreateOrUpdateView<vwTaxSendHistory>();
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:705:                case nameof(vwTaxSendHistory):
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:764:        public virtual DbSet<vwTaxSendHistory> vwTaxSendHistories { get; set; }
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:770:        public virtual DbSet<UV_TaxInfo> UV_TaxInfo { get; set; }
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:772:        public virtual DbSet<Uv_TaxInvoice> Uv_TaxInvoice { get; set; }
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:773:        public virtual DbSet<UV_TaxSaleInvocie> UV_TaxSaleInvocie { get; set; }
+TaxWebAppCore8\Models\DBContextMedels\NPSGeneralContext.cs:782:        public virtual DbSet<TaxGovermentInvoiceHeaderLog> TaxGovermentInvoiceHeaderLogs { get; set; }

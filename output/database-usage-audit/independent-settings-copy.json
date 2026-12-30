@@ -1,0 +1,13 @@
+{
+  "CopiedAtUtc": "2026-12-29T12:26:02.7833813Z",
+  "SourceDatabase": "RWP_Sale_DB_Bakhshi",
+  "TargetDatabase": "Taxpayers_ِDB",
+  "SourceSettingCount": 29,
+  "TargetSettingCount": 30,
+  "ServiceType": "IndependentRimaCalculate",
+  "SalesDatabaseName": "RWP_Sale_DB_Bakhshi",
+  "SourceSettingsUnchanged": true,
+  "OtherTargetTableRowCountsUnchanged": true,
+  "TargetSchemaUnchanged": true,
+  "ApplicationConnectionUnchanged": true
+}

@@ -1,0 +1,299 @@
+{
+  "views": [
+    {
+      "view": "dbo.UV_TaxInfo_BulkSale",
+      "group": "لازم در فرآیند فعلی",
+      "send": "بله؛ وابستگی SP فعلی",
+      "inquiry": "خیر؛ برای درخواست استعلام مستقیماً خوانده نمی‌شود",
+      "role": "بخش فروش عمده در SP خواندن فاکتور؛ این ویو در UNION ALL نسخه فعلی SP ارجاع دارد.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:79",
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:105",
+        "dbo.Usp_TaxCartable_DetailInfo → dbo.UV_TaxInfo_BulkSale (تعریف زنده هر دو دیتابیس، خط 390)"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.vw_TaxGovermentInvoiceHeaderForShow",
+      "group": "لازم در فرآیند فعلی",
+      "send": "بله؛ کارتابل و انتخاب فاکتور",
+      "inquiry": "بله؛ کارتابل و استعلام فهرستی/انتخابی",
+      "role": "فهرست فاکتورها و وضعیت‌ها؛ استعلام RimaCalculate و Tis نیز از همین فهرست شماره مرجع می‌گیرند.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:483",
+        "TaxWebAppCore8/Controllers/RimaCalculateController.cs:185",
+        "TaxWebAppCore8/Controllers/RimaCalculateController.cs:214",
+        "TaxWebAppCore8/BI/RimaServiceCalculateMethod.cs:1018",
+        "TaxWebAppCore8/BI/TissService.cs:305",
+        "TaxWebAppCore8/Controllers/OmidInquiryController.cs:237"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.vwTaxHistory",
+      "group": "لازم در بعضی مسیرهای استعلام",
+      "send": "خیر؛ مسیر ارسال مستقیماً به آن وابسته نیست",
+      "inquiry": "بله؛ استعلام تکی Tax، NewTax و Rima",
+      "role": "DBBridge.GetTaxHistory شماره مرجع را از این ویو می‌گیرد. مسیر فعلی RimaCalculate از کارتابل استفاده می‌کند.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:648",
+        "TaxWebAppCore8/BI/TaxService.cs:480",
+        "TaxWebAppCore8/BI/RimaService.cs:484",
+        "TaxWebAppCore8/BI/NewTax/NewTaxService.cs:84"
+      ],
+      "databases": [
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.CustomerView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "اطلاعات مشتری در SP فعلی و ویوی فروش عمده",
+      "evidence": [
+        "از dbo.Usp_TaxCartable_DetailInfo",
+        "RWP_Sale_DB_Bakhshi.dbo.Usp_TaxCartable_DetailInfo",
+        "Taxpayers_ِDB.dbo.Usp_TaxCartable_DetailInfo"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.ItemDepartmentAssignmentView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "گروه کالا و نرخ مالیات در SP فعلی و فروش عمده",
+      "evidence": [
+        "از dbo.Usp_TaxCartable_DetailInfo",
+        "RWP_Sale_DB_Bakhshi.dbo.Usp_TaxCartable_DetailInfo",
+        "Taxpayers_ِDB.dbo.Usp_TaxCartable_DetailInfo"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.ThirdPartyView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "طرف حساب فروش عمده",
+      "evidence": [
+        "از dbo.UV_TaxInfo_BulkSale",
+        "RWP_Sale_DB_Bakhshi.dbo.UV_TaxInfo_BulkSale",
+        "Taxpayers_ِDB.dbo.UV_TaxInfo_BulkSale"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.SupplierView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "تأمین‌کننده در فروش عمده",
+      "evidence": [
+        "از dbo.UV_TaxInfo_BulkSale",
+        "RWP_Sale_DB_Bakhshi.dbo.UV_TaxInfo_BulkSale",
+        "Taxpayers_ِDB.dbo.UV_TaxInfo_BulkSale"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.EmployeeView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "کارمند/طرف حساب در فروش عمده",
+      "evidence": [
+        "از dbo.UV_TaxInfo_BulkSale",
+        "RWP_Sale_DB_Bakhshi.dbo.UV_TaxInfo_BulkSale",
+        "Taxpayers_ِDB.dbo.UV_TaxInfo_BulkSale"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.CompanyView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "وابستگی داخلی ThirdPartyView",
+      "evidence": [
+        "از dbo.ThirdPartyView",
+        "RWP_Sale_DB_Bakhshi.dbo.ThirdPartyView"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.PersonView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "وابستگی داخلی ThirdPartyView",
+      "evidence": [
+        "از dbo.ThirdPartyView",
+        "RWP_Sale_DB_Bakhshi.dbo.ThirdPartyView"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.DictionaryView",
+      "group": "وابستگی لازم در باران",
+      "send": "بله؛ غیرمستقیم",
+      "inquiry": "خیر؛ وابستگی خواندن فاکتور برای ارسال",
+      "role": "وابستگی داخلی EmployeeView و SupplierView",
+      "evidence": [
+        "از dbo.EmployeeView",
+        "RWP_Sale_DB_Bakhshi.dbo.EmployeeView"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.UV_TissInfo",
+      "group": "سورس قدیمی / مسیر غیرفعال",
+      "send": "در مسیر اصلی فعلی خیر؛ در سورس قدیمی بله",
+      "inquiry": "در مسیر اصلی فعلی خیر",
+      "role": "TaxServiceAndApp → TaxGovermentGetInvoiceDetailForSend → UV_TissInfo → Uv_TissInvoice. متد مستقیم DBBridge.GetAllTissInfoItems نیز حفظ شده، ولی BMain فعلی متد FromDetailInfo را صدا می‌زند.",
+      "evidence": [
+        "TaxServiceAndApp/Models/DBContextMedels/BaranDB.cs:288",
+        "TaxServiceAndApp/Models/DBContextMedels/BaranDB.cs:309",
+        "TaxWebAppCore8/BI/BMain.cs:202",
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:621"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.Uv_TissInvoice",
+      "group": "سورس قدیمی / مسیر غیرفعال",
+      "send": "در مسیر اصلی فعلی خیر؛ در سورس قدیمی بله",
+      "inquiry": "در مسیر اصلی فعلی خیر",
+      "role": "TaxServiceAndApp → TaxGovermentGetInvoiceDetailForSend → UV_TissInfo → Uv_TissInvoice. متد مستقیم DBBridge.GetAllTissInfoItems نیز حفظ شده، ولی BMain فعلی متد FromDetailInfo را صدا می‌زند.",
+      "evidence": [
+        "TaxServiceAndApp/Models/DBContextMedels/BaranDB.cs:288",
+        "TaxServiceAndApp/Models/DBContextMedels/BaranDB.cs:309",
+        "TaxWebAppCore8/BI/BMain.cs:202",
+        "TaxWebAppCore8/Models/DBContextMedels/DBBridge.cs:621"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.UV_TaxInfo",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "فقط مدل/DbSet/نگاشت وجود دارد.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:770 (DbSet<UV_TaxInfo>)"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.Uv_TaxInvoice",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "فقط مدل/DbSet/نگاشت وجود دارد.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:772 (DbSet<Uv_TaxInvoice>)"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.UV_TaxSaleInvocie",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "فقط مدل/DbSet/نگاشت وجود دارد.",
+      "evidence": [
+        "TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:773 (DbSet<UV_TaxSaleInvocie>)"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.vwTaxSendHistory",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "فقط مدل/DbSet/نگاشت وجود دارد.",
+      "evidence": [
+        "TaxWebAppCore8/Models/SharedDTO/BaranDB/vwTaxSendHistory.cs:9 (vwTaxSendHistory)",
+        "TaxWebAppCore8/Models/DBContextMedels/NPSGeneralContext.cs:764 (DbSet<vwTaxSendHistory>)"
+      ],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi",
+        "Taxpayers_ِDB"
+      ]
+    },
+    {
+      "view": "dbo.UV_TaxInfoOld",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "در سورس اجرایی ارجاعی پیدا نشد.",
+      "evidence": [],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    },
+    {
+      "view": "dbo.Uv_TaxInvoiceOld",
+      "group": "بدون استفاده در فرآیند اصلی سورس",
+      "send": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "inquiry": "خیر؛ فراخوانی اجرایی پیدا نشد",
+      "role": "در سورس اجرایی ارجاعی پیدا نشد.",
+      "evidence": [],
+      "databases": [
+        "RWP_Sale_DB_Bakhshi"
+      ]
+    }
+  ],
+  "scope": "مودیان و وابستگی‌های ضروری باران",
+  "required_views": [
+    "dbo.CompanyView",
+    "dbo.CustomerView",
+    "dbo.DictionaryView",
+    "dbo.EmployeeView",
+    "dbo.ItemDepartmentAssignmentView",
+    "dbo.PersonView",
+    "dbo.SupplierView",
+    "dbo.ThirdPartyView",
+    "dbo.UV_TaxInfo_BulkSale",
+    "dbo.vwTaxHistory",
+    "dbo.vw_TaxGovermentInvoiceHeaderForShow"
+  ]
+}

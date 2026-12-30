@@ -1,0 +1,11 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "PersistedInvoiceRows": 0,
+  "InvoiceSent": false,
+  "CalculationCompared": true,
+  "Ready": true,
+  "DetailRows": 1,
+  "RolledBack": true,
+  "AddedInRolledBackTransaction": 1,
+  "InvalidInRolledBackTransaction": 0
+}

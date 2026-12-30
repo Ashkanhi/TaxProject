@@ -45,7 +45,7 @@ using OfficeOpenXml.FormulaParsing.Excel.Functions.RefAndLookup;
 
 namespace TaxServiceAndApp.Models
 {
-    public class RimaServiceCalculateMethod
+    public partial class RimaServiceCalculateMethod
     {
         private static bool NeedInit = true;
         private readonly IContext _context;
@@ -221,7 +221,7 @@ namespace TaxServiceAndApp.Models
                  sbc = useV0 && !string.IsNullOrWhiteSpace(BMain.SrvInfo.SBC)
                      ? BMain.SrvInfo.SBC.Trim()
                      : inv.Header.Sbc,
-                bpc = inv.Header.Bbc,
+                bpc = useV0 ? inv.Header.Bpc : inv.Header.Bbc,
                 bbc = inv.Header.Bbc,
                 ft = null,// inv.Header.Ft ?? 0,
                 bpn = inv.Header.Bpn,
@@ -1052,9 +1052,12 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             .LogInfoMessage($"::TissService::" +
                        $"GetInvoiceStatusByReferenceListEnhanced:Out: ");
 
-                ServicePointManager.Expect100Continue = true;
-                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
-                ServicePointManager.ServerCertificateValidationCallback += (sender, cert, chain, sslPolicyErrors) => true;
+                if (!ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                {
+                    ServicePointManager.Expect100Continue = true;
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    ServicePointManager.ServerCertificateValidationCallback += (sender, cert, chain, sslPolicyErrors) => true;
+                }
                 if (GetRimaApiKey() != null || await Login() != null)
 
                     using (var client = CreateRimaHttpClient())
@@ -1141,7 +1144,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                         status = model.SendStatStr;
                                         if (model.fSendState == 2)
                                         {
-                                            model.InquiryFailed = hasValidReference;
+                                            model.InquiryFailed = true;
                                             model.InqMessage = hasValidReference
                                                 ? "پاسخی برای شماره مرجع فاکتور دریافت نشد."
                                                 : "فاکتور شماره مرجع معتبر برای استعلام ندارد.";
@@ -1173,6 +1176,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                                 break;
                                             case "RIMA_VALIDATION_FAILED":
                                             case "ORG_FAILED":
+                                            case "FAILED":
                                             case "failed":
                                                 status = "خطا";
                                                 await HandleFailedAsync(model, inquiry, npsContext);
@@ -1189,6 +1193,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                             case "RIMA_SUBMISSION_PROCESSING":
                                             case "SENT_TO_ORG":
                                             case "ORG_IN_PROGRESS":
+                                            case "PENDING":
                                             case "pending":
                                                 status = "در حال بررسی";
                                                 await HandlePendingAsync(model, inquiry);
@@ -1202,8 +1207,17 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                                 result.Success = false;
                                                 break;
 
-                                            case "ORG_NOT_FOUND":
                                             default:
+                                                if (ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                                                {
+                                                    await HandlePendingAsync(model, inquiry);
+                                                    model.InquiryFailed = true;
+                                                    model.InqMessage = "وضعیت نهایی این فاکتور هنوز مشخص نیست؛ استعلام را دوباره بررسی کنید.";
+                                                    status = "در حال بررسی";
+                                                    break;
+                                                }
+                                                goto case "ORG_NOT_FOUND";
+                                            case "ORG_NOT_FOUND":
                                                 status = "فاکتور پیدا نشد";
                                                 model.fSendState = 3;
                                                 model.InquiryFailed = true;
@@ -1246,7 +1260,16 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                                 break;
                                         }
 
-
+                                        var inquiryLog = "RimaInquiryResponse::" + JsonSerializer.Serialize(new
+                                        {
+                                            invoiceId = model.InvoiceId,
+                                            referenceNumber = model.fTaxHistoryReferenceNumber,
+                                            status = inquiry.status,
+                                            data = inquiry.data
+                                        });
+                                        var inquiryLogger = ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment);
+                                        if (model.fSendState == 3 || model.InquiryFailed) inquiryLogger.LogError(inquiryLog);
+                                        else inquiryLogger.LogInfoMessage(inquiryLog);
                                     }
 
                                     countofSend++;
@@ -1270,6 +1293,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                         else
                         {
                             var message = $"سرویس ریما پاسخ معتبری برای استعلام فاکتورها برنگرداند (کد {(int)response.StatusCode}).";
+                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).LogError(message);
                             foreach (var item in models)
                             {
                                 item.WasQueriedFromTaxService = false;
@@ -1347,7 +1371,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                 referenceNumber,
                 inquiry.status.ToString(),
                 inquiry?.id.ToString(),
-                inquiry?.data?.ToString(),
+                JsonSerializer.Serialize(inquiry?.data),
                 "a"
             );
         }
@@ -1473,6 +1497,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                                     fDescription = error.message,
                                     fCode = error.code,
                                     fType = 1,
+                                    fCreatedDateTime = DateTime.Now,
                                 };
                                 npsContext.tTisTaxErrorTypes.AddOrUpdate(e => e.fID, newError);
                                 await npsContext.SaveChangesAsync();
@@ -1826,6 +1851,7 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
             }
             catch (Exception ex)
             {
+                if (ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType)) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
              LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
          + "  ::" + ex.Message + "::" + ex.InnerException?.Message, ex);
@@ -1881,6 +1907,9 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
         public async Task<ResultModel> SendGroupInvoicesForGroupingAsync(List<DTOInvoiceLimitParameter> ids, string? operationId = null)
         {
             var result = new ResultModel { Count = 0, Success = false };
+            var independentCustomer = ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType) ? BMain.SrvInfo : null;
+            var independentLeases = new List<IndependentRimaSendPolicy.SendLease>();
+            using var independentScope = independentCustomer != null ? new IndependentRimaSendPolicy.SendScope(independentCustomer) : null;
 
             // --- متغیرهای محلی برای جلوگیری از state sharing در concurrent calls ---
             var invoiceMetadata = new Dictionary<Guid, DTOInvoiceLimitParameter>();
@@ -1916,11 +1945,24 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                             continue;
                         }
 
+                        if (independentCustomer != null)
+                        {
+                            var lease = await IndependentRimaSendPolicy.TryAcquireAsync(independentCustomer, invoiceGuid, scope: independentScope);
+                            if (lease == null)
+                            {
+                                await MarkFailedAsync(progress, operationId, "فاکتور در حال ارسال یا استعلام است، قبلاً تأیید شده، یا هنوز آمادهٔ ارسال نیست.");
+                                continue;
+                            }
+                            independentLeases.Add(lease);
+                        }
+
                         var sendLogs = await npsContext.tSendInvoiceTaxTissLogs
                             .Where(a => a.fInvoiceID == invoiceGuid)
                             .ToListAsync();
 
-                        bool isStatusValid = !sendLogs.Any(a => a.fStatus == 2 || a.fStatus == 4) &&
+                        bool isStatusValid = (independentCustomer != null
+                                                ? !sendLogs.Any(a => a.fStatus == 4)
+                                                : !sendLogs.Any(a => a.fStatus == 2 || a.fStatus == 4)) &&
                                              (item.Status == 0 || item.Status == 1 || item.Status == 3);
 
                         if (isStatusValid)
@@ -2023,6 +2065,10 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                     Math.Max(0, progress.Total - progress.Processed));
             }
 
+            finally
+            {
+                foreach (var lease in independentLeases) lease.Dispose();
+            }
             return result;
         }
 
@@ -2148,6 +2194,12 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
 
                     foreach (var property in typeInfo.Properties.Where(property => property.Name is "crn" or "scc"))
                         property.ShouldSerialize = (header, _) => ((InvoiceHeaderInputModel)header).inp != 1;
+
+                    // V0 rejects buyer data on type-2 standard sales, including a default tob.
+                    foreach (var property in typeInfo.Properties.Where(property =>
+                        property.Name is "tob" or "bid" or "tinb" or "bpc" or "bbc" or "bpn"))
+                        property.ShouldSerialize = (header, _) =>
+                            header is not InvoiceHeaderInputModel { inty: 2, inp: 1 };
                 }
             });
 
@@ -2343,14 +2395,16 @@ $"PostAsync:model " + ex.Message + ex.InnerException?.Message, ex);
                  + " StatusCode ::" + res.StatusCode);
                         {
                             var resultofSend = await res.Content.ReadAsStringAsync();
-                            ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
-                                .LogInfoMessage("RimaBatchResponse::" + JsonSerializer.Serialize(new
+                            var responses = RimaBatchResponseParser.Parse(invoiceBatchData, resultofSend, (int)res.StatusCode);
+                            var batchLog = "RimaBatchResponse::" + JsonSerializer.Serialize(new
                                 {
                                     httpStatus = (int)res.StatusCode,
                                     invoiceIds = invoiceBatchData.Keys,
                                     response = resultofSend
-                                }));
-                            var responses = RimaBatchResponseParser.Parse(invoiceBatchData, resultofSend, (int)res.StatusCode);
+                                });
+                            var batchLogger = ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment);
+                            if (responses.Any(response => !response.Accepted)) batchLogger.LogError(batchLog);
+                            else batchLogger.LogInfoMessage(batchLog);
                             using (var context = new NPSGeneralContext())
                                 foreach (var r in responses)
                                 {

@@ -1,0 +1,26 @@
+[
+  {
+    "Category": "Indexes",
+    "Key": "dbo.FriendOf.GRAPH_UNIQUE_INDEX_55BBC7708AEF404BBA7D35A177A15174.1",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Indexes",
+    "Key": "dbo.FriendOf.GRAPH_UNIQUE_INDEX_EFF64D799AF247C28D3516097AC41EF3.1",
+    "Field": "ColumnName",
+    "Source": "graph_id_DA345843E9424A679017FF0D3F5CD8A0",
+    "Target": "graph_id_1C0E44AD23B44B1BBCD46237A573977E"
+  },
+  {
+    "Category": "Indexes",
+    "Key": "dbo.People.GRAPH_UNIQUE_INDEX_446B9F9C59FB4B37814896E24D474558.1",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Indexes",
+    "Key": "dbo.People.GRAPH_UNIQUE_INDEX_4CCD058D0EFB44219A5389AF2E779C65.1",
+    "Field": "ColumnName",
+    "Source": "graph_id_C16C27BE1FEA4AEB87D905D933DBF6AF",
+    "Target": "graph_id_443DA3A02A144C0DBCA765626A3E2F8C"
+  }
+]

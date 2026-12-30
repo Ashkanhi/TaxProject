@@ -1,0 +1,10 @@
+{
+  "TargetDatabase": "Taxpayers_ِDB",
+  "Created": [
+    "Uv_IndependentRima_Stores",
+    "Usp_IndependentRima_LoadInvoices"
+  ],
+  "ExistingModulesPreserved": true,
+  "TableRowCountsUnchanged": true,
+  "SalesNameFromPersistedSettings": true
+}

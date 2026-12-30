@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DTOServerInfo>
+  <ServiceType>IndependentRimaCalculate</ServiceType>
+  <DataBaseType>baran</DataBaseType>
+  <CustomerName>نام مشتری</CustomerName>
+  <API_URL>https://RIMA_API_HOST/v0/</API_URL>
+  <RIMA_V0_API_KEY>REPLACE_API_KEY</RIMA_V0_API_KEY>
+  <SBC>0000</SBC>
+  <MEMORY_ID>REPLACE_MEMORY_ID</MEMORY_ID>
+  <TINS>REPLACE_ECONOMIC_CODE</TINS>
+  <StoreId>-1</StoreId>
+</DTOServerInfo>

@@ -23,6 +23,7 @@ $tf/
 # Restored dependencies
 node_modules/
 packages/
+/.nuget/independent-rima-cache/
 *.nupkg
 
 # Runtime and temporary files

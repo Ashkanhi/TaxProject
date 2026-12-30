@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "data": [
+    {
+      "InvoiceId": "20261205-0100-4000-8000-000000000100",
+      "InvoiceNumber": "TEST-20261205-100",
+      "InvoiceDate": "1405/10/09",
+      "StoreId": 1,
+      "StoreName": "دفترمرکزی بخشی",
+      "CustomerName": null,
+      "NetPrice": 2080000,
+      "TotalTax": 0,
+      "State": "Failed",
+      "TrackingId": null,
+      "LastError": "خطای ریما: قلم 1 - شناسه کالا/خدمت: شناسه کالا/خدمت در کالاها و خدمات این کسب‌وکار یافت نشد",
+      "HasTrackingReference": false,
+      "CanInquire": false,
+      "ErrorStage": "Send",
+      "InquirySource": "وضعیت ثبت‌شده محلی",
+      "InquiryMessage": "صورتحساب در مرحلهٔ ارسال رد شده و شمارهٔ پیگیری ندارد؛ استعلام انجام نشده است.",
+      "InquiryFailed": false,
+      "LastInquiryUtc": null,
+      "LastInquiryResponseJson": null
+    },
+    {
+      "InvoiceId": "ccb685bc-5f8d-4ce3-af06-722d4df815f4",
+      "InvoiceNumber": "1-1-5000041",
+      "InvoiceDate": "1405/06/07",
+      "StoreId": 1,
+      "StoreName": "دفترمرکزی بخشی",
+      "CustomerName": null,
+      "NetPrice": 33900,
+      "TotalTax": 3900,
+      "State": "Failed",
+      "TrackingId": null,
+      "LastError": "خطای ریما: برای ارسال صورتحساب خارج از مهلت 15 روزه سازمان، قاعده ارسال صورتحساب ماده ۹ باید مقدار ۱ باشد",
+      "HasTrackingReference": false,
+      "CanInquire": false,
+      "ErrorStage": "Send",
+      "InquirySource": "وضعیت ثبت‌شده محلی",
+      "InquiryMessage": "صورتحساب در مرحلهٔ ارسال رد شده و شمارهٔ پیگیری ندارد؛ استعلام انجام نشده است.",
+      "InquiryFailed": false,
+      "LastInquiryUtc": null,
+      "LastInquiryResponseJson": null
+    }
+  ]
+}

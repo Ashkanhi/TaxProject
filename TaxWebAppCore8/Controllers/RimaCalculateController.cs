@@ -5,14 +5,32 @@ using TaxServiceAndApp.Models;
 using TaxServiceAndApp.Models.SharedDTO;
 using TaxServiceAndApp.Models.TaxDTO;
 using TaxWebAppCore8.Models.SharedDTO;
+using TaxWebAppCore8.BI;
 
 namespace TaxWebAppCore8.Controllers;
 
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class RimaCalculateController(ILogger<RimaCalculateController> logger) : Controller
 {
-    public static bool IsActive => string.Equals(BMain.SrvInfo?.ServiceType?.Trim(),
-        "RimaCalculate", StringComparison.OrdinalIgnoreCase);
+    public static bool IsActive => ServiceTypes.IsRimaCalculate(BMain.SrvInfo?.ServiceType);
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> LoadInvoices([FromForm] SearchParameters search, CancellationToken ct)
+    {
+        if (!ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType)) return NotFound();
+        if (!ModelState.IsValid) return BadRequest(new { Message = "بازهٔ تاریخ یا فروشگاه معتبر نیست." });
+        try
+        {
+            var count = await new IndependentRimaWorkflow(BMain.SrvInfo).LoadInvoicesAsync(search, ct);
+            return Json(new { AddedCount = count, Message = $"آماده‌سازی کامل شد؛ {count} صورتحساب جدید اضافه شد. نسخه‌های ارسال‌شده و شماره‌مرجع‌های قبلی حفظ شدند." });
+        }
+        catch (InvalidOperationException ex) { return BadRequest(new { Message = ex.Message }); }
+        catch (System.Data.SqlClient.SqlException ex)
+        {
+            logger.LogError(ex, "Independent invoice loading failed");
+            return StatusCode(503, new { Message = ex.Number == 51000 ? ex.Message : "بارگذاری مستقل ناموفق بود؛ صحت ساختار و دسترسی‌ها را بررسی کنید." });
+        }
+    }
 
     [HttpGet]
     public IActionResult Inquiry() => IsActive ? View("~/Views/OmidInquiry/Index.cshtml") : NotFound();
@@ -187,8 +205,12 @@ public sealed class RimaCalculateController(ILogger<RimaCalculateController> log
                     && (row.fSendState == 2 || row.fSendState == 3 || row.fSendState == 4))
                 .OrderByDescending(row => row.fLastSendDate).ThenByDescending(row => row.fID)
                 .ToListAsync(ct);
-            var data = rows.DistinctBy(row => row.InvoiceId)
+            var invoices = rows.DistinctBy(row => row.InvoiceId)
                 .Select(row => ObjectMapper.TargetObject<GeneralInvoiceHeaderViewModel>(row))
+                .ToList();
+            if (ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                return Json(new { success = true, data = await IndependentRimaInquiryHistory.ProjectAsync(BMain.SrvInfo, invoices, ct) });
+            var data = invoices
                 .Where(row => row.HasValidInquiryReference)
                 .Select(row => ToInquiryRow(row));
             return Json(new { success = true, data });
@@ -223,6 +245,11 @@ public sealed class RimaCalculateController(ILogger<RimaCalculateController> log
 
             var results = await BMain._rimaCalcService
                 .GetInvoiceStatusByReferenceListEnhanced(invoices, Guid.NewGuid().ToString("N"));
+            if (ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+            {
+                await IndependentRimaInquiryHistory.SaveAsync(BMain.SrvInfo, results, ct);
+                return Json(new { success = true, data = await IndependentRimaInquiryHistory.ProjectAsync(BMain.SrvInfo, results, ct) });
+            }
             return Json(new { success = true, data = results.Select(row => ToInquiryRow(row, queried: true)) });
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

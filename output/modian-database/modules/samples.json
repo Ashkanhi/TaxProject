@@ -1,0 +1,38 @@
+﻿[
+    {
+        "Case":  "Sale",
+        "Id":  "20261205-0100-4000-8000-000000000100",
+        "Store":  1,
+        "Workstation":  1
+    },
+    {
+        "Case":  "Sale",
+        "Id":  "20261205-0100-4000-8000-000000000099",
+        "Store":  1,
+        "Workstation":  1
+    },
+    {
+        "Case":  "Sale",
+        "Id":  "20261205-0100-4000-8000-000000000098",
+        "Store":  1,
+        "Workstation":  1
+    },
+    {
+        "Case":  "Return",
+        "Id":  "c9ec4c19-0461-4924-84b7-062572feb60a",
+        "Store":  1,
+        "Workstation":  1
+    },
+    {
+        "Case":  "Bulk",
+        "Id":  "eb470235-9c10-42bf-b9a9-61b48bf62f35",
+        "Store":  1,
+        "Workstation":  2
+    },
+    {
+        "Case":  "Missing",
+        "Id":  "00000000-0000-4000-8000-000000000001",
+        "Store":  1,
+        "Workstation":  1
+    }
+]

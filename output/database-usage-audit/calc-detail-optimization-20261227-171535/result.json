@@ -1,0 +1,146 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "OldName": "Uv_TissInvoice",
+  "NewName": "Uv_CalcTaxpayer_Detail",
+  "PreservedObjectId": 208823906,
+  "OutputColumnCount": 19,
+  "SyntheticInputs": 16200,
+  "SyntheticOutputRows": 13595,
+  "FullDataRowsCompared": 1155774,
+  "AllRowValuesAndDuplicateCountsEqual": true,
+  "UpdatedDependentView": "UV_TissInfo",
+  "Partitions": [
+    {
+      "Partition": 1,
+      "Rows": 72238,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 12286.5272,
+      "NewMaterializeMs": 1216.463
+    },
+    {
+      "Partition": 2,
+      "Rows": 71679,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1267.2001,
+      "NewMaterializeMs": 1294.2125
+    },
+    {
+      "Partition": 3,
+      "Rows": 72776,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1315.95,
+      "NewMaterializeMs": 1285.5227
+    },
+    {
+      "Partition": 4,
+      "Rows": 72493,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1255.2699,
+      "NewMaterializeMs": 1267.8284
+    },
+    {
+      "Partition": 5,
+      "Rows": 72584,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1331.589,
+      "NewMaterializeMs": 1324.783
+    },
+    {
+      "Partition": 6,
+      "Rows": 71879,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1257.8658,
+      "NewMaterializeMs": 1220.5318
+    },
+    {
+      "Partition": 7,
+      "Rows": 71137,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1296.1423,
+      "NewMaterializeMs": 1296.7635
+    },
+    {
+      "Partition": 8,
+      "Rows": 72295,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1225.8271,
+      "NewMaterializeMs": 1912.6145
+    },
+    {
+      "Partition": 9,
+      "Rows": 72516,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1310.7508,
+      "NewMaterializeMs": 1330.4999
+    },
+    {
+      "Partition": 10,
+      "Rows": 72176,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1341.0758,
+      "NewMaterializeMs": 1586.5719
+    },
+    {
+      "Partition": 11,
+      "Rows": 72668,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 3020.5945,
+      "NewMaterializeMs": 1523.8001
+    },
+    {
+      "Partition": 12,
+      "Rows": 72589,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1412.1578,
+      "NewMaterializeMs": 2494.9733
+    },
+    {
+      "Partition": 13,
+      "Rows": 72432,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1219.1227,
+      "NewMaterializeMs": 1195.5812
+    },
+    {
+      "Partition": 14,
+      "Rows": 72626,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1106.2563,
+      "NewMaterializeMs": 1072.4906
+    },
+    {
+      "Partition": 15,
+      "Rows": 72596,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1242.7378,
+      "NewMaterializeMs": 1209.8061
+    },
+    {
+      "Partition": 16,
+      "Rows": 71090,
+      "OldOnlyGroups": 0,
+      "NewOnlyGroups": 0,
+      "OldMaterializeMs": 1300.4669,
+      "NewMaterializeMs": 1209.6027
+    }
+  ],
+  "MaterializeOldTotalMs": 33189.534,
+  "MaterializeNewTotalMs": 22442.045200000004,
+  "TimingNote": "Alternating-order partition materialization with MAXDOP 1 on this machine; not a controlled production benchmark. The view itself has no MAXDOP hint.",
+  "BackupDirectory": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\calc-detail-optimization-20261227-171535"
+}

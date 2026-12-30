@@ -1,0 +1,42 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Dropped": [
+    "UV_TaxInfo",
+    "Uv_TaxInvoice"
+  ],
+  "AlreadyAbsent": [
+    "UV_TaxInfoOld",
+    "Uv_TaxInvoiceOld"
+  ],
+  "RemainingViews": [
+    {
+      "SchemaName": "dbo",
+      "ViewName": "UV_TaxInfo_BulkSale"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "UV_TaxSaleInvocie"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "UV_TissInfo"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "Uv_TissInvoice"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "vw_TaxGovermentInvoiceHeaderForShow"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "vwTaxHistory"
+    },
+    {
+      "SchemaName": "dbo",
+      "ViewName": "vwTaxSendHistory"
+    }
+  ],
+  "BackupDirectory": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\view-removal-20261227-170115"
+}

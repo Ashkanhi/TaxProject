@@ -1,0 +1,40 @@
+{
+  "Passed": true,
+  "ReadOnly": true,
+  "PreparationExecuted": false,
+  "ExternalApiCalled": false,
+  "Database": "Taxpayers_\u0650DB",
+  "Total": 570929,
+  "Filtered": 570929,
+  "PageSize": 25,
+  "FirstPageMilliseconds": 5988.6964,
+  "NextPageMilliseconds": 3678.1728,
+  "SearchMilliseconds": 8289.0476,
+  "Checks": [
+    {
+      "Name": "Actual settings selection routing",
+      "Passed": true,
+      "Detail": "Read-only preview of selecting IndependentRimaCalculate from actual primary settings; no profile and no persisted settings change."
+    },
+    {
+      "Name": "Live SQL page size",
+      "Passed": true,
+      "Detail": "570929 eligible invoices, only 25 returned per request; first 5989 ms, next 3678 ms."
+    },
+    {
+      "Name": "Live SQL pages distinct",
+      "Passed": true,
+      "Detail": "Stable date and unique ID ordering."
+    },
+    {
+      "Name": "Live global search",
+      "Passed": true,
+      "Detail": "1 matching invoices; 8289 ms."
+    },
+    {
+      "Name": "Live list reads preserve state",
+      "Passed": true,
+      "Detail": "No preparation, send, inquiry or data changes."
+    }
+  ]
+}

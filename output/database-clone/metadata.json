@@ -1,0 +1,10 @@
+﻿{
+    "Server":  "DESKTOP-S0EBT2U\\RWP_2022",
+    "Source":  "RWP_Sale_DB_Bakhshi",
+    "Target":  "RWP_Sale_DB_Bakhshi_Rima_Structure",
+    "Collation":  "SQL_Latin1_General_CP1_CI_AS",
+    "Compatibility":  160,
+    "BatchCount":  3279,
+    "SourceConfigHash":  "A33BD3666A12A4643C44BAEAECA0B2445374A0E048A11725555EA998FDE2B102",
+    "ExportedAt":  "2026-12-20T13:47:06.4234702Z"
+}

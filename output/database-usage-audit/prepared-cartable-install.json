@@ -1,0 +1,12 @@
+{
+  "InstalledAtUtc": "2026-12-29T14:17:59.5935031Z",
+  "Database": "Taxpayers_ِDB",
+  "Tables": [
+    "TaxpayerInvoiceHeader",
+    "TaxpayerInvoiceDetail"
+  ],
+  "PreviousVersionBackup": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\prepared-cartable-backup-20261229-174013",
+  "SourceDefinitionsUnchanged": true,
+  "ExistingTableRowCountsUnchanged": true,
+  "PreparationJobExecuted": false
+}

@@ -1,0 +1,113 @@
+{
+  "StartedAtUtc": "2026-12-30T06:39:51.7010006Z",
+  "Database": "Taxpayers_ِDB",
+  "SourceDatabase": "RWP_Sale_DB_Bakhshi",
+  "Invoice": [
+    {
+      "InvoiceId": "ccb685bc-5f8d-4ce3-af06-722d4df815f4",
+      "InvoiceNumber": "1-1-5000041",
+      "TaxInvoiceSerial": "1000573279",
+      "StoreId": 1,
+      "WorkstationId": 1,
+      "InvoiceDate": "2026-08-29T11:24:12.117",
+      "PayableAmount": 33900,
+      "PreparationStatus": "Ready",
+      "FrozenAt": "2026-12-30T06:38:06.5831"
+    }
+  ],
+  "BeforeTarget": {
+    "State": [],
+    "Logs": [],
+    "Receipts": []
+  },
+  "BeforeSource": {
+    "State": [
+      {
+        "fSendState": 1,
+        "ReferenceNumber": null,
+        "fTaxID": "",
+        "fLastSendDate": null
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "ApiEndpoint": "https://api.rima.tax/v0/Invoice/Send",
+  "ExplicitLiveSendRequested": true,
+  "ResumeAfterLocalTlsFailure": "E:/TaxGovermentService/TaxGovermentService/output/database-usage-audit/live-rima-send-20261230-invoice5000041/report.json",
+  "Display": {
+    "PageHttpStatus": 200,
+    "ListHttpStatus": 200,
+    "InvoiceNumberVisible": true,
+    "PreparedButtonVisible": true
+  },
+  "PayloadFields": {
+    "SellerTaxNumberPresent": true,
+    "BodyUnitsPresent": false
+  },
+  "ResumePayloadUnchanged": true,
+  "SendResult": {
+    "Success": false,
+    "Count": 0,
+    "Message": "عملیات پایان یافت؛ 0 فاکتور موفق و 1 فاکتور ناموفق بود.\r\nخطای ریما: برای ارسال صورتحساب خارج از مهلت 15 روزه سازمان، قاعده ارسال صورتحساب ماده ۹ باید مقدار ۱ باشد"
+  },
+  "Network": [
+    {
+      "Event": "System.Net.Http.HttpRequestOut.Start",
+      "Uri": "https://api.rima.tax/v0/Invoice/Send",
+      "Method": "POST",
+      "AtUtc": "2026-12-30T06:40:03.6379645Z"
+    },
+    {
+      "Event": "System.Net.Http.HttpRequestOut.Stop",
+      "HttpStatus": 200,
+      "AtUtc": "2026-12-30T06:40:05.1318114Z"
+    }
+  ],
+  "Response": {
+    "httpStatus": 200,
+    "invoiceIds": [
+      "ccb685bc-5f8d-4ce3-af06-722d4df815f4"
+    ],
+    "response": "{\"isSuccess\":true,\"messages\":[],\"data\":[{\"isSuccess\":false,\"messages\":[\"برای ارسال صورتحساب خارج از مهلت 15 روزه سازمان، قاعده ارسال صورتحساب ماده ۹ باید مقدار ۱ باشد\"],\"data\":null}]}"
+  },
+  "Exceptions": [],
+  "AfterTarget": {
+    "State": [
+      {
+        "fSendState": 3,
+        "ReferenceNumber": null,
+        "fTaxID": "A3DY2A050D6003BA3895F7",
+        "fLastSendDate": "2026-12-30T10:10:05.253"
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "AfterSource": {
+    "State": [
+      {
+        "fSendState": 1,
+        "ReferenceNumber": null,
+        "fTaxID": "",
+        "fLastSendDate": null
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "SourceOperationalRowsUnchanged": true,
+  "AfterList": {
+    "InUnsentList": false,
+    "CurrentState": 3,
+    "ReferenceNumber": null
+  },
+  "PreparedAfter": [
+    {
+      "FrozenAt": "2026-12-30T06:38:06.5831",
+      "PreparationStatus": "Ready",
+      "PreparationVersion": 1
+    }
+  ],
+  "FinishedAtUtc": "2026-12-30T06:40:05.7668513Z"
+}

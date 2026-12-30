@@ -1,0 +1,414 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "Modules": [
+    {
+      "Name": "TaxGovermentInvoiceFinalInsertUpdate",
+      "Type": "P",
+      "Definition": " \r\n\r\nCREATE   PROCEDURE [dbo].[TaxGovermentInvoiceFinalInsertUpdate]\r\n    @InvoiceId NVARCHAR(50),\r\n    @LastStatus NVARCHAR(100),\r\n    @Done BIT,\r\n    @TaxId NVARCHAR(50),\r\n    @LastRefrenceId NVARCHAR(50),\r\n    @Cancel BIT = 0\r\nAS\r\nBEGIN\r\n    SET NOCOUNT ON;\r\n\r\n    -- =============================================\r\n    -- اصلاح هوشمند برای اینکه به کد C# دست نزنید:\r\n    -- چون از سمت برنامه مقدار Done به صورت NULL می آید،\r\n    -- اینجا چک میکنیم اگر وضعیت Sent بود، یعنی کار تمام است (1 شود)\r\n    -- =============================================\r\n    IF (@LastStatus = 'Sent' AND @Done IS NULL)\r\n    BEGIN\r\n        SET @Done = 1;\r\n    END\r\n\r\n    -- 1. سناریوی ابطال (Cancel)\r\n    IF @Cancel = 1 \r\n    BEGIN\r\n        SET @LastStatus = 'Cancel';\r\n        -- وقتی کنسل میشود هم یعنی تکلیف فاکتور روشن شده است\r\n        SET @Done = 1; \r\n    END\r\n\r\n    -- 2. اگر InvoiceId نداریم، فقط بر اساس رفرنس آپدیت کن\r\n    IF (@InvoiceId IS NULL OR LEN(@InvoiceId) = 0)\r\n    BEGIN\r\n        UPDATE [dbo].[TaxGovermentInvoiceFinal]\r\n        SET LastStatus = @LastStatus,\r\n            Done = ISNULL(@Done, Done), -- اگر نال بود مقدار قبلی بماند\r\n            LastResponseCheckTime = GETDATE()\r\n        WHERE LastRefrenceId = @LastRefrenceId;\r\n        \r\n        RETURN;\r\n    END\r\n\r\n    -- 3. الگوی استاندارد UPSERT (اول آپدیت، اگر نبود اینسرت)\r\n    -- این روش از تولید رکوردهای تکراری جلوگیری میکند\r\n    UPDATE [dbo].[TaxGovermentInvoiceFinal]\r\n    SET LastStatus = @LastStatus,\r\n        Done = ISNULL(@Done, Done), -- اولویت با مقدار جدید، اگر نال بود مقدار دیتابیس\r\n        TaxId = ISNULL(@TaxId, TaxId), \r\n        LastRefrenceId = ISNULL(@LastRefrenceId, LastRefrenceId),\r\n        LastResponseCheckTime = GETDATE()\r\n    WHERE InvoiceId = @InvoiceId;\r\n\r\n    -- اگر آپدیت روی هیچ ردیفی اثر نکرد (یعنی رکورد وجود ندارد)، اینسرت کن\r\n    IF @@ROWCOUNT = 0\r\n    BEGIN\r\n        INSERT INTO [dbo].[TaxGovermentInvoiceFinal]\r\n        (\r\n            InvoiceId,\r\n            LastStatus,\r\n            Done,\r\n            TaxId,\r\n            LastRefrenceId,\r\n            LastResponseCheckTime\r\n        )\r\n        VALUES\r\n        (\r\n            @InvoiceId,\r\n            @LastStatus,\r\n            ISNULL(@Done, 0), -- اگر نال بود، پیش فرض 0 درج شود\r\n            @TaxId,\r\n            @LastRefrenceId,\r\n            GETDATE()\r\n        );\r\n    END\r\nEND;\r\n"
+    },
+    {
+      "Name": "TaxGovermentSaveInvoiceInsert",
+      "Type": "P",
+      "Definition": "CREATE   PROCEDURE [dbo].[TaxGovermentSaveInvoiceInsert]\r\n@InvoiceId UNIQUEIDENTIFIER,@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@InvoiceUniqueId NVARCHAR(100),@UId NVARCHAR(100)\r\nAS\r\nBEGIN\r\n\t\r\n\tSET NOCOUNT ON;\r\n\tIF NOT EXISTS(SELECT InvoiceId FROM [dbo].[TaxGovermentInvoiceInfo] WHERE InvoiceId = @InvoiceId) OR 1 = 1 \r\n\tBEGIN\r\n\t\tINSERT INTO [dbo].[TaxGovermentInvoiceInfo](InvoiceId,ReferenceNumber,[Status],InvoiceUniqueId,UId)\r\n\t\t\tSELECT @InvoiceId,@ReferenceNumber,@Status,@InvoiceUniqueId,@UId\r\n\tEND\r\n\t--Else\r\n\t--Begin \r\n\t--\tUpdate [dbo].[TaxGovermentInvoiceInfo] Set ReferenceNumber = @ReferenceNumber,UId = @UId   Where InvoiceId = @InvoiceId\r\n\t--End\r\nEND"
+    },
+    {
+      "Name": "TaxGovermentSaveInvoiceLogInsert",
+      "Type": "P",
+      "Definition": "CREATE   PROCEDURE [dbo].[TaxGovermentSaveInvoiceLogInsert]\r\n@ReferenceNumber NVARCHAR(100),@Status NVARCHAR(50),@UId NVARCHAR(100),@Data NVARCHAR(MAX),@PacketType NVARCHAR(50)\r\nAS\r\nBEGIN\r\n\tSET NOCOUNT ON;\r\n\r\n\tDECLARE @TaxGovermentInvoiceInfoId BIGINT;\r\n\tSELECT @TaxGovermentInvoiceInfoId = TaxGovermentInvoiceInfoId FROM [dbo].[TaxGovermentInvoiceInfo] WHERE ReferenceNumber = @ReferenceNumber;\r\n\r\n\tINSERT INTO [dbo].[TaxGovermentSendLog](TaxGovermentInvoiceInfoId,RefrenceId,[Status],[UId],[Date],Json,PacketType)\r\n\t\tSELECT @TaxGovermentInvoiceInfoId,@ReferenceNumber,@Status,@UId,GETDATE(),@Data,@PacketType\r\nEND\r\n"
+    },
+    {
+      "Name": "Usp_IndependentRima_LoadInvoices",
+      "Type": "P",
+      "Definition": "CREATE   PROCEDURE dbo.Usp_IndependentRima_LoadInvoices\n    @FromDate datetime2,\n    @ToDateExclusive datetime2,\n    @StoreIds nvarchar(max)=NULL\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n    IF @FromDate IS NULL OR @ToDateExclusive IS NULL OR @FromDate>=@ToDateExclusive\n        THROW 51000,N'بازهٔ تاریخ بارگذاری معتبر نیست.',1;\n    IF NOT EXISTS(SELECT 1 FROM dbo.TaxConfiguration WHERE SettingKey=N'ServiceType' AND LTRIM(RTRIM(SettingValue))=N'IndependentRimaCalculate')\n        THROW 51000,N'بارگذاری مستقل فقط برای IndependentRimaCalculate مجاز است.',1;\n    IF NOT EXISTS(SELECT 1 FROM dbo.TaxUnitMapping)\n        THROW 51000,N'نگاشت واحد کالا در دیتابیس مستقل خالی است؛ ابتدا نگاشت معتبر را وارد کنید.',1;\n    IF @StoreIds IS NOT NULL AND ISJSON(@StoreIds)<>1\n        THROW 51000,N'فهرست فروشگاه‌ها معتبر نیست.',1;\n    DECLARE @OwnTransaction bit=CASE WHEN @@TRANCOUNT=0 THEN 1 ELSE 0 END;\n    IF @OwnTransaction=1 BEGIN TRANSACTION; ELSE SAVE TRANSACTION IndependentRimaLoad;\n    BEGIN TRY\n        DECLARE @LockResult int;\n        EXEC @LockResult=sys.sp_getapplock @Resource=N'IndependentRima.LoadInvoices',@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000;\n        IF @LockResult<0 THROW 51000,N'بارگذاری دیگری در حال اجراست؛ دوباره تلاش کنید.',1;\n        DECLARE @Added table(InvoiceId uniqueidentifier NOT NULL);\n        ;WITH SourceInvoices AS\n        (\n            SELECT H.InvoiceID,MAX(H.CustomerName) AS CustomerName,MAX(H.InvoiceNumber) AS InvoiceNumber,\n                   MAX(H.tbill) AS TotalPrice,MAX(H.tdis) AS TotalDiscount,MAX(H.tvam) AS TotalTax,\n                   MAX(H.tadis) AS NetPrice,MAX(H.BusinessDate) AS BusinessDate,MAX(H.BookerStoreID) AS StoreID\n            FROM dbo.Uv_CalcTaxpayer_Header H\n            WHERE H.InvoiceDate>=@FromDate AND H.InvoiceDate<@ToDateExclusive\n              AND (@StoreIds IS NULL OR H.BookerStoreID IN (SELECT TRY_CONVERT(int,value) FROM OPENJSON(@StoreIds)))\n            GROUP BY H.InvoiceID\n        )\n        INSERT dbo.TaxHistory(InvoiceId,StoreName,CustomerName,InvoiceNumberSt,TotalPrice,TotalDiscount,TotalTax,NetPrice,BusinessDate,StoreID)\n        OUTPUT inserted.InvoiceId INTO @Added(InvoiceId)\n        SELECT S.InvoiceID,ST.Name,S.CustomerName,S.InvoiceNumber,S.TotalPrice,S.TotalDiscount,S.TotalTax,S.NetPrice,S.BusinessDate,S.StoreID\n        FROM SourceInvoices S INNER JOIN dbo.Uv_IndependentRima_Stores ST ON ST.StoreID=S.StoreID\n        WHERE NOT EXISTS(SELECT 1 FROM dbo.TaxHistory H WITH(UPDLOCK,HOLDLOCK) WHERE H.InvoiceId=S.InvoiceID);\n        INSERT dbo.tTaxHistoryStateParallel(fInvoiceID,fSendState,fListOfErrorCode,fListOfErrorCaption)\n        SELECT A.InvoiceId,1,N'',N'' FROM @Added A\n        WHERE NOT EXISTS(SELECT 1 FROM dbo.tTaxHistoryStateParallel S WITH(UPDLOCK,HOLDLOCK) WHERE S.fInvoiceID=A.InvoiceId);\n        DECLARE @AddedCount int=(SELECT COUNT(*) FROM @Added);\n        IF @OwnTransaction=1 COMMIT TRANSACTION;\n        SELECT @AddedCount AS AddedCount;\n    END TRY\n    BEGIN CATCH\n        IF @OwnTransaction=1 AND XACT_STATE()<>0 ROLLBACK TRANSACTION;\n        ELSE IF @OwnTransaction=0 AND XACT_STATE()=1 ROLLBACK TRANSACTION IndependentRimaLoad;\n        THROW;\n    END CATCH\nEND;\n"
+    },
+    {
+      "Name": "Usp_TaxCartable_DetailInfo",
+      "Type": "P",
+      "Definition": " \r\n\r\n\r\nCREATE   PROCEDURE [dbo].[Usp_TaxCartable_DetailInfo]  \r\n\t\t(  @InvoiceID UNIQUEIDENTIFIER\r\n\t\t  , @BookerStoreID INT \r\n\t\t  , @BookerWorkstationID INT )\r\n\tAS \r\n\r\n\t\tDECLARE   @DateNow\t\t DATETIME \r\n\t\t\t\t, @InvocieDate   DATETIME \r\n\t\t\t\t, @DocumentDate  DATETIME \r\n\t\t\t\t, @TissInvoiceDate\t\tNVARCHAR (50)\r\n\t\t\t\t, @CalcTissInvoiceDate  DATETIME \r\n\t\t\t\t, @CalcTissDocmentDate  DATETIME \r\n\t\t\t\t, @TissDocumentDate\t\tNVARCHAR (50)\r\n\t\t--\t\t, @InvoiceId  uniqueidentifier = 'd7681c8a-c715-44bc-ad1a-9e411d523c06'\r\n\r\n\t\t\t\r\n\t\tSET @DateNow = GETDATE()\r\n\t\tSET @InvocieDate  = ( SELECT  TOP 1 InvoiceDate  FROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS [SaleInvoice] WHERE InvoiceID = @InvoiceId  )\t\r\n\t\tSET @InvocieDate  = (SELECT  TOP 1  FORMAT(CONVERT(DATETIME,  InvoiceDate  ), 'yyyy-MM-ddTHH:mm:ssZ') FROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS [SaleInvoice] WHERE InvoiceID = @InvoiceId  )  \t\r\n\t\tSET @DocumentDate = ( SELECT  TOP 1 DocumentDate FROM [RWP_Sale_DB_Bakhshi].[dbo].[StockDocument] AS [StockDocument] WHERE DocumentID = @InvoiceId   )\r\n\r\nSET @CalcTissInvoiceDate  = (SELECT  TOP 1    DATEADD ( HOUR   ,-3 , InvoiceDate )    FROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS [SaleInvoice] WHERE InvoiceID = @InvoiceId  )  \t\t\r\n\t\tSET  @TissInvoiceDate  = ( CONVERT (NVARCHAR(500 ),  CONVERT(bigint,( DATEDIFF(SECOND, '1970-01-01',   DATEADD( MINUTE ,      -30 , @CalcTissInvoiceDate\t)\t   )) )*1000  )   )  \t\r\n\r\n\r\n\t\tSET @CalcTissDocmentDate  = (SELECT  TOP 1    DATEADD ( HOUR ,  -3 , DocumentDate )    FROM [RWP_Sale_DB_Bakhshi].[dbo].[StockDocument] AS [StockDocument] WHERE DocumentID = @InvoiceId  ) \t\t\r\n\t\tSET @TissDocumentDate  = ( CONVERT (NVARCHAR(500 ), CONVERT(bigint,( DATEDIFF(SECOND, '1970-01-01',   DATEADD( MINUTE ,    -30 , @CalcTissDocmentDate\t)\t   )) )*1000  )  )  \t\r\n\r\n\r\n\t \r\n\r\n\t\tIF OBJECT_ID('TempDB..#SendInfo' )  IS NOT NULL DROP TABLE #SendInfo\r\n\t\tIF  OBJECT_ID('TempDB..#DetailInfo' ) IS NOT NULL DROP TABLE #DetailInfo\r\n\r\n\r\n\r\n\t;WITH Result  \r\n\t\t AS  \r\n\t\t (  \r\n\t\t SELECT     \r\n\t\t    SILI.InvoiceID      \r\n\t\t   , SILI.LineItemID   \r\n\t\t   ,   SILI.ItemID  \r\n\t\t      ,  [vra] =  D_3.TaxAmount + D_3.TollAmount      \r\n\t\t   ,  SILI.ManualDiscount   \r\n\t\t         \r\n\t\t   , PriceAmount   \r\n\t\t   ,Quantity=  Quantity   + BonusQuantity\r\n\t\t   , TotalDiscount   = ISNULL (DiscountAmount ,0 ) + ISNULL (InvoiceDiscount,0 ) + ISNULL (ManualDiscount,0 ) \r\n\t\t  \r\n\t\t   , TotalDiscountPerLine =CASE WHEN (Quantity   + BonusQuantity)   > 0  \r\n\t\t           THEN ( ISNULL (DiscountAmount ,0 ) + ISNULL (InvoiceDiscount,0 )+ ISNULL (ManualDiscount,0 )  ) / (Quantity   + BonusQuantity)   \r\n\t\t          ELSE 0  \r\n\t\t          END      \r\n\t\t   , SI.ExpectedAmount \r\n\t\t   , SILI.IsPriceWithTax\r\n\t\t   , D_3_TaxAmount  = D_3  .TaxAmount \r\n\t\t   , D_3_TollAmount = D_3 .TollAmount    \r\n\t\t   , SILI.TypeID \r\n\t\t\r\n\t\t  \r\n\t\t FROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] SI  WITH (NOLOCK )  \r\n\t\t  INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceLineItem] SILI WITH (NOLOCK )  \r\n\t\t\t    ON SI.InvoiceID = SILI.InvoiceID  \r\n\t\t\r\n\t\t  INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ItemDepartmentAssignmentView] IDA_3  \r\n\t\t   ON IDA_3.ItemID = SILI.ItemID   \r\n\t\t   AND IDA_3.TypeID = 3   \r\n\t\t\r\n\t\t  INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[Department] D_3    \r\n\t\t   ON D_3 .DepartmentID =  IDA_3.DepartmentID   \r\n\t\t\t \r\n\t\t WHERE  InvoiceTypeID IS NULL \r\n\t\t\tAND  SI.InvoiceID= @InvoiceID   \r\n\t\t\tAND SI.BookerStoreID = @BookerStoreID\r\n\t\t\tAND SI.BookerWorkstationID = @BookerWorkstationID\r\n  )  \r\n    \r\n , Result_2 AS   \r\n    (  \r\n  \r\n   SELECT      \r\n      *  \r\n      , TotalDiscountPercent = CASE WHEN PriceAmount  > 0   \r\n              THEN ( TotalDiscountPerLine / PriceAmount   ) * 100   \r\n            ELSE 0   \r\n            END   \r\n  \r\n        \r\n  \r\n   FROM Result  R   \r\n    ) \r\n\r\n , Result_3\r\n AS  (\r\n SELECT \r\n\t\t\t\t\r\n\t    r.ExpectedAmount\r\n\t  ,\tr.[InvoiceID]\t  \r\n\t  ,\tr.TypeID\t  \r\n      , r.[LineItemID]\r\n      , r.[ItemID]\t  \r\n      , r.[vra]\t  \r\n      , r.[ManualDiscount]            \r\n      ,r.[PriceAmount]\r\n      ,r.[Quantity]\r\n      ,r.[TotalDiscount]\r\n      ,r.[TotalDiscountPerLine]      \r\n      ,r.[TotalDiscountPercent]            \r\n      , [vop]       = 0 \r\n\r\n\t\t, fee=  ROUND(  \r\n\t\t\t\t\t\t\t\tCAST ( CASE WHEN IsPriceWithTax  = 1                    \r\n\t\t\t\t\t\t\t\t\t\t\t\tTHEN r.PriceAmount /  ( ( ( D_3_TaxAmount + D_3_TollAmount ) / 100 ) +1 )              \r\n\t\t\t\t\t\t\t\t\t\t\tELSE r.PriceAmount        \r\n\t\t\t\t\t\t\t\t\t\t\tEND   AS DECIMAL( 18 ,8 )    \r\n\t\t\t\t\t\t\t\t\t\t) \t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t ,0  )  \r\n\t\t\r\n\t\t\r\n\t\tFROM Result_2 R\r\n \r\n\t)\r\n\t\r\n\t, Result_4 \r\n\t\tAS (\r\n\t\tSELECT R.* \r\n\t\t\r\n     \t\t\t\t, [dis] = FLOOR ( \r\n\t\t\t\t\t\t      ( ROUND ( (  fee  *    Quantity) , 0,1 )  * TotalDiscountPercent) /100\r\n\t\t\t\t\t\t  )\r\n\r\n\t  ,   [adis] = FLOOR (   ROUND( ( fee * Quantity ) , 0,1) - FLOOR( (( ROUND ( (  fee  *    Quantity) , 0 ,1 )  * TotalDiscountPercent) /100))\r\n\t\t\t\t\t     )\r\n\t\t      \r\n\r\n\r\n\t\tFROM Result_3 R\r\n\t\t)\r\n\t\t\tSELECT \r\n\t\t\t \r\n\t\t\t\t\t*  \t\t\t\t\t\t\t\r\n\t\t\t\t,   vam =  floor ( ( [vra] / 100 )  *  adis  )\r\n\t\t\t\t,  [NewPayAmount] = ( [adis]   +  floor ( ( [vra] / 100 )  *  adis   )  )\r\n\t\t\t\t , Ver = '3.0.0.0'\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tINTO #DetailInfo \r\n\t\t\t\r\n\t\t\tFROM Result_4 R \r\n\r\n\r\n\r\n  SELECT         \r\n\r\n  /*---------------------------------------HeaderInfo ----------------------------------------------------*/        \r\n \r\n   SI.BookerStoreID  \r\n  ,  SI.BookerWorkstationID  \r\n  ,  SI.InvoiceID \r\n\r\n   , BaranTypeId = TI.TypeID\r\n  ,  TI.ItemID       \r\n     ,  bid    = NULL       --شناسه ملی خریدار        \r\n     ,  bpc    = NULL   -- کد پستی خریدار برای حقیق ها اجباری        \r\n     ,  bbc    = NULL        \r\n     ,  bpn    = NULL         \r\n     ,  ft     = NULL         \r\n     ,  scln   = NULL   \r\n     ,  scc    = NULL         \r\n     ,  crn    = NULL         \r\n     , cdcn   = NULL       \r\n    ,  cdcd   = NULL         \r\n     ,  billid = NULL                             \r\n     ,  todam  = NULL       \r\n     ,  tonw   = NULL        \r\n     ,  torv   = NULL        \r\n     ,  tocv   = NULL        \r\n     ,  setm   =  1    --نوع پرداخت 1 نقدی 2 نسیه 3 نقدی نسیه            \r\n     ,  insp   =  NULL -- مبلغ نسیه        \r\n     ,  tvop   = NULL        \r\n     ,  taxid = ''    -- پاس داده شود سرویس ایجاد می کند Null         \r\n     ,  indatim =ISNULL (@TissInvoiceDate , @TissDocumentDate  )\r\n\t --CONCAT( CAST ( SI.InvoiceDate AS DATE  ),'T' , FORMAT(SI.InvoiceDate, 'hh\\:mm\\:ss')  , 'Z' )   -- تاریخ صدور صورتحساب        \r\n        \r\n     ,  inty  = 2 --نوع صورتحساب ، نوع یک آن ها صاحب کارپوشه هستند        \r\n          -- نوع 2 مصرف کننده نهایی - اشخاص عادی         \r\n    ,  inno = SCF.TaxInnoNumber       \r\n    , irtaxid =  CASE WHEN  TI.TypeID = 302 \r\n\t\t\t\t\t\t  THEN NULL \r\n\t\t\t\t\tELSE SCF.IrtaxID\r\n\t\t\t\t\tEND \r\n    , inp  = 1        \r\n\r\n    , ins = CASE WHEN  SI.ExpectedAmount < 0 \r\n\t\t\t\t\t\tTHEN 4\r\n\t\t\t\t\tELSE 1\r\n\t\t\t\t\tEND     \r\n        \r\n     , tins ='10100812474'--  شناسه ملی فروشنده      --NeedChange   \r\n     , tinb = null--  شماره اقتصادی خریدار        \r\n     , tob= CASE WHEN IsIndividual = 1         \r\n\t\t\t\t\tTHEN 1         \r\n\t\t\t   WHEN  IsIndividual = 0  THEN 2        \r\n\t\t\t   END \r\n           \r\n        \r\n    , Tax17 = null         \r\n    , Indati2m  = null        \r\n        \r\n /*---------------------------------------DetailInfo ----------------------------------------------------*/        \r\n        \r\n     , sstid = ICF.CommodityID   --شناسه کالا و خدمات        \r\n    ,  sstt =   I.Name    \r\n    ,  mu =CAST ( OTM.TaxUnitID AS INT  )  -- واحد اندازه گیری        \r\n    ,  [am]     =  TI.Quantity        \r\n    ,  nw  = NULL         \r\n    ,  fee = fee  \r\n    ,  [cfee]  =    NULL         \r\n    ,  [cut]   =    NULL        \r\n    ,  [exr]   =    NULL        \r\n    ,  [ssrv] =     NULL        \r\n    ,  [sscv] =    NULL        \r\n    ,  [prdis] =  ROUND (  fee * Quantity  ,0 ,1)\r\n    ,  [dis] =  dis  \r\n    ,  [adis] = adis  \r\n    ,  [vra] =  vra  \r\n    ,  [vam]  = TI.vam          \r\n    ,  [odt] = NULL         \r\n    ,  [odr] = NULL         \r\n    ,  [odam] = NULL         \r\n    ,  [olt]  = NULL         \r\n    ,  [olr] = NULL         \r\n    ,  [sbc] =NULL   \r\n    ,  [olam] = NULL        \r\n    ,  [consfee] = NULL         \r\n    ,  [spro] = NULL         \r\n    ,  [bros] = NULL      \r\n    ,  [tcpbs] = NULL         \r\n    ,  [cop] = NULL         \r\n    ,  [vop] = NULL\r\n ,  [bsrn] = NULL         \r\n    ,  [tsstam] =NewPayAmount   \r\n          \r\n /*------------------------------------------Payment ----------------------------------------------------*/        \r\n  \r\n    , [iinn] = NULL         \r\n    , [acn] = NULL         \r\n    , [trmn] = NULL         \r\n    , [pmt] =NULL         \r\n    , [trn]=NULL         \r\n    , [pcn]=NULL         \r\n    , [pid]=NULL         \r\n    , [pdt]=NULL         \r\n    , [pv] = NULL     \r\n\t, SI.InvoiceTypeID \r\n\t, SI.InvoiceDate\r\n\t, CV.CustomerName\r\n\t, SI.BusinessDate\r\n\t, SI.InvoiceNumber \r\n\t, tprdis =  SUM( ROUND( fee * Quantity , 0,1)  ) OVER  (PARTITION BY  SI.InvoiceID  )                \r\n   ,  tdis =    SUM( dis    )\t\t\t\t\t\t OVER  (PARTITION BY  SI.InvoiceID  )                  \r\n   ,  tadis =   SUM( TI.adis  )\t\t\t\t\t\t OVER  (PARTITION BY  SI.InvoiceID  )                      \t\r\n   ,  tvam  =   SUM ( vam )\t\t\t\t\t\t\t OVER  (PARTITION BY  SI.InvoiceID  )                \r\n   ,  tbill  =  SUM (TI.NewPayAmount )\t\t\t\t OVER  (PARTITION BY  SI.InvoiceID  )                \r\n   ,  cap   =   SUM (TI.NewPayAmount )\t\t\t\t OVER  (PARTITION BY  SI.InvoiceID  ) \r\n   \r\n\t, Ver = '3.0.0.0'\r\n        \r\n /*----------------------------------------------------------------------------------------------------------*/        \r\n        \r\n FROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] SI   WITH (NOLOCK)         \r\n\r\n\tINNER JOIN #DetailInfo TI  \r\n\t\tON  TI.InvoiceID = SI.InvoiceID \r\n\t\t\r\n\tINNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[Item] I      WITH (NOLOCK)          \r\n\t\tON I.ItemID = TI.ItemID  \r\n\r\n\tINNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ItemCustomField] ICF   WITH (NOLOCK)      \r\n\t\t\tON ICF.ItemID = I.ItemID   \r\n\r\n\tINNER JOIN [dbo].[TaxUnitMapping] OTM\r\n\t\t\tON OTM.UnitOfMeasureID = I.UnitOfMeasureID \r\n\r\n\tLEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceCustomField] SCF  WITH (NOLOCK )  \r\n\t\tON SCF.InvoiceID = SI.InvoiceID \r\n \r\n        \r\n\tLEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[CustomerView] CV         \r\n\t\t ON CV.CustomerID = SI.CustomerID         \r\n\t\tAND CV.LanguageID = 314         \r\n   \r\n \r\n            \r\n      UNION  ALL         \r\n\t  \r\nSELECT \r\n\t\tBookerStoreID\r\n\t\t,BookerWorkstationID\r\n\t\t,DocumentID\r\n\t\t, TypeID\r\n\t\t,ItemID\t\t\r\n\t\t,bid\r\n\t\t,bpc\r\n\t\t,bbc\r\n\t\t,bpn\r\n\t\t,ft\r\n\t\t,scln\r\n\t\t,scc\r\n\t\t,crn\r\n\t\t,cdcn\r\n\t\t,cdcd\r\n\t\t,billid\t\t\r\n\t\t,todam\t\t\r\n\t\t,tonw\r\n\t\t,torv\r\n\t\t,tocv\r\n\t\t,setm\r\n\t\t,insp\r\n\t\t,tvop\r\n\t\t,taxid\r\n\t\t,indatim\r\n\t\t,inty\r\n\t\t,inno\r\n\t\t,irtaxid\r\n\t\t,inp\r\n\t\t,ins\r\n\t\t,tins\r\n\t\t,tinb\r\n\t\t,tob\r\n\t\t,Tax17\r\n\t\t,Indati2m\r\n\t\t,sstid\r\n\t\t,sstt\r\n\t\t,mu\r\n\t\t,am\r\n\t\t,nw\r\n\t\t,fee\r\n\t\t,cfee\r\n\t\t,cut\r\n\t\t,exr\r\n\t\t,ssrv\r\n\t\t,sscv\r\n\t\t,prdis\r\n\t\t,dis\r\n\t\t,adis\r\n\t\t,vra\r\n\t\t,vam\r\n\t\t,odt\r\n\t\t,odr\r\n\t\t,odam\r\n\t\t,olt\r\n\t\t,olr\r\n\t\t,sbc\r\n\t\t,olam\r\n\t\t,consfee\r\n\t\t,spro\r\n\t\t,bros\r\n\t\t,tcpbs\r\n\t\t,cop\r\n\t\t,vop\r\n\t\t,bsrn\r\n\t\t,tsstam\r\n\t\t,iinn\r\n\t\t,acn\r\n\t\t,trmn\r\n\t\t,pmt\r\n\t\t,trn\r\n\t\t,pcn\r\n\t\t,pid\r\n\t\t,pdt\r\n\t\t,pv\r\n\t\t,DocumentTypeID\r\n\t\t,DocumentDate\r\n\t\t,CustomerName\r\n\t\t,BusinessDate\r\n\t\t, DocumentCode\r\n\t\t, tprdis\r\n\t\t, tdis \r\n\t\t, tadis \t\t\r\n\t\t, tvam  \r\n\t\t, tbill  \r\n\t\t,  cap   \r\n\t\t, Ver = '3.0.0.0'\r\n\t\t\t\r\n\t\t\r\n\t\tFROM [dbo].[UV_TaxInfo_BulkSale] TB\r\n\t\tWHERE   TB.DocumentID= @InvoiceID  \t\t\t\t\t\r\n\t\t\tAND TB.BookerStoreID = @BookerStoreID\r\n\t\t\tAND TB.BookerWorkstationID = @BookerWorkstationID\r\n\r\n\r\n\r\n\r\n\r\n\t\t\t\t--SELECT *  FROM SaleInvoice WHERE InvoiceNumber ='2-19-3043945'\r\n"
+    },
+    {
+      "Name": "Usp_UpdateTaxCartable",
+      "Type": "P",
+      "Definition": "CREATE   PROCEDURE dbo.Usp_UpdateTaxCartable AS\nBEGIN\n SET XACT_ABORT ON;\n DECLARE @ModianOwnTransaction bit=CASE WHEN @@TRANCOUNT=0 THEN 1 ELSE 0 END;\n IF @ModianOwnTransaction=1 BEGIN TRANSACTION; ELSE SAVE TRANSACTION ModianCartableRefresh;\n BEGIN TRY\n \r\n\r\n\r\n\r\n\t\tTRUNCATE TABLE  [dbo].[TaxHistory]\r\n\r\n--IF   OBJECT_ID ( 'RWP_Sale_DB..TaxHistory' ) IS NOT NULL DROP TABLE TaxHistory\r\nIF   OBJECT_ID('TempDB..#UV_TissInfo') IS NOT NULL DROP TABLE  #UV_TissInfo\r\n\r\nSELECT InvoiceID,tprdis,tdis,tadis,tvam,inno , CustomerName , tbill , BusinessDate , InvoiceNumber , BookerStoreID\r\n\t\t\t\t\tINTO #UV_TissInfo\r\n\tFROM [dbo].[Uv_CalcTaxpayer_Header]\r\n\tGROUP BY  InvoiceID,tprdis,tdis,tadis,tvam,inno , CustomerName , tbill , BusinessDate , InvoiceNumber ,BookerStoreID\r\n\r\n\r\n\tINSERT INTO [dbo].[TaxHistory]\r\n\t\t\t\t\t(\r\n\t\t\t\t\t [InvoiceId]\r\n\t\t\t\t\t ,[StoreName]\r\n\t\t\t\t\t ,[CustomerName]\r\n\t\t\t\t\t ,[InvoiceNumberSt]\r\n\t\t\t\t\t ,[TotalPrice]\r\n\t\t\t\t\t ,[TotalDiscount]\r\n\t\t\t\t\t ,[TotalTax]\r\n\t\t\t\t\t ,[NetPrice]\r\n\t\t\t\t\t ,[BusinessDate]\r\n\t\t\t\t\t ,[StoreID] \r\n\t\t\t\t\t \r\n\t\t\t\t\t)\r\n\r\n\t\t\t SELECT\t       \r\n\t\t\t\t  \r\n\t\t\t        CAST (SI.InvoiceID  as nvarchar(100))InvoiceId\r\n\t\t  \t\t  , StoreName          = ST.Name \r\n\t\t\t\t  , SI.CustomerName         \r\n\t\t\t\t  , InvoiceNumberSt    = SI.InvoiceNumber\r\n\t\t\t\t  , TotalPrice   =  SI.tbill \r\n\t\t   \t\t  , TotalDiscount  = SI.tdis  \r\n\t\t\t\t  , TotalTax = tvam \r\n\t\t\t\t  , NetPrice   =tadis\r\n\t\t\t\t  , SI.BusinessDate\r\n\t\t\t\t  , StoreID =  SI.BookerStoreID \r\n\t\t\t\t\t\t\t\t\t\t\t \r\n\r\n\t\t  FROM\t\tdbo.#UV_TissInfo SI\r\n\t\t\t\t\tINNER JOIN  [RWP_Sale_DB_Bakhshi].[dbo].[Store] ST\r\n\t\t\t\t\t\tON ST.StoreID=SI.BookerStoreID \t\t\t\t \r\n\r\n\r\n\t\t\r\n\t\t\r\n\t;\tWITH LastStatus \r\n\t\t\tAS \r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\t\tSortID = ROW_NUMBER () OVER ( PARTITION BY  InvoiceID  ORDER BY  LastResponseCheckTime DESC  )\r\n\r\n\t\t\t\t\t\t,* \r\n\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t\t FROM [dbo].[TaxGovermentInvoiceFinal]\r\n\t\t\t\r\n\t\t\t\r\n\t\t\t\r\n\t\t\t)\r\n\r\n\r\n\t\t\tINSERT INTO [dbo].[tTaxHistoryStateParallel]\r\n\t\t\t\t\t\t(\r\n\t\t\t\t\t\t  fInvoiceID\r\n\t\t\t\t\t\t, fSendState\r\n\t\t\t\t\t\t, ReferenceNumber\r\n\t\t\t\t\t\t, fLastSendDate\r\n\t\t\t\t\t\t, fListOfErrorCode\r\n\t\t\t\t\t\t, fListOfErrorCaption\r\n\t\t\t\t\t\t, fTaxID\r\n\t\t\t\t\t\t)\r\n\r\n\t\tSELECT  TH.InvoiceId \r\n\t\t\t\t, CASE WHEN  LastStatus = 'SUCCESS'\r\n\t\t\t\t\t\t\tTHEN 4 \r\n\t\t\t\t\t\tWHEN LastStatus = 'FAILED'\r\n\t\t\t\t\t\t\tTHEN 3 \r\n\t\t\t\t\t\tWHEN LastStatus = 'Sent'\r\n\t\t\t\t\t\t\tTHEN 2 \r\n\t\t\t\t\t\tWHEN  ISNULL (LastStatus, 1  )=  1 \r\n\t\t\t\t\t\t\tTHEN 1\r\n\t\t\t\t\tELSE 1 \r\n\t\t\t\t\tEND \r\n\r\n\t\t\t\t, TGI.LastRefrenceId\r\n\t\t\t\t, LastResponseCheckTime\r\n\t\t\t\t, N'' \r\n\t\t\t\t, N''\r\n\t\t\t\t, N''\r\n\t\t FROM [dbo].[TaxHistory] TH \r\n\t\t\tLEFT JOIN LastStatus TGI \r\n\t\t\t\tON TH.InvoiceId = TGI.InvoiceId \r\n\t\t\t\tAND TGI.SortID = 1 \r\n\t\t\tWHERE TH.InvoiceId NOT IN  (SELECT fInvoiceID FROM [dbo].[tTaxHistoryStateParallel])\r\n\t\t\t\r\n\r\n\t\t\tUPDATE TP SET fSendState =2, fListOfErrorCode = N'در حال بررسی', fListOfErrorCaption = N'در حال بررسی'\r\n\t\t\tFROM [dbo].[TaxGovermentInvoiceFinal] TF \r\n\t\t\t\t\tINNER JOIN [dbo].[tTaxHistoryStateParallel] TP \r\n\t\t\t\t\t\tON TF.LastRefrenceId = TP.ReferenceNumber \r\n\t\t\tWHERE LastStatus = 'FAILED'\r\n\t\t\t\tAND TP.fSendState <> 4 and fSendState=1 and ReferenceNumber is not null\r\n\t        \t\r\n\r\n\r\n\t\t\tUPDATE TP SET fSendState =2, fListOfErrorCode = N'در حال بررسی', fListOfErrorCaption = N'در حال بررسی'\r\n\t\t\tFROM [dbo].[TaxGovermentInvoiceFinal] TF \r\n\t\t\t\t\tINNER JOIN [dbo].[tTaxHistoryStateParallel] TP \r\n\t\t\t\t\t\tON TF.LastRefrenceId = TP.ReferenceNumber \r\n\t\t\tWHERE LastStatus = 'Sent'\r\n\t\t\t\tAND TP.fSendState <> 4 and fSendState=1 and ReferenceNumber is not null\r\n\t        \t\r\n\r\n\r\n\t\t\tUPDATE TP SET fSendState = 4, fListOfErrorCode = N'ثبت موفق', fListOfErrorCaption = N'ثبت موفق', ReferenceNumber = TF.LastRefrenceId\r\n\t\t\tFROM [dbo].[TaxGovermentInvoiceFinal] TF \r\n\t\t\t\t\tINNER JOIN [dbo].[tTaxHistoryStateParallel] TP \r\n\t\t\t\t\t\tON TF.InvoiceId = TP.fInvoiceID \r\n\t\t\tWHERE LastStatus = 'SUCCESS'\r\n\t\t\t\tAND TP.fSendState <> 4 \r\n\t        \r\n\t\t\t\r\n\r\n\n  IF @ModianOwnTransaction=1 COMMIT TRANSACTION;\n END TRY\n BEGIN CATCH\n  IF @ModianOwnTransaction=1 AND XACT_STATE()<>0 ROLLBACK TRANSACTION;\n  ELSE IF @ModianOwnTransaction=0 AND XACT_STATE()=1 ROLLBACK TRANSACTION ModianCartableRefresh;\n  THROW;\n END CATCH\nEND;"
+    },
+    {
+      "Name": "Uv_CalcTaxpayer_Detail",
+      "Type": "V",
+      "Definition": "CREATE   VIEW [dbo].[Uv_CalcTaxpayer_Detail]\nAS\nSELECT\n    SI.ExpectedAmount,\n    SILI.InvoiceID,\n    SILI.TypeID,\n    SILI.LineItemID,\n    SILI.ItemID,\n    Base.vra,\n    SILI.ManualDiscount,\n    SILI.PriceAmount,\n    Base.Quantity,\n    Base.TotalDiscount,\n    Discount.TotalDiscountPerLine,\n    Calc.TotalDiscountPercent,\n    vop = 0,\n    Calc.fee,\n    LineDiscount.dis,\n    Net.adis,\n    Tax.vam,\n    NewPayAmount = Net.adis + Tax.vam,\n    Ver = '1.0.0.2'\nFROM [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS SI WITH (NOLOCK)\nINNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceLineItem] AS SILI WITH (NOLOCK)\n    ON SILI.InvoiceID = SI.InvoiceID\n-- The source view only joins ItemDepartmentAssignment to Department. Read\n-- that pair directly so Department is joined once, preserving its original\n-- committed read for the tax/toll rates.\nINNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ItemDepartmentAssignment] AS IDA WITH (NOLOCK)\n    ON IDA.ItemID = SILI.ItemID\n    AND IDA.TypeID = 3\nINNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[Department] AS D\n    ON D.DepartmentID = IDA.DepartmentID\nCROSS APPLY\n(\n    VALUES\n    (\n        D.TaxAmount + D.TollAmount,\n        SILI.Quantity + SILI.BonusQuantity,\n        ISNULL(SILI.DiscountAmount, 0)\n            + ISNULL(SILI.InvoiceDiscount, 0)\n            + ISNULL(SILI.ManualDiscount, 0)\n    )\n) AS Base(vra, Quantity, TotalDiscount)\nCROSS APPLY\n(\n    VALUES\n    (\n        CASE WHEN Base.Quantity > 0\n            THEN Base.TotalDiscount / Base.Quantity\n            ELSE 0\n        END\n    )\n) AS Discount(TotalDiscountPerLine)\nCROSS APPLY\n(\n    VALUES\n    (\n        CASE WHEN SILI.PriceAmount > 0\n            THEN (Discount.TotalDiscountPerLine / SILI.PriceAmount) * 100\n            ELSE 0\n        END,\n        ROUND\n        (\n            CAST\n            (\n                CASE WHEN SILI.IsPriceWithTax = 1\n                    THEN SILI.PriceAmount / ((Base.vra / 100) + 1)\n                    ELSE SILI.PriceAmount\n                END\n                AS decimal(18, 8)\n            ),\n            0\n        )\n    )\n) AS Calc(TotalDiscountPercent, fee)\nCROSS APPLY\n(\n    VALUES (ROUND(Calc.fee * Base.Quantity, 0, 1))\n) AS Gross(Amount)\nCROSS APPLY\n(\n    VALUES (FLOOR((Gross.Amount * Calc.TotalDiscountPercent) / 100))\n) AS LineDiscount(dis)\nCROSS APPLY\n(\n    VALUES (FLOOR(Gross.Amount - LineDiscount.dis))\n) AS Net(adis)\nCROSS APPLY\n(\n    VALUES (FLOOR((Base.vra / 100) * Net.adis))\n) AS Tax(vam)\nWHERE SI.BusinessDate > CONVERT(date, '20240320', 112)\n    AND SI.InvoiceTypeID IS NULL;\n"
+    },
+    {
+      "Name": "Uv_CalcTaxpayer_Header",
+      "Type": "V",
+      "Definition": "-- Target database: [Taxpayers_ِDB]. Source database [RWP_Sale_DB_Bakhshi] is read-only here.\n-- Preserve the 87-column contract, financial formulas and existing join multiplicities.\n-- Correct only the 12-hour indatim formatting to 24-hour time in both branches.\n-- Keep the existing Z suffix and NULL-date behavior; no timezone conversion is inferred.\n\nCREATE   VIEW [dbo].[Uv_CalcTaxpayer_Header]\r\nAS\r\nSELECT SI.BookerStoreID,\r\n       SI.BookerWorkstationID,\r\n       SI.InvoiceID,\r\n       TI.TypeID AS BaranTypeId,\r\n       TI.ItemID,\r\n       NULL AS bid,\r\n       NULL AS bpc,\r\n       NULL AS bbc,\r\n       NULL AS bpn,\r\n       NULL AS ft,\r\n       NULL AS scln,\r\n       NULL AS scc,\r\n       NULL AS crn,\r\n       NULL AS cdcn,\r\n       NULL AS cdcd,\r\n       NULL AS billid,\r\n       NULL AS todam,\r\n       NULL AS tonw,\r\n       NULL AS torv,\r\n       NULL AS tocv,\r\n       1 AS setm,\r\n       NULL AS insp,\r\n       NULL AS tvop,\r\n       '' AS taxid,\r\n       ISNULL(CONVERT (NVARCHAR (4000), CONCAT(CAST (SI.InvoiceDate AS DATE), 'T', CONVERT (CHAR (8), SI.InvoiceDate, 108), 'Z')), N'') AS indatim,\n       2 AS inty,\r\n       SCF.TaxInnoNumber AS inno,\r\n       N'' AS irtaxid,\r\n       1 AS inp,\r\n       CASE WHEN SI.ExpectedAmount < 0 THEN 4 ELSE 1 END AS ins,\r\n       '10100812474' AS tins,\r\n       NULL AS tinb,\r\n       CASE WHEN IsIndividual = 1 THEN 1 WHEN IsIndividual = 0 THEN 2 END AS tob,\r\n       NULL AS Tax17,\r\n       NULL AS Indati2m,\r\n       ICF.CommodityID AS sstid,\r\n       I.Name AS sstt,\r\n       OTM.TaxUnitID AS mu,\r\n       TI.Quantity AS [am],\r\n       NULL AS nw,\r\n       TI.fee AS fee,\r\n       NULL AS [cfee],\r\n       NULL AS [cut],\r\n       NULL AS [exr],\r\n       NULL AS [ssrv],\r\n       NULL AS [sscv],\r\n       Calc.prdis AS [prdis],\r\n       TI.dis AS [dis],\r\n       TI.adis AS [adis],\r\n       TI.vra AS [vra],\r\n       TI.vam AS [vam],\r\n       NULL AS [odt],\r\n       NULL AS [odr],\r\n       NULL AS [odam],\r\n       NULL AS [olt],\r\n       NULL AS [olr],\r\n       NULL AS [sbc],\r\n       NULL AS [olam],\r\n       NULL AS [consfee],\r\n       NULL AS [spro],\r\n       NULL AS [bros],\r\n       NULL AS [tcpbs],\r\n       NULL AS [cop],\r\n       NULL AS [vop],\r\n       NULL AS [bsrn],\r\n       TI.NewPayAmount AS [tsstam],\r\n       NULL AS [iinn],\r\n       NULL AS [acn],\r\n       NULL AS [trmn],\r\n       NULL AS [pmt],\r\n       NULL AS [trn],\r\n       NULL AS [pcn],\r\n       NULL AS [pid],\r\n       NULL AS [pdt],\r\n       NULL AS [pv],\r\n       SI.InvoiceTypeID,\r\n       SI.InvoiceDate,\r\n       CV.CustomerName,\r\n       SI.BusinessDate,\r\n       SI.InvoiceNumber,\r\n       SUM(Calc.prdis) OVER (PARTITION BY SI.InvoiceID) AS tprdis,\r\n       SUM(TI.dis) OVER (PARTITION BY SI.InvoiceID) AS tdis,\r\n       SUM(TI.adis) OVER (PARTITION BY SI.InvoiceID) AS tadis,\r\n       SUM(TI.vam) OVER (PARTITION BY SI.InvoiceID) AS tvam,\r\n       SUM(TI.NewPayAmount) OVER (PARTITION BY SI.InvoiceID) AS tbill,\r\n       SUM(TI.NewPayAmount) OVER (PARTITION BY SI.InvoiceID) AS cap,\r\n       '1.0.0.2' AS Ver\r\nFROM   [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS SI WITH (NOLOCK)\r\n       INNER JOIN\r\n       [dbo].[Uv_CalcTaxpayer_Detail] AS TI\r\n       ON TI.InvoiceID = SI.InvoiceID\r\n       INNER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[Item] AS I WITH (NOLOCK)\r\n       ON I.ItemID = TI.ItemID\r\n       INNER JOIN\r\n       [dbo].[TaxUnitMapping] AS OTM\r\n       ON OTM.UnitOfMeasureID = I.UnitOfMeasureID\r\n       INNER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[ItemCustomField] AS ICF WITH (NOLOCK)\r\n       ON ICF.ItemID = I.ItemID\r\n       LEFT OUTER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceCustomField] AS SCF WITH (NOLOCK)\r\n       ON SCF.InvoiceID = SI.InvoiceID\r\n       LEFT OUTER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceLineItemReference] AS SILIR WITH (NOLOCK)\r\n       ON SILIR.InvoiceID = TI.InvoiceID\r\n          AND SILIR.LineItemID = TI.LineItemID\r\n       LEFT OUTER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceCustomField] AS SCFR WITH (NOLOCK)\r\n       ON SCFR.InvoiceID = SILIR.ReferInvoiceID\r\n       LEFT OUTER JOIN\r\n       [RWP_Sale_DB_Bakhshi].[dbo].[CustomerView] AS CV\r\n       ON CV.CustomerID = SI.CustomerID\r\n          AND CV.LanguageID = 314 CROSS APPLY (VALUES (ROUND(TI.fee * TI.Quantity, 0, 1))) AS Calc(prdis)\r\nUNION ALL\r\nSELECT BookerStoreID,\r\n       BookerWorkstationID,\r\n       DocumentID,\r\n       TypeID,\r\n       ItemID,\r\n       bid,\r\n       bpc,\r\n       bbc,\r\n       bpn,\r\n       ft,\r\n       scln,\r\n       scc,\r\n       crn,\r\n       cdcn,\r\n       cdcd,\r\n       billid,\r\n       todam,\r\n       tonw,\r\n       torv,\r\n       tocv,\r\n       setm,\r\n       insp,\r\n       tvop,\r\n       taxid,\r\n       ISNULL(CONVERT (NVARCHAR (4000), CONCAT(CAST (B.DocumentDate AS DATE), 'T', CONVERT (CHAR (8), B.DocumentDate, 108), 'Z')), N'') AS indatim,\n       inty,\r\n       inno,\r\n       irtaxid,\r\n       inp,\r\n       ins,\r\n       tins,\r\n       tinb,\r\n       tob,\r\n       Tax17,\r\n       Indati2m,\r\n       sstid,\r\n       sstt,\r\n       mu,\r\n       am,\r\n       nw,\r\n       fee,\r\n       cfee,\r\n       cut,\r\n       exr,\r\n       ssrv,\r\n       sscv,\r\n       prdis,\r\n       dis,\r\n       adis,\r\n       vra,\r\n       vam,\r\n       odt,\r\n       odr,\r\n       odam,\r\n       olt,\r\n       olr,\r\n       sbc,\r\n       olam,\r\n       consfee,\r\n       spro,\r\n       bros,\r\n       tcpbs,\r\n       cop,\r\n       vop,\r\n       bsrn,\r\n       tsstam,\r\n       iinn,\r\n       acn,\r\n       trmn,\r\n       pmt,\r\n       trn,\r\n       pcn,\r\n       pid,\r\n       pdt,\r\n       pv,\r\n       DocumentTypeID,\r\n       DocumentDate,\r\n       CustomerName,\r\n       BusinessDate,\r\n       DocumentCode,\r\n       tprdis,\r\n       tdis,\r\n       tadis,\r\n       tvam,\r\n       tbill,\r\n       cap,\r\n       '1.0.0.1' AS Ver\r\nFROM   [dbo].[UV_TaxInfo_BulkSale] AS B;\r\n\r\n\r\n"
+    },
+    {
+      "Name": "UV_TaxInfo_BulkSale",
+      "Type": "V",
+      "Definition": " \r\n \r\n CREATE   VIEW [dbo].[UV_TaxInfo_BulkSale]       \r\n   AS           \r\n  \r\n   WITH     \r\n      Cte_Irtaxid AS           \r\n    (          \r\n            \r\n     SELECT   \r\n     SD.DocumentID   \r\n   , SD.DocumentDate       \r\n   , ( REPLACE ( SD.DocumentCode  , '-', '' )  )  AS AlterIrtaxid             \r\n      \r\n      FROM [RWP_Sale_DB_Bakhshi].[dbo].[StockDocument] SD   \r\n   WHERE   SD.DocumentTypeID IN ( 395 , 397 )            \r\n   AND SD.StatusID = 246   \r\n     )          \r\n            \r\n          \r\n  SELECT           \r\n      \r\n  /*---------------------------------------HeaderInfo ----------------------------------------------------*/          \r\n  --   id = si.InvoiceID    \r\n  SD.BookerStoreID    \r\n     ,  SD.BookerWorkstationID    \r\n  ,  SD.DocumentID    \r\n   , SD.DocumentTypeID TypeID  \r\n     ,  SDLI.ItemID    \r\n     ,  cap    = SUM(( ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 ) - Discount ) + ( Tax + Toll  ) )  OVER (PARTITION BY SD.DocumentID  )     -- مبلغ قابل پرداخت نقد          \r\n     ,  bid    = NULL    --شناسه ملی خریدار          \r\n     ,  bpc    = NULL    -- کد پستی خریدار برای حقیق ها اجباری          \r\n     ,  bbc    = NULL          \r\n     ,  bpn    = NULL           \r\n     ,  ft     = NULL           \r\n     ,  scln   = NULL     \r\n     ,  scc    = NULL           \r\n     ,  crn    = NULL           \r\n     ,  cdcn   = NULL         \r\n     ,  cdcd   = NULL           \r\n     ,  billid = NULL    \r\n     ,  tprdis =  SUM( ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 )) OVER (PARTITION BY SD.DocumentID  )  -- ه ازای کل فاکتور مبلغ قبل از تخفیف          \r\n     ,  tdis   =  SUM( ROUND (  Discount  ,0 )) OVER (PARTITION BY SD.DocumentID  )          \r\n     ,  tadis  =  SUM( ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 ) - Discount ) OVER (PARTITION BY SD.DocumentID  )  -- مجموع مبلغ کل بعد از تفیفات          \r\n     ,  tvam   = SUM( Tax + Toll  ) OVER (PARTITION BY SD.DocumentID  )  \r\n     ,  todam  = NULL    \r\n     ,  tbill  = SUM(( ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 ) - Discount ) + ( Tax + Toll  ) )  OVER (PARTITION BY SD.DocumentID  ) -- مجموع کل صورتحساب حتی اگر اقساط          \r\n     ,  tonw   = NULL          \r\n     ,  torv   = NULL          \r\n     ,  tocv   = NULL          \r\n     ,  setm   =  1    --نوع پرداخت 1 نقدی 2 نسیه 3 نقدی نسیه              \r\n     ,  insp   =  NULL -- مبلغ نسیه          \r\n     ,  tvop   = NULL          \r\n     ,  taxid = ''    -- پاس داده شود سرویس ایجاد می کند Null           \r\n     ,  indatim =CONCAT( CAST ( SD.DocumentDate AS DATE  ),'T' , FORMAT(SD.DocumentDate , 'hh\\:mm\\:ss')  , 'Z' )   -- تاریخ صدور صورتحساب          \r\n          \r\n     ,  inty  = 1 --نوع صورتحساب ، نوع یک آن ها صاحب کارپوشه هستند          \r\n          -- نوع 2 مصرف کننده نهایی - اشخاص عادی           \r\n    ,  inno = CAST ( RIGHT(   CONCAT (SD.DocumentTypeID , RIGHT( SD.DocumentCode , 7) , SD.BookerStoreID , SD.BookerWorkstationID   ),10)  AS BIGINT  )          \r\n  \r\n    , irtaxid =N''      \r\n    , inp  = 1          \r\n    , ins = CASE WHEN SD.DocumentTypeID IN (395)           \r\n     THEN 1          \r\n    WHEN SD.DocumentTypeID IN (303 )           \r\n     THEN 4           \r\n   END          \r\n          \r\n     , tins ='14005809943'--  شناسه ملی فروشنده      --NeedChange     \r\n     , tinb = null--  شماره اقتصادی خریدار          \r\n     , tob= CASE WHEN COALESCE ( CV.IsIndividual, SV.IsIndividual,1   ) = 1           \r\n      THEN 1           \r\n    ELSE 2          \r\n    END           \r\n          \r\n    , Tax17 = null           \r\n    , Indati2m  = null          \r\n          \r\n /*---------------------------------------DetailInfo ----------------------------------------------------*/          \r\n          \r\n     , sstid = ICF.CommodityID   --شناسه کالا و خدمات          \r\n    , sstt =   I.Name      \r\n    , mu =null  -- واحد اندازه گیری          \r\n    , [am]     =  ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )          \r\n    ,  nw  = null           \r\n    ,  fee = SDLI.SalePrice     \r\n    ,  [cfee]  =    NULL           \r\n    ,  [cut]   =    NULL          \r\n    ,  [exr]   =    NULL          \r\n    ,  [ssrv] =     NULL          \r\n    ,  [sscv] =    NULL          \r\n    ,  [prdis] =  ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 )  \r\n    ,  [dis] =  Discount   \r\n    ,  [adis] = ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 ) - Discount   \r\n    ,  [vra] =  IDA_Type_3.TaxAmount + IDA_Type_3.TollAmount  \r\n    ,  [vam]  = SDLI.Tax + SDLI.Toll   \r\n    ,  [odt] = NULL           \r\n    ,  [odr] = NULL           \r\n    ,  [odam] = NULL           \r\n    ,  [olt]  = ''           \r\n    ,  [olr] = 0           \r\n ,  [sbc] =NULL     \r\n    ,  [olam] = 0          \r\n    ,  [consfee] = 0           \r\n    ,  [spro] = 0           \r\n    ,  [bros] = 0          \r\n    ,  [tcpbs] = 0           \r\n    ,  [cop] =  0           \r\n    ,  [vop] = 0  \r\n ,  [bsrn] = NULL           \r\n    ,  [tsstam] =(ROUND (  SalePrice * ( SDLI.UnitCount + ( SDLI.PackCount * SDLI.PackUnitCount ) )  ,0 ) - Discount )  + (Tax + Toll  )  \r\n            \r\n /*------------------------------------------Payment ----------------------------------------------------*/          \r\n    \r\n    , [iinn] = NULL           \r\n    , [acn] = NULL           \r\n    , [trmn] = NULL           \r\n    , [pmt] =NULL           \r\n    , [trn]=NULL           \r\n    , [pcn]=NULL           \r\n    , [pid]=NULL           \r\n    , [pdt]=NULL           \r\n    , [pv] = NULL       \r\n , SD.DocumentTypeID   \r\n , SD.DocumentDate  \r\n , CustomerName = COALESCE (CV.CustomerName , SV.Name, EV.EmployeeName )  \r\n , SD.BusinessDate   \r\n , SD.DocumentCode \r\n          \r\n /*----------------------------------------------------------------------------------------------------------*/          \r\n          \r\n FROM [RWP_Sale_DB_Bakhshi].[dbo].[StockDocument] SD   WITH (NOLOCK)        \r\n INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[StockDocumentLineItem]  SDLI  \r\n  ON  SD.DocumentID  = SDLI.DocumentID  \r\n LEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ThirdPartyView] TPV  \r\n  ON TPV.ThirdPartyID = SD.ThirdPartyID   \r\n  AND TPV.LanguageID = 314   \r\n LEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[CustomerView] CV   \r\n  ON CV.CustomerID = TPV.CustomerID   \r\n  AND CV.LanguageID = 314   \r\n LEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SupplierView] SV   \r\n  ON SV.SupplierID = TPV.SupplierID   \r\n  AND SV.LanguageID =314   \r\n LEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[EmployeeView] EV  \r\n  ON EV.EmployeeID = TPV.EmployeeID   \r\n  AND EV.LanguageID =314   \r\n INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ItemDepartmentAssignmentView] IDA_Type_3  \r\n  ON IDA_Type_3.ItemID = SDLI.ItemID  \r\n  AND IDA_Type_3.TypeID = 3   \r\n INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[Item] I      WITH (NOLOCK)            \r\n  ON I.ItemID = SDLI.ItemID          \r\n INNER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[ItemCustomField] ICF   WITH (NOLOCK)        \r\n  ON ICF.ItemID = I.ItemID                                \r\n LEFT JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceTaxReference] TR        \r\n  ON  SD.BookerStoreID = TR.BookerStoreID        \r\n  AND SD.BookerWorkstationID = TR.BookerWorkstationID        \r\n  AND SD.DocumentID = TR.InvoiceID        \r\n   WHERE SD.StatusID = 246   \r\n AND SD.DocumentTypeID IN (395,397  )  \r\n          \r\n          \r\n          \r\n          \r\n  \r\n"
+    },
+    {
+      "Name": "vw_TaxGovermentInvoiceHeaderForShow",
+      "Type": "V",
+      "Definition": "\r\n \r\nCREATE   VIEW [dbo].[vw_TaxGovermentInvoiceHeaderForShow]\r\nAS\r\n\t\t\tSELECT        TH.StoreName\r\n\t\t\t\t\t\t, TH.CustomerName\r\n\t\t\t\t\t\t, TH.InvoiceNumberSt\r\n\t\t\t\t\t\t, TH.TotalPrice\r\n\t\t\t\t\t\t, TH.TotalDiscount\r\n\t\t\t\t\t\t, TH.TotalTax\r\n\t\t\t\t\t\t, TH.NetPrice\r\n\t\t\t\t\t\t--, TH.BusinessDate AS AlterDate\r\n\t\t\t\t\t\t, TH.BusinessDate AS CreateDate\t \t \r\n\t\t\t\t\t\t, SF.TaxInnoNumber AS InvoiceDescription\r\n\t\t\t\t\t\t, TH.StoreID\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.fSendState\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.fListOfErrorCode\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.fListOfErrorCaption\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.ReferenceNumber AS fTaxHistoryReferenceNumber\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.fLastSendDate\r\n\t\t\t\t\t\t, TH.fID, SF.BookerWorkstationID\r\n\t\t\t\t\t\t, dbo.tTaxHistoryStateParallel.fTaxID\r\n\t\t\t\t\t\t, [SaleInvoice].[InvoiceDate]\r\n\t\t\t\t\t\t, TH.InvoiceId\r\n\t\t\t\t\tFROM     [dbo].[tTaxHistoryStateParallel] RIGHT OUTER JOIN\r\n                         [dbo].[TaxHistory] AS TH \r\n\t\t\t\t\t\t\tLEFT OUTER JOIN  [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoice] AS [SaleInvoice] \r\n\t\t\t\t\t\t\t\tON TH.InvoiceId = [SaleInvoice].[InvoiceID] \r\n\t\t\t\t\t\t\t\tON dbo.tTaxHistoryStateParallel.fInvoiceID = TH.InvoiceId\r\n\t\t\t\t\t\t\tLEFT OUTER JOIN [RWP_Sale_DB_Bakhshi].[dbo].[SaleInvoiceCustomField] AS SF \r\n\t\t\t\t\t\t\t\tON TH.InvoiceId = SF.InvoiceID\r\n"
+    },
+    {
+      "Name": "vwTaxHistory",
+      "Type": "V",
+      "Definition": "CREATE   VIEW dbo.vwTaxHistory AS\nSELECT TH.InvoiceId,TH.StoreName,TH.CustomerName,TH.InvoiceNumberSt,TH.TotalPrice,\n TH.TotalDiscount,TH.TotalTax,TH.NetPrice,TH.BusinessDate,TH.StoreID,\n ST.fSendState,ST.fListOfErrorCode,ST.fListOfErrorCaption,ST.ReferenceNumber,\n ST.fLastSendDate,CONVERT(nvarchar(36),ST.fInvoiceID) AS fInvoiceID,TH.fID,ST.fTaxID\nFROM dbo.TaxHistory TH LEFT JOIN dbo.tTaxHistoryStateParallel ST ON ST.fInvoiceID=TH.InvoiceId;"
+    }
+  ],
+  "Dependencies": [
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Detail",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Department"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Detail",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemDepartmentAssignment"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Detail",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoice"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Detail",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceLineItem"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "CustomerView"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "EmployeeView"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Item"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemCustomField"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemDepartmentAssignmentView"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceTaxReference"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "StockDocument"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "StockDocumentLineItem"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SupplierView"
+    },
+    {
+      "OwnerName": "UV_TaxInfo_BulkSale",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ThirdPartyView"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "CustomerView"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Item"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemCustomField"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoice"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceCustomField"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceLineItemReference"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxUnitMapping"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Uv_CalcTaxpayer_Detail"
+    },
+    {
+      "OwnerName": "Uv_CalcTaxpayer_Header",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "UV_TaxInfo_BulkSale"
+    },
+    {
+      "OwnerName": "vw_TaxGovermentInvoiceHeaderForShow",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoice"
+    },
+    {
+      "OwnerName": "vw_TaxGovermentInvoiceHeaderForShow",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceCustomField"
+    },
+    {
+      "OwnerName": "vw_TaxGovermentInvoiceHeaderForShow",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxHistory"
+    },
+    {
+      "OwnerName": "vw_TaxGovermentInvoiceHeaderForShow",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "tTaxHistoryStateParallel"
+    },
+    {
+      "OwnerName": "vwTaxHistory",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxHistory"
+    },
+    {
+      "OwnerName": "vwTaxHistory",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "tTaxHistoryStateParallel"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "CustomerView"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Department"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Item"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemCustomField"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "ItemDepartmentAssignmentView"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoice"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceCustomField"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "SaleInvoiceLineItem"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": "RWP_Sale_DB_Bakhshi",
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "StockDocument"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxUnitMapping"
+    },
+    {
+      "OwnerName": "Usp_TaxCartable_DetailInfo",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "UV_TaxInfo_BulkSale"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxConfiguration"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxHistory"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxUnitMapping"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "tTaxHistoryStateParallel"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Uv_CalcTaxpayer_Header"
+    },
+    {
+      "OwnerName": "Usp_IndependentRima_LoadInvoices",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "Uv_IndependentRima_Stores"
+    },
+    {
+      "OwnerName": "TaxGovermentInvoiceFinalInsertUpdate",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxGovermentInvoiceFinal"
+    },
+    {
+      "OwnerName": "TaxGovermentSaveInvoiceInsert",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxGovermentInvoiceInfo"
+    },
+    {
+      "OwnerName": "TaxGovermentSaveInvoiceLogInsert",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxGovermentInvoiceInfo"
+    },
+    {
+      "OwnerName": "TaxGovermentSaveInvoiceLogInsert",
+      "ReferencedDatabase": null,
+      "ReferencedSchema": "dbo",
+      "ReferencedName": "TaxGovermentSendLog"
+    }
+  ],
+  "Indexes": [
+    {
+      "TableName": "TaxGovermentInvoiceFinal",
+      "IndexName": "PK_TaxGovermentInvoiceFinal",
+      "IsUnique": true,
+      "IsPrimaryKey": true,
+      "ColumnName": "Id",
+      "KeyOrdinal": 1,
+      "IsIncluded": false
+    },
+    {
+      "TableName": "TaxGovermentInvoiceInfo",
+      "IndexName": "PK_TaxGovermentInvoiceInfo",
+      "IsUnique": true,
+      "IsPrimaryKey": true,
+      "ColumnName": "TaxGovermentInvoiceInfoId",
+      "KeyOrdinal": 1,
+      "IsIncluded": false
+    },
+    {
+      "TableName": "TaxHistory",
+      "IndexName": "PK_TaxHistory",
+      "IsUnique": true,
+      "IsPrimaryKey": true,
+      "ColumnName": "fID",
+      "KeyOrdinal": 1,
+      "IsIncluded": false
+    },
+    {
+      "TableName": "tSendInvoiceTaxTissLog",
+      "IndexName": "PK_tSendInvoiceTaxTissLog",
+      "IsUnique": true,
+      "IsPrimaryKey": true,
+      "ColumnName": "fID",
+      "KeyOrdinal": 1,
+      "IsIncluded": false
+    },
+    {
+      "TableName": "tTaxHistoryStateParallel",
+      "IndexName": "PK_tTaxHistoryStateParallel",
+      "IsUnique": true,
+      "IsPrimaryKey": true,
+      "ColumnName": "fID",
+      "KeyOrdinal": 1,
+      "IsIncluded": false
+    }
+  ],
+  "Counts": {
+    "TaxHistoryRows": 0,
+    "StateRows": 0,
+    "UnitMappingRows": 102
+  }
+}

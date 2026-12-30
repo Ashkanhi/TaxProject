@@ -30,6 +30,7 @@ using Microsoft.Extensions.Options;
 using System.Text.Json;
 using Newtonsoft.Json;
 using Humanizer;
+using TaxWebAppCore8.BI;
 
 namespace TaxServiceAndApp.Models
 {
@@ -37,14 +38,20 @@ namespace TaxServiceAndApp.Models
     {
         private static DBBridge _BridgeDB = null;
         private readonly string _connectionString;
+        private readonly string _salesConnectionString;
+        private readonly bool _independentDatabase;
         private readonly string _DBName;
-        private DBBridge(string DBName)
+        private DBBridge(string DBName) : this(DBName, BMain.SrvInfo) { }
+
+        private DBBridge(string DBName, DTOServerInfo customer)
         {
             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
             .LogInfoMessage($" BaranDB :" +
                 $"DBBridge() :DBName:: " + DBName
                     );
-            _connectionString = BMain.SrvInfo.DBConn;
+            _connectionString = customer.DBConn;
+            _salesConnectionString = customer.SalesDBConn;
+            _independentDatabase = ServiceTypes.IsIndependentRimaCalculate(customer.ServiceType);
             _DBName = DBName;
         }
         public Invoice GetLastInvoiceForSend(short invoicetype,
@@ -95,17 +102,24 @@ namespace TaxServiceAndApp.Models
 .LogInfoMessage($"::TaxService::" +
   $"GetLastInvoiceForSend:isForTis == 2:" + "::invoiceID::" + invoice.InvoiceID);
                         //var rows = ExecCommandToObject<BodyItemDto>(string.Format(Consts.GetLastInvoiceDetailQuery, invoiceId, isReturn, 0));
-                        var rows = ExecCommandToObject<BodyItemDtoExtend>(string.Format(Consts.Usp_TaxCartable_DetailInfo,
+                        var detailQuery = _independentDatabase
+                            ? "EXEC dbo.Usp_IndependentRima_ReadPreparedInvoice N'{0}',{1},{2},1"
+                            : Consts.Usp_TaxCartable_DetailInfo;
+                        var rows = ExecCommandToObject<BodyItemDtoExtend>(string.Format(detailQuery,
                             invoice.InvoiceID, invoice.StoreID, invoice.BookerWorkstationID),
-                            // تبدیل جدید فقط برای امید فعال است؛ سایر سرویس‌ها همان مپ قبلی را دارند.
-                            convertNumericStringsForOmid: string.Equals(
+                            // SQL stores mu as int, while the API DTO expects a string. Keep classic Rima mapping unchanged.
+                            convertNumericStringsForOmid: _independentDatabase || string.Equals(
                                 BMain.SrvInfo?.ServiceType?.Trim(), "Omid",
                                 StringComparison.OrdinalIgnoreCase),
                             commandTimeout: 250);
 
+                        if (_independentDatabase && (rows == null || rows.Count == 0))
+                            throw new InvalidOperationException("جزئیات صورتحساب در دیتابیس مستقل پیدا نشد؛ نگاشت واحد کالا و وابستگی‌های خواندن فروش را بررسی کنید.");
+
 
                         var res = ObjectMapper.TargetObject<TaxInvoiceHeaderSysDTO>
-                            (rows.Where(a => a.prdis != 0 && a.prdis != null).FirstOrDefault());
+                            (_independentDatabase ? rows.FirstOrDefault()
+                                : rows.Where(a => a.prdis != 0 && a.prdis != null).FirstOrDefault());
 
                         ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.BalandingLog)
       .LogInfoMessage($"::TaxService::" +
@@ -163,6 +177,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                  LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
              + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -179,7 +194,9 @@ namespace TaxServiceAndApp.Models
                           );
                 DateTime now1 = DateTime.Now;
                 var items = ExecCommandToObject<DTO_UV_TissInfoForShow>
-                    (string.Format(Consts.Usp_TaxCartable_DetailInfo,
+                    (string.Format(_independentDatabase
+                            ? "EXEC dbo.Usp_IndependentRima_ReadPreparedInvoice N'{0}',{1},{2},0"
+                            : Consts.Usp_TaxCartable_DetailInfo,
                             invoiceID, storeId, workstaionID));
 
                 var timeSpan = (DateTime.Now - now1).TotalSeconds;
@@ -187,6 +204,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                 LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                + "ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -203,6 +221,24 @@ namespace TaxServiceAndApp.Models
 
             if (_BridgeDB == null)
                 _BridgeDB = new DBBridge(dbName);
+            return _BridgeDB;
+        }
+
+        public static DBBridge CreateIndependent(string dbName, DTOServerInfo customer)
+        {
+            if (!ServiceTypes.IsIndependentRimaCalculate(customer.ServiceType))
+                throw new ArgumentException("The independent bridge requires IndependentRimaCalculate.", nameof(customer));
+            IndependentRimaDatabase.ValidateConnections(customer.DBConn, customer.SalesDBConn);
+            // Never reuse the classic singleton, which holds its original SQL connection.
+            return new DBBridge(dbName, customer);
+        }
+
+        public static DBBridge GetClassicForSettings(string dbName, DTOServerInfo customer)
+        {
+            if (ServiceTypes.IsIndependentRimaCalculate(customer.ServiceType))
+                throw new ArgumentException("Classic bridge requires a classic service.", nameof(customer));
+            if (_BridgeDB == null || _BridgeDB._connectionString != customer.DBConn || _BridgeDB._DBName != dbName)
+                _BridgeDB = new DBBridge(dbName, customer);
             return _BridgeDB;
         }
         public void ExecCommand(string command)
@@ -235,6 +271,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
 
 
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
@@ -277,11 +314,12 @@ namespace TaxServiceAndApp.Models
                 }
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
                 .LogInfoMessage($" BaranDB :" +
-                $"ExecReader_OUT : " + _connectionString
+                $"ExecReader_OUT"
         );
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                 LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                 + " ExecCommand ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -298,19 +336,20 @@ namespace TaxServiceAndApp.Models
         }
 
         private List<T> ExecCommandToObject<T>(string command, bool convertNumericStringsForOmid,
-            int commandTimeout = 30) where T : new()
+            int commandTimeout = 30, string? connectionString = null) where T : new()
         {
             ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
              .LogInfoMessage($" BaranDB : ExecCommandToObject : " + command);
 
-            if (string.IsNullOrEmpty(command) || string.IsNullOrEmpty(_connectionString))
+            var selectedConnection = connectionString ?? _connectionString;
+            if (string.IsNullOrEmpty(command) || string.IsNullOrEmpty(selectedConnection))
                 return new List<T>();
 
             List<T> lst = new List<T>();
             DataTable dt = new DataTable();
             try
             {
-                using (SqlConnection con = new SqlConnection(_connectionString))
+                using (SqlConnection con = new SqlConnection(selectedConnection))
                 {
                     con.Open();
 
@@ -332,6 +371,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                     LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                 + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -386,6 +426,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
 
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                     LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
@@ -437,6 +478,7 @@ namespace TaxServiceAndApp.Models
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                 LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                 + " CreateSaveInvoiceResult : " + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -507,6 +549,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                    LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
                + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -545,6 +588,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
                 }
                 catch (Exception ex)
                 {
+                if (_independentDatabase) throw;
                     Console.WriteLine($"Error logging error code {error.code}: {ex.Message}");
                 }
             }
@@ -577,6 +621,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
                 }
                 catch (Exception ex)
                 {
+                if (_independentDatabase) throw;
                     // Log the exception for debugging
                     Console.WriteLine($"Error logging error code {error.Code}: {ex.Message}");
                 }
@@ -597,6 +642,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                  LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
              + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -627,6 +673,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                  LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
              + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -646,13 +693,15 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
         );
 
                 DateTime now1 = DateTime.Now;
-                var items = ExecCommandToObject<DTOStore>(string.Format(Consts.GetStoreQuery));
+                var items = ExecCommandToObject<DTOStore>(Consts.GetStoreQuery,
+                    convertNumericStringsForOmid: false, connectionString: _salesConnectionString);
                 var timeSpan = (DateTime.Now - now1).TotalSeconds;
                 return items.Where(a => a.StatusID == 243).OrderByDescending(a => a.Name).ToList();
 
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
            + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -681,6 +730,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
 
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
@@ -748,6 +798,7 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
             }
             catch (Exception ex)
             {
+                if (_independentDatabase) throw;
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment).
                LogError($"BaranDB:{MethodBase.GetCurrentMethod().DeclaringType.Name}::"
            + " ExecCommandToObject ::" + ex.Message + "::" + ex?.InnerException?.Message, ex);
@@ -767,7 +818,18 @@ $"search:model::search.StorID::" + search.StorID + "::search.DateFrom::" + searc
 
         public void SaveInvoiceInquiryLog(string refId, string status, string uId, string data, string packetType)
         {
-            ExecCommand(string.Format(Consts.TaxGovermentSaveInvoiceLogInsertQuery, refId, status, uId, data, packetType));
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+            using var command = new SqlCommand("dbo.TaxGovermentSaveInvoiceLogInsert", connection)
+            {
+                CommandType = CommandType.StoredProcedure
+            };
+            command.Parameters.Add("@ReferenceNumber", SqlDbType.NVarChar, 100).Value = (object?)refId ?? DBNull.Value;
+            command.Parameters.Add("@Status", SqlDbType.NVarChar, 50).Value = (object?)status ?? DBNull.Value;
+            command.Parameters.Add("@UId", SqlDbType.NVarChar, 100).Value = (object?)uId ?? DBNull.Value;
+            command.Parameters.Add("@Data", SqlDbType.NVarChar, -1).Value = (object?)data ?? DBNull.Value;
+            command.Parameters.Add("@PacketType", SqlDbType.NVarChar, 50).Value = (object?)packetType ?? DBNull.Value;
+            command.ExecuteNonQuery();
         }
 
         //public void SaveSetting(TaxSetting taxSetting)

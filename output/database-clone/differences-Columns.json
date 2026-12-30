@@ -1,0 +1,3178 @@
+[
+  {
+    "Category": "Columns",
+    "Key": "dbo.ApplicationMenu.6",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ApplicationMenu.7",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ApplicationMenu.8",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ApplicationMenu.9",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.16",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.17",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.18",
+    "Field": "Name",
+    "Source": "SupplierID",
+    "Target": "DocumentCode"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.18",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.18",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 100
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.18",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.19",
+    "Field": "Name",
+    "Source": "AllowToPrint",
+    "Target": "MaxTypeID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.19",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.19",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.19",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "Name",
+    "Source": "DocumentCode",
+    "Target": "MaxQuantity"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "MaxLength",
+    "Source": 100,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.20",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.21",
+    "Field": "Name",
+    "Source": "MaxTypeID",
+    "Target": "DiscountCategoryID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.22",
+    "Field": "Name",
+    "Source": "MaxQuantity",
+    "Target": "SaleChannelID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.22",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.22",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.22",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.22",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.23",
+    "Field": "Name",
+    "Source": "DiscountCategoryID",
+    "Target": "IncludeNewCustomers"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.23",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.23",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.23",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.24",
+    "Field": "Name",
+    "Source": "SaleChannelID",
+    "Target": "ApproveDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.24",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.24",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.24",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.24",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.25",
+    "Field": "Name",
+    "Source": "IncludeNewCustomers",
+    "Target": "ApproveUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.25",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.25",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.25",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.26",
+    "Field": "Name",
+    "Source": "ApproveDate",
+    "Target": "VoidUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.26",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.26",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.26",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.26",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.27",
+    "Field": "Name",
+    "Source": "ApproveUser",
+    "Target": "VoidDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.27",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.27",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.27",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.27",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.28",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.Discount.29",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.1",
+    "Field": "Name",
+    "Source": "graph_id_DA345843E9424A679017FF0D3F5CD8A0",
+    "Target": "graph_id_1C0E44AD23B44B1BBCD46237A573977E"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.2",
+    "Field": "Name",
+    "Source": "$edge_id_DEEF773619F94CC2A53DB469FA6C2205",
+    "Target": "$edge_id_09CA49296BAD4625BA4BD5D6C4E76994"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.3",
+    "Field": "Name",
+    "Source": "from_obj_id_FCF1C1BC492E49C1BC7C3392E3F7C7C5",
+    "Target": "from_obj_id_B49343E4D9A2456480AE278DE4227F82"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.4",
+    "Field": "Name",
+    "Source": "from_id_B3B214A196C34197A27894DAE66BA6E3",
+    "Target": "from_id_DAE96DA6DA49454D86D4B584763733A0"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.5",
+    "Field": "Name",
+    "Source": "$from_id_B8820A1B5F084D36AF8CE105F13739E4",
+    "Target": "$from_id_5A4EE55D8B35495EA8221ED1B360E3A4"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.6",
+    "Field": "Name",
+    "Source": "to_obj_id_A1F8CC150F08441AA94E23588D55A483",
+    "Target": "to_obj_id_82F6244B79CF476B82D177CAA8BE315B"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.7",
+    "Field": "Name",
+    "Source": "to_id_E414B6F266AE4B6AABBFDA2CD0D4807A",
+    "Target": "to_id_C8E6E0B0268E489D8F2671AB0BA784CA"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.FriendOf.8",
+    "Field": "Name",
+    "Source": "$to_id_D5814D97081C4334992DA2B32EEBB4F9",
+    "Target": "$to_id_B0053A3B320946C5A89295916DF06340"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.10",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.11",
+    "Field": "Name",
+    "Source": "AllowSale",
+    "Target": "AllowReturn"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.12",
+    "Field": "Name",
+    "Source": "AllowRecieve",
+    "Target": "MaxOrder"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.12",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.12",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.12",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.12",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.13",
+    "Field": "Name",
+    "Source": "StatusID",
+    "Target": "MinAgeQuantity"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.14",
+    "Field": "Name",
+    "Source": "AllowOrder",
+    "Target": "MaxAgeQuantity"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.14",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.14",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.14",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.15",
+    "Field": "Name",
+    "Source": "AllowReturn",
+    "Target": "MinAgeSupply"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.15",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.15",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.15",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.16",
+    "Field": "Name",
+    "Source": "MaxOrder",
+    "Target": "MaxAgeSupply"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.16",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.16",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.16",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.16",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.17",
+    "Field": "Name",
+    "Source": "MinAgeQuantity",
+    "Target": "ExpireDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.17",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "date"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.17",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.18",
+    "Field": "Name",
+    "Source": "MaxAgeQuantity",
+    "Target": "MaxQuantityDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.18",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "date"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.18",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.19",
+    "Field": "Name",
+    "Source": "MinAgeSupply",
+    "Target": "AllowOnlineSale"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.19",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.19",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.19",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.20",
+    "Field": "Name",
+    "Source": "MaxAgeSupply",
+    "Target": "OnlineSaleMargin"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.20",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.20",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.20",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.20",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.21",
+    "Field": "Name",
+    "Source": "ExpireDate",
+    "Target": "AllowChangePrice"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.21",
+    "Field": "Type",
+    "Source": "date",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.21",
+    "Field": "MaxLength",
+    "Source": 3,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.21",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.22",
+    "Field": "Name",
+    "Source": "MaxQuantityDate",
+    "Target": "ModifyUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.22",
+    "Field": "Type",
+    "Source": "date",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.22",
+    "Field": "MaxLength",
+    "Source": 3,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.22",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.23",
+    "Field": "Name",
+    "Source": "AllowOnlineSale",
+    "Target": "ModifyDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.23",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.23",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.23",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.23",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.24",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.25",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.26",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.27",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.3",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.4",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.5",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.6",
+    "Field": "Name",
+    "Source": "PointOfOrder",
+    "Target": "OrderOverageCount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.7",
+    "Field": "Name",
+    "Source": "BestOrder",
+    "Target": "AllowSale"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.7",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.7",
+    "Field": "MaxLength",
+    "Source": 17,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.7",
+    "Field": "Precision",
+    "Source": 38,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.7",
+    "Field": "Scale",
+    "Source": 9,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.8",
+    "Field": "Name",
+    "Source": "RecieveOrderOverage",
+    "Target": "AllowRecieve"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.9",
+    "Field": "Name",
+    "Source": "OrderOverageCount",
+    "Target": "StatusID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.9",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.9",
+    "Field": "MaxLength",
+    "Source": 17,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.9",
+    "Field": "Precision",
+    "Source": 38,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ItemStockState.9",
+    "Field": "Scale",
+    "Source": 9,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.People.1",
+    "Field": "Name",
+    "Source": "graph_id_C16C27BE1FEA4AEB87D905D933DBF6AF",
+    "Target": "graph_id_443DA3A02A144C0DBCA765626A3E2F8C"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.People.2",
+    "Field": "Name",
+    "Source": "$node_id_9A1CFCDE0C3C451895D12C61F1697F7E",
+    "Target": "$node_id_C2565F14D87E46C3BF9D3387A45DC3FE"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.13",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.14",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.15",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.16",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.17",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.18",
+    "Field": "Name",
+    "Source": "StandardCost",
+    "Target": "WageAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.18",
+    "Field": "MaxLength",
+    "Source": 17,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.18",
+    "Field": "Precision",
+    "Source": 38,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.18",
+    "Field": "Scale",
+    "Source": 9,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.19",
+    "Field": "Name",
+    "Source": "Length",
+    "Target": "OverheadAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.19",
+    "Field": "MaxLength",
+    "Source": 17,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.19",
+    "Field": "Precision",
+    "Source": 38,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.19",
+    "Field": "Scale",
+    "Source": 9,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.20",
+    "Field": "Name",
+    "Source": "IsQualityControlChecked",
+    "Target": "Wasted"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.20",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.20",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.20",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.20",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.21",
+    "Field": "Name",
+    "Source": "ReferDocumentID",
+    "Target": "OrderItemID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.22",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.23",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.24",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.25",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionDocumentLineItem.26",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionOrderLineItem.10",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.ProductionOrderLineItem.11",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.3",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.4",
+    "Field": "Name",
+    "Source": "CreationUser",
+    "Target": "CreationDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.4",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.4",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.4",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.4",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.QualityControlTask.5",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.20",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.21",
+    "Field": "Name",
+    "Source": "ReasonID",
+    "Target": "SupplierDiscount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.21",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.21",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.21",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.21",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.22",
+    "Field": "Name",
+    "Source": "SupplierDiscount",
+    "Target": "IsPriceWithTax"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.22",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.22",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.22",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.22",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.23",
+    "Field": "Name",
+    "Source": "IsPriceWithTax",
+    "Target": "IsManualDiscount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.24",
+    "Field": "Name",
+    "Source": "IsManualDiscount",
+    "Target": "ConsumerPrice"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.24",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.24",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.24",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.24",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.25",
+    "Field": "Name",
+    "Source": "ConsumerPrice",
+    "Target": "RoundType"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.25",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "tinyint"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.25",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.25",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.25",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.26",
+    "Field": "Name",
+    "Source": "RoundType",
+    "Target": "ManualDiscount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.26",
+    "Field": "Type",
+    "Source": "tinyint",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.26",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.26",
+    "Field": "Precision",
+    "Source": 3,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.26",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.27",
+    "Field": "Name",
+    "Source": "ManualDiscount",
+    "Target": "ManualDiscountPercent"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.28",
+    "Field": "Name",
+    "Source": "ManualDiscountPercent",
+    "Target": "Point"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.29",
+    "Field": "Name",
+    "Source": "Point",
+    "Target": "CurrentPrice"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.30",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.31",
+    "Field": "Name",
+    "Source": "CurrentPrice",
+    "Target": "ServiceAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.32",
+    "Field": "Name",
+    "Source": "OrderQuantity",
+    "Target": "StatusID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.32",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.32",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.32",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.32",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.33",
+    "Field": "Name",
+    "Source": "ServiceAmount",
+    "Target": "IsTaxAsDiscount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.33",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.33",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.33",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.33",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.34",
+    "Field": "Name",
+    "Source": "StatusID",
+    "Target": "InvoiceDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.34",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "date"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.34",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.35",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.SaleInvoiceLineItem.36",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.19",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.20",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.21",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.22",
+    "Field": "Name",
+    "Source": "InvoiceNumber",
+    "Target": "IsBeginDocument"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.22",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.22",
+    "Field": "MaxLength",
+    "Source": 100,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.22",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.22",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.23",
+    "Field": "Name",
+    "Source": "ExpectedRecieveDate",
+    "Target": "ThirdPartyID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.23",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.23",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.23",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.23",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "Name",
+    "Source": "ThresholdAmount",
+    "Target": "FinanceDocumentCode"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 100
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.24",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.25",
+    "Field": "Name",
+    "Source": "IsBeginDocument",
+    "Target": "FinanceDocument"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.26",
+    "Field": "Name",
+    "Source": "ThirdPartyID",
+    "Target": "ReasonID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.26",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.26",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.26",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.27",
+    "Field": "Name",
+    "Source": "FinanceDocumentCode",
+    "Target": "DepartmentID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.27",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.27",
+    "Field": "MaxLength",
+    "Source": 100,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.27",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.28",
+    "Field": "Name",
+    "Source": "FinanceDocument",
+    "Target": "UsageTypeID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.28",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.28",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.28",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.29",
+    "Field": "Name",
+    "Source": "ReasonID",
+    "Target": "CalculateTax"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.29",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.29",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.29",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.30",
+    "Field": "Name",
+    "Source": "DepartmentID",
+    "Target": "CalculateDiscount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.30",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.30",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.30",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.31",
+    "Field": "Name",
+    "Source": "UsageTypeID",
+    "Target": "PaymentApprove"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.31",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.31",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.31",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.32",
+    "Field": "Name",
+    "Source": "CalculateTax",
+    "Target": "PaymentDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.32",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.32",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.32",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.32",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.33",
+    "Field": "Name",
+    "Source": "CalculateDiscount",
+    "Target": "PaymentAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.33",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.33",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.33",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.33",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.34",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.35",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.36",
+    "Field": "Name",
+    "Source": "PaymentApprove",
+    "Target": "TotalQuantity"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.36",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.36",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.36",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.36",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.37",
+    "Field": "Name",
+    "Source": "PaymentDate",
+    "Target": "TotalAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.37",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.37",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.37",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.38",
+    "Field": "Name",
+    "Source": "PaymentAmount",
+    "Target": "ExchangeAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.39",
+    "Field": "Name",
+    "Source": "AllowReserveQuantity",
+    "Target": "CostWithTax"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.40",
+    "Field": "Name",
+    "Source": "IsComplete",
+    "Target": "CurrencyID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.40",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.40",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.40",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.41",
+    "Field": "Name",
+    "Source": "TotalQuantity",
+    "Target": "VisitorID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.41",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.41",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.41",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.41",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "Name",
+    "Source": "TotalAmount",
+    "Target": "ReferenceNumber"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 40
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.42",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "Name",
+    "Source": "ExchangeAmount",
+    "Target": "PartNumber"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 40
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.43",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.44",
+    "Field": "Name",
+    "Source": "CostWithTax",
+    "Target": "DocumentTime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.44",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "time"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.44",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.44",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 12
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.44",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.45",
+    "Field": "Name",
+    "Source": "CurrencyID",
+    "Target": "SupplierConfirm"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.45",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.45",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.45",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.46",
+    "Field": "Name",
+    "Source": "VisitorID",
+    "Target": "SupplierDescription"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.46",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.46",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 510
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.46",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.47",
+    "Field": "Name",
+    "Source": "ReferenceNumber",
+    "Target": "VoidDescription"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.47",
+    "Field": "MaxLength",
+    "Source": 40,
+    "Target": 510
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.48",
+    "Field": "Name",
+    "Source": "PartNumber",
+    "Target": "FinancialDocumentID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.48",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.48",
+    "Field": "MaxLength",
+    "Source": 40,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.48",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.49",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.50",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.51",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.52",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.StockDocument.53",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.10",
+    "Field": "Name",
+    "Source": "RepositoryID",
+    "Target": "Description"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.10",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.10",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 1000
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.10",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.10",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.11",
+    "Field": "Name",
+    "Source": "Description",
+    "Target": "StatusID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.11",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.11",
+    "Field": "MaxLength",
+    "Source": 1000,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.11",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.11",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.12",
+    "Field": "Name",
+    "Source": "StatusID",
+    "Target": "CreationDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.12",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.12",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.12",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.12",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.13",
+    "Field": "Name",
+    "Source": "CreationDate",
+    "Target": "CreationUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.13",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.13",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.13",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.13",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.14",
+    "Field": "Name",
+    "Source": "CreationUser",
+    "Target": "ApproveDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.14",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.14",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.14",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.14",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.15",
+    "Field": "Name",
+    "Source": "ApproveDate",
+    "Target": "ApproveUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.15",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.15",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.15",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.15",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.16",
+    "Field": "Name",
+    "Source": "ApproveUser",
+    "Target": "VoidDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.16",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.16",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.16",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.16",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.17",
+    "Field": "Name",
+    "Source": "VoidDate",
+    "Target": "VoidUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.17",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.17",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.17",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.17",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.18",
+    "Field": "Name",
+    "Source": "VoidUser",
+    "Target": "FinanceDocumentCode"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.18",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.18",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 100
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.18",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.19",
+    "Field": "Name",
+    "Source": "FinanceDocumentCode",
+    "Target": "FinanceDocument"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.19",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "bit"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.19",
+    "Field": "MaxLength",
+    "Source": 100,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.19",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 1
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.19",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.20",
+    "Field": "Name",
+    "Source": "FinanceDocument",
+    "Target": "FinancialDocumentID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.20",
+    "Field": "Type",
+    "Source": "bit",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.20",
+    "Field": "MaxLength",
+    "Source": 1,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.20",
+    "Field": "Precision",
+    "Source": 1,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.21",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.8",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocument.9",
+    "Field": "Name",
+    "Source": "ReasonID",
+    "Target": "RepositoryID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.1",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.10",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.11",
+    "Field": "Name",
+    "Source": "Description",
+    "Target": "StoreID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.11",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.11",
+    "Field": "MaxLength",
+    "Source": 1000,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.11",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.11",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.12",
+    "Field": "Name",
+    "Source": "StateID",
+    "Target": "ExchangeAmount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.12",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.12",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.12",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.12",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.13",
+    "Field": "Name",
+    "Source": "ModifyDate",
+    "Target": "ThirdPartyID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.13",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.13",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.13",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.13",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.14",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.15",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.16",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.17",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.18",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.2",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.3",
+    "Field": "Name",
+    "Source": "DocumentID",
+    "Target": "TenderID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.3",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.3",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.3",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.3",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "Name",
+    "Source": "LineItemID",
+    "Target": "DueDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.4",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.5",
+    "Field": "Name",
+    "Source": "TenderID",
+    "Target": "Amount"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.5",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "decimal"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.5",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 9
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.5",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 18
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.5",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "Name",
+    "Source": "DueDate",
+    "Target": "Description"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "Type",
+    "Source": "datetime",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "MaxLength",
+    "Source": 8,
+    "Target": 1000
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "Precision",
+    "Source": 23,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.6",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.7",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.8",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.9",
+    "Field": "Name",
+    "Source": "Amount",
+    "Target": "ModifyUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.9",
+    "Field": "Type",
+    "Source": "decimal",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.9",
+    "Field": "MaxLength",
+    "Source": 9,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.9",
+    "Field": "Precision",
+    "Source": 18,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItem.9",
+    "Field": "Scale",
+    "Source": 3,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.1",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.2",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.3",
+    "Field": "Name",
+    "Source": "DocumentID",
+    "Target": "BankName"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.3",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.3",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 200
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.3",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.3",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "Name",
+    "Source": "LineItemID",
+    "Target": "BranchName"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "nvarchar"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 200
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.4",
+    "Field": "Collation",
+    "Source": null,
+    "Target": "SQL_Latin1_General_CP1_CI_AS"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.5",
+    "Field": "Name",
+    "Source": "BankName",
+    "Target": "AccountNumber"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.6",
+    "Field": "Name",
+    "Source": "BranchName",
+    "Target": "SerialNumber"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.7",
+    "Field": "Name",
+    "Source": "AccountNumber",
+    "Target": "DueDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.7",
+    "Field": "Type",
+    "Source": "nvarchar",
+    "Target": "date"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.7",
+    "Field": "MaxLength",
+    "Source": 200,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.7",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.7",
+    "Field": "Collation",
+    "Source": "SQL_Latin1_General_CP1_CI_AS",
+    "Target": null
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.8",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemCheque.9",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.1",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.2",
+    "Difference": "Target only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.3",
+    "Field": "Name",
+    "Source": "DocumentID",
+    "Target": "ID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.3",
+    "Field": "Type",
+    "Source": "uniqueidentifier",
+    "Target": "int"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.3",
+    "Field": "MaxLength",
+    "Source": 16,
+    "Target": 4
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.3",
+    "Field": "Precision",
+    "Source": 0,
+    "Target": 10
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.4",
+    "Field": "Name",
+    "Source": "LineItemID",
+    "Target": "StateID"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.4",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "Name",
+    "Source": "ID",
+    "Target": "ModifyDate"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "datetime"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 8
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 23
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "Scale",
+    "Source": 0,
+    "Target": 3
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.5",
+    "Field": "Nullable",
+    "Source": false,
+    "Target": true
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.6",
+    "Field": "Name",
+    "Source": "StateID",
+    "Target": "ModifyUser"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.6",
+    "Field": "Type",
+    "Source": "int",
+    "Target": "uniqueidentifier"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.6",
+    "Field": "MaxLength",
+    "Source": 4,
+    "Target": 16
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.6",
+    "Field": "Precision",
+    "Source": 10,
+    "Target": 0
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.7",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.TreasuryDocumentLineItemDetail.8",
+    "Difference": "Source only"
+  },
+  {
+    "Category": "Columns",
+    "Key": "dbo.UV_TaxInfoOld.84",
+    "Field": "MaxLength",
+    "Source": 304,
+    "Target": 604
+  }
+]

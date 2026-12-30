@@ -6,11 +6,17 @@ namespace TaxWebAppCore8.BI.Omid;
 
 public static class OmidCustomerConfiguration
 {
-    public static IServiceCollection AddCustomerOmidConfiguration(this IServiceCollection services, DTOServerInfo customer)
+    public static IServiceCollection AddCustomerOmidConfiguration(this IServiceCollection services, DTOServerInfo customer,
+        Func<DTOServerInfo>? currentCustomer = null)
     {
-        // Use the same startup snapshot as BMain and the invoice service.
-        // Saving the settings form takes effect after restarting the application.
-        services.AddSingleton<IOptions<OmidConfig>>(Options.Create(OmidConfig.FromCustomer(customer)));
+        // The application follows the active runtime after a settings switch. Fixtures may use a fixed snapshot.
+        services.AddSingleton<IOptions<OmidConfig>>(currentCustomer == null
+            ? Options.Create(OmidConfig.FromCustomer(customer)) : new CurrentOptions(currentCustomer));
         return services;
+    }
+
+    private sealed class CurrentOptions(Func<DTOServerInfo> customer) : IOptions<OmidConfig>
+    {
+        public OmidConfig Value => OmidConfig.FromCustomer(customer());
     }
 }

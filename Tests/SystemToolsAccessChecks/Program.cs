@@ -13,6 +13,8 @@ static void Check(bool value, string message)
 var config = new ConfigurationBuilder().AddInMemoryCollection().Build();
 var access = new SystemToolsAccess(config);
 CustomerSettingsChecks.Run();
+if (args is ["--sql-server", var sqlServer]) CustomerSettingsDatabaseChecks.Run(sqlServer);
+else if (args.Length != 0) throw new ArgumentException("Usage: --sql-server SERVER (optional; creates a disposable database)");
 Check(SystemToolsAccess.ValidTarget("customer") && SystemToolsAccess.ControllerFor("customer") == "CustomerSettings", "Customer settings routing");
 var session = new TestSession();
 Check(!access.Verify("") && !access.HasAccess(session, "setup"), "Empty configuration fails closed");
@@ -91,7 +93,9 @@ var post = typeof(SystemToolsController).GetMethod("Unlock", new[] { typeof(stri
 Check(Attribute.IsDefined(post, typeof(ValidateAntiForgeryTokenAttribute)), "Login is protected against CSRF");
 config["SystemTools:Password"] = "";
 Check(!access.HasAccess(session, "setup"), "Removing password disables previous grants");
-Console.WriteLine("All system tools password checks passed. No database or production settings used.");
+Console.WriteLine(args.Length == 0
+    ? "All system tools password checks passed. No database or production settings used."
+    : "All system tools password checks passed. No production settings used.");
 
 sealed class TestSession : ISession
 {

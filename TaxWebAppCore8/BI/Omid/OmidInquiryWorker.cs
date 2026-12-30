@@ -24,6 +24,7 @@ public sealed class OmidInquiryWorker : BackgroundService
     {
         await foreach (var job in _queue.ReadAllAsync(stoppingToken))
         {
+            using var runtimeLease = await ServiceRuntimeGate.Shared.EnterAsync(false, stoppingToken);
             var store = new OmidSubmissionStore(BMain.SrvInfo);
             try
             {

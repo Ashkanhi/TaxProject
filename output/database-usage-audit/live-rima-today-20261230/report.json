@@ -1,0 +1,135 @@
+{
+  "StartedAtUtc": "2026-12-30T06:58:10.6833865Z",
+  "Database": "Taxpayers_ِDB",
+  "SourceDatabase": "RWP_Sale_DB_Bakhshi",
+  "Invoice": [
+    {
+      "InvoiceId": "20261205-0100-4000-8000-000000000100",
+      "InvoiceNumber": "TEST-20261205-100",
+      "TaxInvoiceSerial": "2612050100",
+      "StoreId": 1,
+      "WorkstationId": 1,
+      "InvoiceDate": "2026-12-05T01:40:00",
+      "PayableAmount": 2080000,
+      "PreparationStatus": "Ready",
+      "FrozenAt": null
+    }
+  ],
+  "BeforeTarget": {
+    "State": [],
+    "Logs": [],
+    "Receipts": []
+  },
+  "BeforeSource": {
+    "State": [
+      {
+        "fSendState": 3,
+        "ReferenceNumber": null,
+        "fTaxID": "A3DY2A05137009BB0B8B47",
+        "fLastSendDate": "2026-12-05T15:02:27.95"
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "ApiEndpoint": "https://api.rima.tax/v0/Invoice/Send",
+  "ExplicitLiveSendRequested": true,
+  "ResumeAfterLocalTlsFailure": null,
+  "DateAdjustment": {
+    "Scope": "Independent prepared TEST snapshot only; source unchanged",
+    "Before": "2026-12-05T01:40:00",
+    "After": "2026-12-30T10:28:10.7527661"
+  },
+  "Display": {
+    "PageHttpStatus": 200,
+    "ListHttpStatus": 200,
+    "InvoiceNumberVisible": true,
+    "PreparedButtonVisible": true
+  },
+  "PayloadFields": {
+    "SellerTaxNumberPresent": true,
+    "BodyUnitsPresent": true
+  },
+  "SendResult": {
+    "Success": false,
+    "Count": 0,
+    "Message": "عملیات پایان یافت؛ 0 فاکتور موفق و 1 فاکتور ناموفق بود.\r\nخطای ریما: قلم 1 - شناسه کالا/خدمت: شناسه کالا/خدمت در کالاها و خدمات این کسب‌وکار یافت نشد"
+  },
+  "AfterSendTarget": {
+    "State": [
+      {
+        "fSendState": 3,
+        "ReferenceNumber": null,
+        "fTaxID": "A3DY2A05151009BB0B8B49",
+        "fLastSendDate": "2026-12-30T10:28:35.587"
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "InquiryPolls": [],
+  "PanelAfterSend": {
+    "fSendState": 3,
+    "Visible": true
+  },
+  "Network": [
+    {
+      "Event": "System.Net.Http.HttpRequestOut.Start",
+      "Uri": "https://api.rima.tax/v0/Invoice/Send",
+      "Method": "POST",
+      "AtUtc": "2026-12-30T06:58:34.6246122Z"
+    },
+    {
+      "Event": "System.Net.Http.HttpRequestOut.Stop",
+      "HttpStatus": 200,
+      "AtUtc": "2026-12-30T06:58:35.535506Z"
+    }
+  ],
+  "Response": {
+    "httpStatus": 200,
+    "invoiceIds": [
+      "20261205-0100-4000-8000-000000000100"
+    ],
+    "response": "{\"isSuccess\":true,\"messages\":[],\"data\":[{\"isSuccess\":false,\"messages\":[\"قلم 1 - شناسه کالا/خدمت: شناسه کالا/خدمت در کالاها و خدمات این کسب‌وکار یافت نشد\"],\"data\":null}]}"
+  },
+  "Exceptions": [],
+  "AfterTarget": {
+    "State": [
+      {
+        "fSendState": 3,
+        "ReferenceNumber": null,
+        "fTaxID": "A3DY2A05151009BB0B8B49",
+        "fLastSendDate": "2026-12-30T10:28:35.587"
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "AfterSource": {
+    "State": [
+      {
+        "fSendState": 3,
+        "ReferenceNumber": null,
+        "fTaxID": "A3DY2A05137009BB0B8B47",
+        "fLastSendDate": "2026-12-05T15:02:27.95"
+      }
+    ],
+    "Logs": [],
+    "Receipts": []
+  },
+  "SourceOperationalRowsUnchanged": true,
+  "AfterList": {
+    "InUnsentList": false,
+    "CurrentState": 3,
+    "ReferenceNumber": null
+  },
+  "FinalSendPanelVisible": true,
+  "PreparedAfter": [
+    {
+      "FrozenAt": "2026-12-30T06:58:10.7717873",
+      "PreparationStatus": "Ready",
+      "PreparationVersion": 2
+    }
+  ],
+  "FinishedAtUtc": "2026-12-30T06:58:35.8281432Z"
+}

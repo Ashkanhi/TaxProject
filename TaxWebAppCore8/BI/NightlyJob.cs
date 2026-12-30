@@ -10,6 +10,7 @@ namespace TaxWebAppCore8.BI
     {
         public async Task Execute(IJobExecutionContext context)
         {
+            using var runtimeLease = await ServiceRuntimeGate.Shared.EnterAsync(false, context.CancellationToken);
             try
             {
                 ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.JobSchedule)

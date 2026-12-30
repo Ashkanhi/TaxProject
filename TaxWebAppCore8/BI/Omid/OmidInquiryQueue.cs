@@ -34,6 +34,7 @@ public sealed class OmidInquiryQueue
     {
         lock (_gate) return _active.TryGetValue(id, out var value) ? value : null;
     }
+    public bool HasPending { get { lock (_gate) return _active.Count > 0; } }
     public void SetPhase(Guid id, string phase)
     {
         lock (_gate) { if (_active.ContainsKey(id)) _active[id] = phase; }

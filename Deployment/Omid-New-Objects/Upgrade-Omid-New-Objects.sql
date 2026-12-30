@@ -64,7 +64,7 @@ BEGIN TRY
             State nvarchar(20) NOT NULL,
             RequestId nvarchar(100) NULL,
             TrackingId nvarchar(100) NULL,
-            InvoiceNumber nvarchar(100) NULL,
+            InvoiceNumber nvarchar(100) NULL,3
             Fingerprint nvarchar(100) NULL,
             LastError nvarchar(1000) NULL,
             LastErrorStage nvarchar(40) NULL,

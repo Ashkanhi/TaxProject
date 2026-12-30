@@ -1,0 +1,295 @@
+﻿[
+    {
+        "Name":  "Uv_TaxInvoice",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.Department",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemDepartmentAssignmentView",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItem"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Uv_TaxInvoice.sql"
+    },
+    {
+        "Name":  "Uv_TissInvoice",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.Department",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemDepartmentAssignmentView",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItem"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Uv_TissInvoice.sql"
+    },
+    {
+        "Name":  "UV_TaxSaleInvocie",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\UV_TaxSaleInvocie.sql"
+    },
+    {
+        "Name":  "UV_TaxInfo_BulkSale",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.CustomerView",
+                              "RWP_Sale_DB_Bakhshi.dbo.EmployeeView",
+                              "RWP_Sale_DB_Bakhshi.dbo.Item",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemDepartmentAssignmentView",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceTaxReference",
+                              "RWP_Sale_DB_Bakhshi.dbo.StockDocument",
+                              "RWP_Sale_DB_Bakhshi.dbo.StockDocumentLineItem",
+                              "RWP_Sale_DB_Bakhshi.dbo.SupplierView",
+                              "RWP_Sale_DB_Bakhshi.dbo.ThirdPartyView"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\UV_TaxInfo_BulkSale.sql"
+    },
+    {
+        "Name":  "UV_TaxInfo",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.CustomerView",
+                              "RWP_Sale_DB_Bakhshi.dbo.Item",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItem",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItemReference",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceTaxReference"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\UV_TaxInfo.sql"
+    },
+    {
+        "Name":  "UV_TissInfo",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.CustomerView",
+                              "RWP_Sale_DB_Bakhshi.dbo.Item",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItemReference"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\UV_TissInfo.sql"
+    },
+    {
+        "Name":  "vw_TaxGovermentInvoiceHeaderForShow",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\vw_TaxGovermentInvoiceHeaderForShow.sql"
+    },
+    {
+        "Name":  "vwTaxSendHistory",
+        "Kind":  "VIEW",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\vwTaxSendHistory.sql"
+    },
+    {
+        "Name":  "vwTaxHistory",
+        "Kind":  "VIEW",
+        "Status":  "Missing in the source; supplied from the current application model and local history/status tables.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\vwTaxHistory.sql"
+    },
+    {
+        "Name":  "TaxGovermentSaveInvoiceInsert",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "INSERT:TaxGovermentInvoiceInfo"
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentSaveInvoiceInsert.sql"
+    },
+    {
+        "Name":  "TaxGovermentSaveInvoiceLogInsert",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "INSERT:TaxGovermentSendLog"
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentSaveInvoiceLogInsert.sql"
+    },
+    {
+        "Name":  "TaxGovermentInvoiceFinalInsertUpdate",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "UPDATE:TaxGovermentInvoiceFinal",
+                       "INSERT:TaxGovermentInvoiceFinal"
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentInvoiceFinalInsertUpdate.sql"
+    },
+    {
+        "Name":  "TaxGovermentLastRefrenceId",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentLastRefrenceId.sql"
+    },
+    {
+        "Name":  "Usp_TaxCartable_DetailInfo",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "SELECT INTO:#DetailInfo"
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.CustomerView",
+                              "RWP_Sale_DB_Bakhshi.dbo.Department",
+                              "RWP_Sale_DB_Bakhshi.dbo.Item",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemDepartmentAssignmentView",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItem",
+                              "RWP_Sale_DB_Bakhshi.dbo.StockDocument"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Usp_TaxCartable_DetailInfo.sql"
+    },
+    {
+        "Name":  "TaxGovermentGetInvoiceHeaderForSend",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "SELECT INTO:#DetailInfo"
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.CustomerView",
+                              "RWP_Sale_DB_Bakhshi.dbo.Department",
+                              "RWP_Sale_DB_Bakhshi.dbo.Item",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.ItemDepartmentAssignmentView",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItem",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceLineItemReference",
+                              "RWP_Sale_DB_Bakhshi.dbo.StockDocument"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentGetInvoiceHeaderForSend.sql"
+    },
+    {
+        "Name":  "TaxGovermentGetInvoiceDetailForSend",
+        "Kind":  "PROCEDURE",
+        "Status":  "Equivalent rewrite; sales objects are read through three-part names and application writes remain local.",
+        "Writes":  [
+                       "SELECT INTO:#tmp",
+                       "INSERT:TaxGovermentInoiceDetailLog",
+                       "SELECT INTO:#tmpTis"
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentGetInvoiceDetailForSend.sql"
+    },
+    {
+        "Name":  "Usp_UpdateTaxCartable",
+        "Kind":  "PROCEDURE",
+        "Status":  "Target-only atomic refresh. Original successful calculation/status behavior is retained; truncate/insert/update are protected by a transaction or caller savepoint.",
+        "Writes":  [
+                       "TRUNCATE:TaxHistory",
+                       "SELECT INTO:#UV_TissInfo",
+                       "INSERT:TaxHistory",
+                       "INSERT:tTaxHistoryStateParallel",
+                       "UPDATE:tTaxHistoryStateParallel"
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.Store"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Usp_UpdateTaxCartable.sql"
+    },
+    {
+        "Name":  "TaxGovermentGetListInvoiceHeaderForShow",
+        "Kind":  "PROCEDURE",
+        "Status":  "Compatibility repair: the source procedure references removed columns ReferenceNumber/SendStat/StorName; reads the current cartable view without updating state. Retains the old implemented date/status filters; previously unused parameters remain unused.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\TaxGovermentGetListInvoiceHeaderForShow.sql"
+    },
+    {
+        "Name":  "Usp_TaxInnoGenerator",
+        "Kind":  "PROCEDURE",
+        "Status":  "Preview only: reports proposed sales custom-field changes and never writes the original sales database. Uses decimal(38,0) because the original int increment overflows with the current source numbers.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoice",
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Usp_TaxInnoGenerator.sql"
+    },
+    {
+        "Name":  "Usp_UniqueTaxidGenerator",
+        "Kind":  "PROCEDURE",
+        "Status":  "Preview only: reports proposed sales custom-field changes and never writes the original sales database.",
+        "Writes":  [
+
+                   ],
+        "ExternalReads":  [
+                              "RWP_Sale_DB_Bakhshi.dbo.SaleInvoiceCustomField"
+                          ],
+        "File":  "E:\\TaxGovermentService\\TaxGovermentService\\output\\modian-database\\modules\\sql\\Usp_UniqueTaxidGenerator.sql"
+    }
+]

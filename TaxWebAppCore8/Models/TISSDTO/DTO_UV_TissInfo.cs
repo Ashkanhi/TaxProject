@@ -105,6 +105,12 @@ namespace TaxServiceAndApp.Models.TISSDTO
 
     public class DTO_UV_TissInfoForShow: DTO_UV_TissInfo
     {
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string? ValidationCode { get; set; }
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string? ValidationMessage { get; set; }
         public Nullable<int> TypeID { get; set; }
         public Nullable<int> InvoiceTypeID { get; set; }
         public Nullable<System.DateTime> InvoiceDate { get; set; }

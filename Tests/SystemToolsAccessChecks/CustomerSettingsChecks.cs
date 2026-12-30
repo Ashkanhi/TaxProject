@@ -21,6 +21,7 @@ internal static class CustomerSettingsChecks
         foreach (var (service, type) in new[]
         {
             ("Rima", "Rima"), (" RimaCalculate ", "RimaCalculate"), ("oMiD", "Omid"),
+            (" independentRimaCalculate ", "RimaCalculate"),
             ("Tax", "Direct"), (" newtax ", "Direct"), ("Tis", "Public")
         })
             Assert(CustomerSettingsStore.GetSettingTypeForService(service) == type, $"Active service setting type: {service}");
@@ -34,8 +35,10 @@ internal static class CustomerSettingsChecks
         var runtimeStore = new CustomerSettingsStore(
             () => throw new Exception("Runtime initialization must not read all settings."),
             (_, _) => throw new Exception("Reading runtime settings must not save values."),
-            () => new() { ["ServiceType"] = "RimaCalculate", ["SBC"] = "0000", ["ConnectionTimeOut"] = "30" });
-        Assert(runtimeStore.LoadServerInfo() is { ServiceType: "RimaCalculate", SBC: "0000", ConnectionTimeOut: 30 },
+            () => new() { ["ServiceType"] = "RimaCalculate", ["SBC"] = "0000", ["ConnectionTimeOut"] = "invalid-old-value" },
+            CustomerSettingsFixture.DatabaseConnection);
+        Assert(runtimeStore.LoadServerInfo() is { ServiceType: "RimaCalculate", SBC: "0000" } &&
+               runtimeStore.LoadServerInfo().DBConn == CustomerSettingsFixture.DatabaseConnection,
             "Runtime initialization uses the service-specific settings reader");
 
         var fixture = new CustomerSettingsFixture();
@@ -46,7 +49,8 @@ internal static class CustomerSettingsChecks
         Set("License", "fixture-license");
         var store = fixture.CreateStore();
         var first = store.Read();
-        Assert(first.Values["UserPass"] == "", "No secret in read model");
+        Assert(CustomerSettingsStore.Fields.All(field => !CustomerSettingsStore.IsDatabaseConnectionSetting(field.Key)) &&
+               !first.Values.ContainsKey("UserPass"), "Database connection fields are not exposed in the editor");
         Assert(store.Read(includeSecrets: true).Values["OMID_API_SECRET"] == "fixture-secret", "Authorized editor can display saved secrets");
         first.Values["ServiceType"] = "Tax";
         first.Values["CustomerName"] = "مشتری آزمایشی & نمونه";
@@ -54,7 +58,12 @@ internal static class CustomerSettingsChecks
         Assert(values["UserPass"] == "fixture-secret", "Blank secret preserved");
         Assert(values["License"] == "fixture-license", "Additional configuration retained");
         var dto = store.LoadServerInfo();
-        Assert(dto.ServiceType == "Tax" && dto.ConnectionTimeOut == 30, "Startup reads saved settings");
+        Assert(dto.ServiceType == "Tax" && dto.DBConn == CustomerSettingsFixture.DatabaseConnection,
+            "Startup uses the configured connection instead of obsolete SQL values");
+        var modelConnection = new System.Data.SqlClient.SqlConnectionStringBuilder(dto.DBConnForModel);
+        Assert(modelConnection.DataSource == "fixture.invalid" && modelConnection.InitialCatalog == "FixtureDatabase" &&
+               modelConnection.Password == "fixture-password" && modelConnection.ConnectTimeout == 30 && modelConnection.MultipleActiveResultSets,
+            "EF context uses the same configured database, credentials and timeout");
         Assert(dto.FILE_CERTIFICATE == values["FILE_CERTIFICATE"] && dto.OMID_API_KEY == null && dto.RIMA_V0_API_KEY == null,
             "Direct runtime settings exclude Omid and Rima credentials");
         Assert(store.Save(first).Count > 0, "Stale form rejected");
@@ -62,11 +71,15 @@ internal static class CustomerSettingsChecks
         invalid.Values["ServiceType"] = "invalid";
         invalid.Values["ConnectionTimeOut"] = "abc";
         var before = CustomerSettingsStore.GetVersion(values);
-        Assert(store.Save(invalid).Count >= 2 && CustomerSettingsStore.GetVersion(values) == before, "Invalid values do not modify settings");
+        Assert(store.Save(invalid).Count > 0 && CustomerSettingsStore.GetVersion(values) == before, "Invalid values do not modify settings");
         var next = store.Read();
         next.Values["UserPass"] = "replacement-secret";
-        Assert(store.Save(next).Count == 0, "Save updated secret");
-        Assert(values["UserPass"] == "replacement-secret", "Secret updated");
+        next.Values["DataBaseServer"] = "injected.invalid";
+        next.Values["DbName"] = "InjectedDatabase";
+        Assert(store.Save(next).Count == 0, "Obsolete database fields in a submitted form are ignored");
+        Assert(values["UserPass"] == "fixture-secret" && values["DbName"] == "ObsoleteDatabase" &&
+               store.LoadServerInfo().DBConn == CustomerSettingsFixture.DatabaseConnection,
+            "A form cannot change SQL credentials or redirect the runtime database");
         var switching = store.Read(includeSecrets: true);
         switching.Values["ServiceType"] = "Omid";
         foreach (var field in CustomerSettingsStore.Fields.Where(f => !f.AppliesTo("Omid")))
@@ -82,16 +95,17 @@ internal static class CustomerSettingsChecks
         var missing = store.Read();
         missing.Values.Remove("OMID_API_URL");
         Assert(store.Save(missing).Count > 0, "Missing active fields rejected");
-        var connectionValues = new Dictionary<string, string>
+        foreach (var invalidConnection in new string?[] { null, "", "Password=test-secret;UnsupportedKey=value;",
+                     "Server=example.invalid;", "Server=example.invalid;Database=Fixture;Connection Timeout=0;" })
         {
-            ["DataBaseServer"] = "localhost", ["DbName"] = "fixture;Database=other",
-            ["UserId"] = "test", ["ConnectionTimeOut"] = "120", ["UserPass"] = ""
-        };
-        var connection = new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "saved;password"));
-        Assert(connection.InitialCatalog == "fixture;Database=other" && connection.Password == "saved;password", "Connection values escaped and saved password fallback used");
-        Assert(connection.ConnectTimeout == 10 && !connection.Pooling && !connection.PersistSecurityInfo, "Connection test is bounded and does not pool credentials");
-        connectionValues["UserPass"] = "new-password";
-        Assert(new System.Data.SqlClient.SqlConnectionStringBuilder(SettingsDatabaseConnection.Build(connectionValues, "old")).Password == "new-password", "Test uses unsaved password");
+            var rejected = false;
+            try { TaxConfigurationStore.Open(invalidConnection, Path.GetTempPath()); }
+            catch (InvalidOperationException ex)
+            {
+                rejected = ex.Message.Contains("ConnectionStrings:TaxConfiguration") && !ex.Message.Contains("test-secret");
+            }
+            Assert(rejected, "Invalid or missing JSON connections fail before SQL/XML access without leaking secrets");
+        }
 
         var rima = store.Read();
         rima.Values["ServiceType"] = "RimaCalculate";
@@ -124,6 +138,19 @@ internal static class CustomerSettingsChecks
         inactiveBranch.Values["SBC"] = "9999";
         Assert(store.Save(inactiveBranch).Count == 0 && values["SBC"] == "0000",
             "Another service preserves the Rima branch setting");
+        var independent = store.Read();
+        independent.Values["ServiceType"] = ServiceTypes.IndependentRimaCalculate;
+        independent.Values["SBC"] = "0012";
+        Assert(store.Save(independent).Count == 0, "Independent Rima service and branch save through the existing settings form");
+        var independentSettings = store.LoadServerInfo();
+        Assert(independentSettings.ServiceType == ServiceTypes.IndependentRimaCalculate &&
+               independentSettings.SBC == "0012" && independentSettings.RIMA_V0_API_KEY == values["RIMA_V0_API_KEY"] &&
+               independentSettings.OMID_API_KEY == null,
+            "Independent startup reads the Rima settings family without another provider's credentials");
+        var invalidIndependentBranch = store.Read();
+        invalidIndependentBranch.Values["SBC"] = "bad";
+        Assert(store.Save(invalidIndependentBranch).Count > 0 && values["SBC"] == "0012",
+            "Independent Rima applies the same branch validation as classic RimaCalculate");
         Console.WriteLine("Customer settings checks passed.");
     }
 

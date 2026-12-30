@@ -1,0 +1,72 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "ابطال صورتحساب ریما";
+    var today = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Iran Standard Time").DateTime;
+    var calendar = new System.Globalization.PersianCalendar();
+    var prefix = FormattableString.Invariant($"{calendar.GetYear(today):0000}/{calendar.GetMonth(today):00}");
+    var from = prefix + "/01";
+    var to = FormattableString.Invariant($"{prefix}/{calendar.GetDayOfMonth(today):00}");
+}
+<link rel="stylesheet" href="~/Content/OmidTheme.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/Content/RimaCancellation.css" asp-append-version="true" />
+<section id="rimaCancellationPage" dir="rtl" class="content"
+         data-list-url="@Url.Action("Candidates")" data-send-url="@Url.Action("Send")"
+         data-history-url="@Url.Action("History")" data-inquire-url="@Url.Action("Inquire")"
+         data-stores-url="@Url.Action("GetStores", "RimaCalculate")">
+    @Html.AntiForgeryToken()
+    <div class="box box-solid">
+        <div class="box-header with-border"><h1 class="box-title"><i class="fa fa-ban"></i> ابطال صورتحساب</h1></div>
+        <div class="box-body">
+            <p>صورتحساب تأییدشده را جستجو کنید. هر درخواست ابطال، شماره پیگیری و سابقهٔ جداگانه دارد و پس از تأیید نهایی قطعی می‌شود.</p>
+            <form id="cancellationSearch" autocomplete="off">
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label for="cancelFrom">از تاریخ صورتحساب</label>
+                        <input id="cancelFrom" class="form-control" value="@from" dir="ltr" required
+                               data-mddatetimepicker="true" data-trigger="click" data-targetselector="#cancelFrom"
+                               data-groupid="cancellationDates" data-fromdate="true" data-enabletimepicker="false" />
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label for="cancelTo">تا تاریخ صورتحساب</label>
+                        <input id="cancelTo" class="form-control" value="@to" dir="ltr" required
+                               data-mddatetimepicker="true" data-trigger="click" data-targetselector="#cancelTo"
+                               data-groupid="cancellationDates" data-todate="true" data-enabletimepicker="false" />
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label for="cancelStore">فروشگاه</label>
+                        <select id="cancelStore" class="form-control"><option value="-1">همه فروشگاه‌ها</option></select>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label for="cancelNumber">شماره فاکتور</label>
+                        <input id="cancelNumber" class="form-control" inputmode="numeric" placeholder="همه شماره‌ها" />
+                    </div>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="fa fa-search"></i> جستجو و تازه‌سازی</button>
+            </form>
+            <p id="cancelMessage" role="status" aria-live="polite"></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead><tr><th>شماره فاکتور</th><th>تاریخ</th><th>فروشگاه</th><th>خریدار</th><th>مبلغ خالص</th><th>شماره مالیاتی مرجع</th><th>وضعیت ابطال</th><th>عملیات</th></tr></thead>
+                    <tbody id="cancelRows"><tr><td colspan="8">برای نمایش صورتحساب‌ها جستجو کنید.</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="cancelHistoryPanel" class="box box-solid" hidden>
+        <div class="box-header with-border"><h2 id="cancelHistoryTitle" class="box-title">سابقه ابطال</h2></div>
+        <div id="cancelHistory" class="box-body"></div>
+    </div>
+    <div id="cancelConfirm" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cancelConfirmTitle">
+        <div class="modal-dialog" role="document"><div class="modal-content">
+            <div class="modal-header"><h2 id="cancelConfirmTitle" class="modal-title">تأیید ارسال ابطال</h2></div>
+            <div class="modal-body"><p id="cancelConfirmDetail"></p><p class="text-danger">در صورت تأیید نهایی، صورتحساب مرجع باطل می‌شود. اطلاعات را پیش از ارسال بررسی کنید.</p></div>
+            <div class="modal-footer">
+                <button id="cancelConfirmSend" type="button" class="btn btn-danger">تأیید و ارسال ابطال</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">انصراف</button>
+            </div>
+        </div></div>
+    </div>
+</section>
+@section js_UAGManagment {
+    <script src="~/Content/MyJS/RimaCancellation.js" asp-append-version="true"></script>
+}

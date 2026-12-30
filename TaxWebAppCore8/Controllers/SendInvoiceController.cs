@@ -390,6 +390,8 @@ namespace TaxWebAppCore8.Controllers
             }
             catch (Exception ex)
             {
+                if (TaxWebAppCore8.BI.ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                    return Json(new { success = false, message = ex.Message });
                 var data = new { ex, success = false };
                 return Json(data);
             }
@@ -445,6 +447,9 @@ namespace TaxWebAppCore8.Controllers
 
                 var list = await BMain.GetAllInvoiceAsync(searchFilter);
 
+                if (TaxWebAppCore8.BI.ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                    list = await TaxWebAppCore8.BI.IndependentRimaSendPolicy.ForPanelAsync(list, BMain.SrvInfo, HttpContext.RequestAborted);
+
                 // فقط در صفحهٔ ارسال امید، فاکتورهای ثبت‌شدهٔ امید را پنهان می‌کنیم.
                 // فهرست پایه دست‌نخورده می‌ماند تا صفحهٔ استعلام بتواند آن‌ها را پیدا کند.
                 if (string.Equals(BMain.SrvInfo?.ServiceType?.Trim(),
@@ -483,6 +488,33 @@ namespace TaxWebAppCore8.Controllers
             catch (Exception ex)
             {
                 return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetIndependentInvoicePage(
+            TaxWebAppCore8.Models.IndependentInvoicePageFilter searchFilter,
+            int draw = 0, int start = 0, int length = 25, string? searchText = null)
+        {
+            if (!TaxWebAppCore8.BI.ServiceTypes.IsIndependentRimaCalculate(BMain.SrvInfo?.ServiceType))
+                return NotFound();
+            if (!ModelState.IsValid || draw < 0 || start < 0 || length is < 1 or > 100 || searchText?.Length > 200)
+                return BadRequest(new { success = false, draw, message = "پارامترهای صفحه‌بندی معتبر نیستند." });
+            try
+            {
+                var page = await TaxWebAppCore8.BI.IndependentRimaInvoicePanel.ReadPageAsync(
+                    BMain.SrvInfo, searchFilter.ToSearchParameters(), start, length, searchText, HttpContext.RequestAborted);
+                return Json(new { success = true, draw, recordsTotal = page.Total, recordsFiltered = page.Filtered, data = page.Rows });
+            }
+            catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+            { return new EmptyResult(); }
+            catch (ArgumentException ex)
+            { return BadRequest(new { success = false, draw, message = ex.Message }); }
+            catch (Exception ex)
+            {
+                ClsTools.Logger.NPSLogger.GetLogger(ClsTools.Logger.ModuleName.ArghamCompany_TaxGoverment)
+                    .LogError("Independent invoice paging failed", ex);
+                return StatusCode(500, new { success = false, draw, message = "فهرست صورتحساب‌ها دریافت نشد؛ گزارش سیستم را بررسی کنید." });
             }
         }
         [HttpPost]

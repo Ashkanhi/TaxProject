@@ -1,0 +1,167 @@
+{
+  "Database": "Taxpayers_ِDB",
+  "OldName": "UV_TissInfo",
+  "NewName": "Uv_CalcTaxpayer_Header",
+  "PreservedObjectId": 272824134,
+  "OutputColumnCount": 87,
+  "ClockTests": {
+    "Cases": 433,
+    "WrongNewTimes": 0,
+    "OldClockErrors": 216,
+    "LegacyNullCasesPreserved": 1
+  },
+  "ActualRowsCompared": 8980,
+  "ActualIntentionalTimestampCorrections": 4338,
+  "ActualOutputVersions": [
+    {
+      "Ver": "1.0.0.1",
+      "Rows": 8980
+    }
+  ],
+  "ActualOldMaterializeMs": 5572.3524,
+  "ActualNewMaterializeMs": 4321.3469,
+  "IndependentMappingRows": 0,
+  "SupplementalTempMappingRows": 102,
+  "SupplementalRowsCompared": 1164754,
+  "SupplementalIntentionalTimestampCorrections": 881031,
+  "AllOtherValuesAndDuplicateCountsEqual": true,
+  "UpdatedProcedures": [
+    "TaxGovermentGetInvoiceDetailForSend",
+    "Usp_UpdateTaxCartable"
+  ],
+  "Partitions": [
+    {
+      "Partition": 1,
+      "Rows": 72811,
+      "IntentionalTimestampCorrections": 54485,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 33688.2267,
+      "NewMaterializeMs": 143113.619
+    },
+    {
+      "Partition": 2,
+      "Rows": 72050,
+      "IntentionalTimestampCorrections": 54731,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 16507.1294,
+      "NewMaterializeMs": 64515.223
+    },
+    {
+      "Partition": 3,
+      "Rows": 73103,
+      "IntentionalTimestampCorrections": 54786,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5171.5195,
+      "NewMaterializeMs": 5031.8478
+    },
+    {
+      "Partition": 4,
+      "Rows": 73157,
+      "IntentionalTimestampCorrections": 54881,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 57714.8174,
+      "NewMaterializeMs": 9641.7272
+    },
+    {
+      "Partition": 5,
+      "Rows": 73032,
+      "IntentionalTimestampCorrections": 55694,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 66764.8553,
+      "NewMaterializeMs": 5264.9698
+    },
+    {
+      "Partition": 6,
+      "Rows": 72439,
+      "IntentionalTimestampCorrections": 54824,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5033.8373,
+      "NewMaterializeMs": 5128.1306
+    },
+    {
+      "Partition": 7,
+      "Rows": 71843,
+      "IntentionalTimestampCorrections": 53768,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5210.6175,
+      "NewMaterializeMs": 4913.6678
+    },
+    {
+      "Partition": 8,
+      "Rows": 72865,
+      "IntentionalTimestampCorrections": 55549,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5673.1426,
+      "NewMaterializeMs": 5283.9994
+    },
+    {
+      "Partition": 9,
+      "Rows": 73395,
+      "IntentionalTimestampCorrections": 55607,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5113.1849,
+      "NewMaterializeMs": 5120.4633
+    },
+    {
+      "Partition": 10,
+      "Rows": 72743,
+      "IntentionalTimestampCorrections": 55218,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 4776.5102,
+      "NewMaterializeMs": 4903.0559
+    },
+    {
+      "Partition": 11,
+      "Rows": 73158,
+      "IntentionalTimestampCorrections": 55416,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5017.0834,
+      "NewMaterializeMs": 4994.0475
+    },
+    {
+      "Partition": 12,
+      "Rows": 73167,
+      "IntentionalTimestampCorrections": 55805,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 4766.7018,
+      "NewMaterializeMs": 4709.9987
+    },
+    {
+      "Partition": 13,
+      "Rows": 72961,
+      "IntentionalTimestampCorrections": 55124,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5002.2966,
+      "NewMaterializeMs": 4862.7589
+    },
+    {
+      "Partition": 14,
+      "Rows": 72965,
+      "IntentionalTimestampCorrections": 55385,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 4930.5511,
+      "NewMaterializeMs": 4805.2178
+    },
+    {
+      "Partition": 15,
+      "Rows": 73108,
+      "IntentionalTimestampCorrections": 55506,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5210.3336,
+      "NewMaterializeMs": 4743.4874
+    },
+    {
+      "Partition": 16,
+      "Rows": 71957,
+      "IntentionalTimestampCorrections": 54252,
+      "OtherDifferenceGroups": 0,
+      "OldMaterializeMs": 5297.18,
+      "NewMaterializeMs": 4508.725
+    }
+  ],
+  "SupplementalOldTotalMs": 235877.9873,
+  "SupplementalNewTotalMs": 281540.93909999996,
+  "TimingNote": "MAXDOP 1, alternating partition order, old canonical timestamp normalization included in the old query. Supplemental mappings exist only in a local temp table. Not a controlled production benchmark.",
+  "IntentionalBehaviorChange": "indatim uses a 24-hour clock in both retail and bulk branches; legacy NULL-date TZ and Z suffix retained.",
+  "BackupDirectory": "E:\\TaxGovermentService\\TaxGovermentService\\output\\database-usage-audit\\calc-header-optimization-20261227-173303"
+}

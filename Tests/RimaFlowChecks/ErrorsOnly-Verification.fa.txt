@@ -1,0 +1,19 @@
+نتیجه بررسی حالت «فقط خطاها» — ۲۰۲۶/۱۲/۱۳
+
+۵۶ بررسی ارسال و استعلام گروهی ریما با LogRegistrationMode.ErrorsOnly موفق بود.
+فقط API ساختگی روی loopback و دیتابیس موقت تصادفی استفاده شدند؛ دیتابیس موقت در پایان حذف شد.
+هیچ ارسال واقعی یا تغییری در دیتابیس مشتری انجام نشد.
+
+ثبت واقعی رویه‌های SQL از DBBridge و ذخیره EF بررسی شدند:
+۱. tTaxHistoryStateParallel: وضعیت و شماره مرجع فاکتورهای ارسال‌شده و نتیجه استعلام.
+۲. tSendInvoiceTaxTissLog: سوابق ارسال و وضعیت‌های پس از استعلام.
+۳. TaxGovermentInvoiceInfo: ثبت موفق ارسال همراه شماره پیگیری.
+۴. TaxGovermentInvoiceFinal: آخرین وضعیت Sent / SUCCESS / FAILED / PENDING.
+۵. TaxGovermentSendLog: تاریخ، وضعیت و JSON پاسخ استعلام، شامل پاسخ‌های موفق و در انتظار.
+جزئیات خطا در tErrorsOfLog نیز ثبت شد.
+
+هم‌زمان تأیید شد که Information و Warning در لاگ فایل ثبت نمی‌شوند و Error حفظ می‌شود.
+نیازی به تغییر کد اجرایی برنامه نبود؛ بررسی جدید فقط به تست‌های قابل تکرار اضافه شد.
+
+اجرا:
+dotnet run --project Tests/RimaFlowChecks/RimaFlowChecks.csproj -- --sql-server '.\RWP_2022' --errors-only
